@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- PREVIEW: not linked from any page, noindex (meta + vercel.json header).
+     Goes live when Logan approves it and links it. The live page is /partner. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Partner Portal | ProyTech</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Join the ProyTech partner program: get your own referral link, send a referral in 30 seconds, and see where every one stands.">
+<meta name="theme-color" content="#050B18">
+<link rel="icon" href="images/proytechlogo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#050B18;--ink-2:#0A1426;--panel:#0C1A33;--blue:#2E9BFF;--ice:#7DD3FC;--orange:#FB6926;
+  --white:#F2F7FF;--gray:#8FAAC9;--line:rgba(46,155,255,.22);--ok:#22C55E;--warn:#F59E0B;
+  --display:'Space Grotesk','Inter',-apple-system,Arial,sans-serif;--body:'Inter',-apple-system,'Segoe UI',Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--white);font-family:var(--body);font-size:16.5px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(60% 50% at 18% 6%,rgba(46,155,255,.16),transparent 60%),
+  radial-gradient(50% 45% at 90% 30%,rgba(251,105,38,.10),transparent 62%),
+  radial-gradient(70% 60% at 50% 112%,rgba(19,56,222,.18),transparent 65%)}
+a{color:var(--ice)}
+.wrap{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:0 22px}
+nav{padding:22px 0}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav img{height:38px;width:auto}
+.tag{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
+h1{font-family:var(--display);font-size:clamp(30px,5.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 14px}
+h1 em{font-style:normal;color:var(--orange)}
+h2{font-family:var(--display);font-size:22px;letter-spacing:-.01em;margin-bottom:6px}
+.lede{color:var(--gray);font-size:17.5px;max-width:58ch}
+.card{background:linear-gradient(180deg,rgba(12,26,51,.92),rgba(8,18,38,.94));border:1px solid var(--line);border-radius:18px;padding:26px 24px;margin:22px 0;box-shadow:0 24px 60px rgba(2,7,20,.5)}
+.sub{color:var(--gray);font-size:14.5px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:var(--gray)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--white);background:rgba(5,11,24,.7);border:1px solid var(--line);border-radius:11px;padding:12px 13px;width:100%}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(46,155,255,.18)}
+.bad{border-color:#F87171!important}
+.consent{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:12.5px;line-height:1.45}
+.consent input{width:auto;margin-top:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--display);font-weight:700;font-size:16.5px;padding:15px 26px;border-radius:12px;border:0;cursor:pointer;background:var(--orange);color:#fff;box-shadow:0 12px 30px rgba(251,105,38,.32);transition:transform .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn[disabled]{opacity:.6;cursor:wait;transform:none}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);box-shadow:none;color:var(--white);font-weight:600;padding:11px 16px;font-size:14.5px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.msg{font-size:14.5px;margin-top:12px;min-height:1.2em}
+.msg.err{color:#FCA5A5}.msg.ok{color:#86EFAC}
+.note{font-size:13px;color:var(--gray);margin-top:10px}
+.flag{border:1px solid rgba(245,158,11,.4);background:rgba(245,158,11,.08);color:#FCD34D;border-radius:11px;padding:10px 12px;font-size:13.5px;margin-top:10px}
+.link{display:flex;gap:8px;align-items:center;background:rgba(5,11,24,.7);border:1px solid var(--line);border-radius:11px;padding:6px 6px 6px 12px;margin-top:6px}
+.link code{flex:1;font-size:14px;color:var(--ice);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.how div{border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;color:var(--gray)}
+.how b{display:block;color:var(--white);font-family:var(--display);font-size:16px;margin-bottom:4px}
+.refs{list-style:none;margin-top:8px}
+.refs li{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.refs .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.refs .who{font-weight:700}.refs .when{font-size:13px;color:var(--gray)}
+.ladder{display:flex;gap:4px;margin-top:10px}
+.ladder span{flex:1;height:6px;border-radius:99px;background:rgba(143,170,201,.18)}
+.ladder span.on{background:linear-gradient(90deg,var(--blue),var(--ice))}
+.ladder.closed span.on{background:#64748B}
+.stage{font-size:12.5px;font-weight:700;margin-top:7px;color:var(--ice)}
+.stage.paid{color:var(--ok)}.stage.due{color:var(--warn)}.stage.closed{color:var(--gray)}
+.empty{color:var(--gray);font-size:14.5px;padding:8px 0}
+.demo{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9;background:var(--warn);color:#111;font-weight:700;font-size:13px;border-radius:99px;padding:7px 14px}
+.hide{display:none!important}
+footer{color:var(--gray);font-size:12.5px;text-align:center;padding:30px 0 50px;position:relative;z-index:2}
+@media (max-width:620px){.grid,.how{grid-template-columns:1fr}.card{padding:20px 16px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="/"><img src="images/proytechlogo.png" alt="ProyTech"></a><span class="tag">Partner Portal</span></div></nav>
+
+<main class="wrap">
+  <!-- ============ JOIN (default) ============ -->
+  <section id="v-join" class="hide">
+    <div class="tag">Partner Program</div>
+    <h1>Referrals shouldn't be a favor. <em>Make them a system.</em></h1>
+    <p class="lede">Join in 30 seconds. You get your own referral link, a private page to send referrals, and a live view of where every one stands.</p>
+    <div class="how">
+      <div><b>1. Join</b>Get your link and your dashboard.</div>
+      <div><b>2. Refer</b>Name, business, phone. That's it.</div>
+      <div><b>3. Track</b>Contacted, meeting booked, signed, paid.</div>
+    </div>
+    <div class="card">
+      <h2>Join the program</h2>
+      <p class="sub">Most partners earn <b>$200</b> for each business they send that becomes a paying client. Some lines of work (real estate, lending, title, insurance, banking) have rules about referral fees, so tell us what you do and we'll set it up the right way.</p>
+      <form id="f-join" novalidate>
+        <div class="grid">
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Your business<input name="business" autocomplete="organization"></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+          <label class="full">What do you do?
+            <select name="type" required>
+              <option value="">Pick one</option>
+              <option value="business_owner">Business owner</option>
+              <option value="past_client">Past ProyTech client</option>
+              <option value="vendor">Vendor or contractor (marketing, IT, trades)</option>
+              <option value="real_estate_agent">Licensed real estate agent</option>
+              <option value="brokerage_owner">Brokerage owner or managing broker</option>
+              <option value="lender">Loan officer or mortgage lender</option>
+              <option value="title_escrow">Title or escrow company</option>
+              <option value="insurance">Insurance agent</option>
+              <option value="bank_employee">Bank or credit union employee</option>
+              <option value="other">Something else</option>
+            </select></label>
+          <div id="join-flag" class="flag full hide">Thanks for telling us. Your line of work may not allow cash referral fees, so we'll thank you a different way (or not at all, if the rules say so). You can still send referrals and track every one.</div>
+          <label class="consent full"><input type="checkbox" name="textConsent"> I agree to receive text messages from ProyTech about my referrals. Message frequency varies. Message and data rates may apply. Reply STOP to opt out. Not required to join.</label>
+        </div>
+        <div class="row"><button class="btn" type="submit" id="b-join">Get my referral link</button></div>
+        <div class="msg" id="m-join" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ JOINED (just signed up) ============ -->
+  <section id="v-joined" class="hide">
+    <div class="tag">You're in</div>
+    <h1>Welcome, <em id="j-name">partner</em>.</h1>
+    <p class="lede">Save these two links. We emailed them to you too.</p>
+    <div class="card">
+      <h2>Your referral link</h2>
+      <p class="sub">Share it anywhere. Anyone who uses it is credited to you.</p>
+      <div class="link"><code id="j-refer"></code><button class="btn btn-ghost" data-copy="j-refer" type="button">Copy</button></div>
+      <h2 style="margin-top:22px">Your private dashboard</h2>
+      <p class="sub">Send referrals and see where each one stands. Bookmark it and keep it to yourself.</p>
+      <div class="link"><code id="j-dash"></code><button class="btn btn-ghost" data-copy="j-dash" type="button">Copy</button></div>
+      <div class="row"><a class="btn" id="j-go" href="#">Open my dashboard</a></div>
+    </div>
+  </section>
+
+  <!-- ============ KNOWN (already in the system) ============ -->
+  <section id="v-known" class="hide">
+    <div class="card"><h2>Check your email</h2><p class="sub" id="k-msg"></p><p class="note">Didn't get it? Check spam, or text Logan at 913-237-4403.</p></div>
+  </section>
+
+  <!-- ============ REFER BY LINK (?ref=CODE) ============ -->
+  <section id="v-ref" class="hide">
+    <div class="tag">Referral</div>
+    <h1>Someone thinks we should <em>talk.</em></h1>
+    <p class="lede">A ProyTech partner sent you here. Leave a name and number, for you or for the business owner you have in mind, and we'll reach out within one business day.</p>
+    <div class="card" id="ref-card"></div>
+    <p class="note">Want your own referral link? <a href="/partners">Join the partner program</a>.</p>
+  </section>
+
+  <!-- ============ DASHBOARD (#t=TOKEN) ============ -->
+  <section id="v-dash" class="hide">
+    <div class="tag">Your dashboard</div>
+    <h1>Hey <em id="d-name"></em>.</h1>
+    <p class="lede" id="d-reward"></p>
+    <div class="card">
+      <h2>Send a referral</h2>
+      <p class="sub">30 seconds. We reach out within one business day and update this page as it moves.</p>
+      <div id="dash-form"></div>
+    </div>
+    <div class="card">
+      <h2>Your referrals</h2>
+      <ul class="refs" id="d-refs"></ul>
+    </div>
+    <div class="card">
+      <h2>Your referral link</h2>
+      <div class="link"><code id="d-refer"></code><button class="btn btn-ghost" data-copy="d-refer" type="button">Copy</button></div>
+      <p class="note">Nothing is paid automatically. We confirm each one by hand and let you know.</p>
+    </div>
+  </section>
+
+  <section id="v-err" class="hide"><div class="card"><h2>That link didn't work</h2><p class="sub" id="e-msg"></p><div class="row"><a class="btn" href="/partners">Go to the partner page</a></div></div></section>
+</main>
+
+<template id="t-refer">
+  <form novalidate>
+    <div class="grid">
+      <label>Their name<input name="name" required></label>
+      <label>Their business<input name="business"></label>
+      <label>Their phone<input name="phone" type="tel" required></label>
+      <label>Their email (optional)<input name="email" type="email"></label>
+      <label class="full">What do they need?<textarea name="need" placeholder="Missing calls, no website, leads everywhere..."></textarea></label>
+    </div>
+    <div class="row"><button class="btn" type="submit">Send referral</button></div>
+    <div class="msg" role="status"></div>
+  </form>
+</template>
+
+<footer>ProyTech · Wichita, KS · <a href="/privacy">Privacy</a></footer>
+<div class="demo hide" id="demo-badge">Preview mode: sample data, nothing is sent</div>
+
+<script>
+(function(){
+  // ---- config: the CRM backend. Preview mode (?demo=1) uses sample data and calls nothing.
+  var CFG = { api: 'https://proytech-crm.vercel.app/api' };
+  var qs = new URLSearchParams(location.search);
+  var DEMO = qs.get('demo') === '1';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var show = function(id){ ['v-join','v-joined','v-known','v-ref','v-dash','v-err'].forEach(function(v){ $('#'+v).classList.toggle('hide', v !== id); }); window.scrollTo(0,0); };
+  var digits = function(s){ return String(s||'').replace(/\D/g,''); };
+  var base = location.origin + location.pathname.replace(/\.html$/,'');
+  if (DEMO) $('#demo-badge').classList.remove('hide');
+
+  // ---- the three calls, or their sample answers in preview mode
+  var SAMPLE = {
+    ok: true, name: 'Jordan', code: 'demo2abc', status: 'active',
+    reward: { kind: 'cash', amount: 200, label: '$200 per business that becomes a paying client' },
+    steps: [['received','Received'],['contacted','Contacted'],['meeting','Meeting booked'],['client','Became a client'],['payout_due','Payout due'],['paid','Paid']].map(function(s){ return { key: s[0], label: s[1] }; }),
+    referrals: [
+      { name: 'Dana', business: 'Diaz Roofing', submittedAt: '2026-11-18', stage: 'paid', label: 'Paid' },
+      { name: 'Marcus', business: 'Webb HVAC', submittedAt: '2026-11-24', stage: 'meeting', label: 'Meeting booked' },
+      { name: 'Priya', business: 'Shah Dental', submittedAt: '2026-11-28', stage: 'received', label: 'Received' }
+    ]
+  };
+  function post(path, body){
+    if (DEMO) return new Promise(function(res){ setTimeout(function(){
+      if (path === 'partner-signup') res({ status: 200, j: { ok: true, known: false, code: 'demo2abc', token: 'ptp_demo' } });
+      else if (path === 'partner-portal') res({ status: 200, j: JSON.parse(JSON.stringify(SAMPLE)) });
+      else { SAMPLE.referrals.unshift({ name: String(body.name).split(' ')[0], business: body.business || '', submittedAt: new Date().toISOString().slice(0,10), stage: 'received', label: 'Received' }); res({ status: 200, j: { ok: true, known: false } }); }
+    }, 450); });
+    return fetch(CFG.api + '/' + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { status: r.status, j: j }; }); });
+  }
+  function say(el, text, ok){ el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); }
+  function copyBtns(){ document.querySelectorAll('[data-copy]').forEach(function(b){ b.onclick = function(){ var t = $('#' + b.getAttribute('data-copy')).textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy'; }, 1400); }, function(){ b.textContent = 'Select it'; }); }; }); }
+  copyBtns();
+
+  // ---- a referral form, by code (link) or token (dashboard)
+  function referForm(mount, who, after){
+    mount.innerHTML = '';
+    var f = $('#t-refer').content.firstElementChild.cloneNode(true);
+    mount.appendChild(f);
+    var m = $('.msg', f), btn = $('button', f);
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      f.querySelectorAll('input').forEach(function(i){ i.classList.remove('bad'); });
+      var v = { name: f.elements.name.value.trim(), business: f.elements.business.value.trim(), phone: f.elements.phone.value.trim(), email: f.elements.email.value.trim(), need: f.elements.need.value.trim() };
+      if (!v.name){ f.elements.name.classList.add('bad'); return say(m, 'Who should we talk to?'); }
+      if (digits(v.phone).length < 10){ f.elements.phone.classList.add('bad'); return say(m, 'We need a working phone number for them.'); }
+      var body = Object.assign({}, who, v); if (!body.email) delete body.email; if (!body.need) delete body.need; if (!body.business) delete body.business;
+      btn.disabled = true; btn.textContent = 'Sending...';
+      post('partner-refer', body).then(function(r){
+        btn.disabled = false; btn.textContent = 'Send referral';
+        if (r.j && r.j.ok){ f.reset(); say(m, r.j.known ? 'Got it. They are already talking with us, so we will sort out the credit and let you know.' : 'Sent. We will reach out within one business day.', true); if (after) after(); }
+        else say(m, (r.j && r.j.error) || 'That did not go through. Try again, or text it to us.');
+      }, function(){ btn.disabled = false; btn.textContent = 'Send referral'; say(m, 'Could not reach us. Check your connection and try again.'); });
+    });
+  }
+
+  // ---- dashboard
+  function loadDash(token){
+    show('v-dash');
+    $('#d-name').textContent = '...';
+    post('partner-portal', { token: token }).then(function(r){
+      if (!r.j || !r.j.ok){ $('#e-msg').textContent = (r.j && r.j.error) || 'Your dashboard could not be loaded.'; return show('v-err'); }
+      var d = r.j;
+      $('#d-name').textContent = d.name || 'partner';
+      $('#d-reward').textContent = d.reward.label + '. Here is every referral you have sent and where it stands.';
+      $('#d-refer').textContent = base + '?ref=' + d.code;
+      var ul = $('#d-refs'); ul.innerHTML = '';
+      if (!d.referrals.length){ var e = document.createElement('li'); e.className = 'empty'; e.style.border = '0'; e.textContent = 'No referrals yet. Your first one goes above.'; ul.appendChild(e); }
+      var keys = d.steps.map(function(s){ return s.key; });
+      d.referrals.forEach(function(x){
+        var li = document.createElement('li');
+        var top = document.createElement('div'); top.className = 'top';
+        var who = document.createElement('span'); who.className = 'who'; who.textContent = x.business ? x.business + ' · ' + x.name : x.name;
+        var when = document.createElement('span'); when.className = 'when'; when.textContent = 'Sent ' + x.submittedAt;
+        top.appendChild(who); top.appendChild(when); li.appendChild(top);
+        var lad = document.createElement('div'); lad.className = 'ladder' + (x.stage === 'closed' ? ' closed' : '');
+        var at = x.stage === 'closed' ? 1 : keys.indexOf(x.stage);
+        keys.forEach(function(k, i){ var s = document.createElement('span'); if (i <= at) s.className = 'on'; s.title = d.steps[i].label; lad.appendChild(s); });
+        li.appendChild(lad);
+        var st = document.createElement('div'); st.className = 'stage' + (x.stage === 'paid' ? ' paid' : x.stage === 'payout_due' ? ' due' : x.stage === 'closed' ? ' closed' : ''); st.textContent = x.label;
+        li.appendChild(st); ul.appendChild(li);
+      });
+      copyBtns();
+    }, function(){ $('#e-msg').textContent = 'Could not reach us. Check your connection and try again.'; show('v-err'); });
+    referForm($('#dash-form'), { token: token }, function(){ setTimeout(function(){ loadDash(token); }, 300); });
+  }
+
+  // ---- join
+  var jf = $('#f-join'), jm = $('#m-join');
+  jf.elements.type.addEventListener('change', function(){
+    $('#join-flag').classList.toggle('hide', ['real_estate_agent','brokerage_owner','lender','title_escrow','insurance','bank_employee'].indexOf(jf.elements.type.value) < 0);
+  });
+  jf.addEventListener('submit', function(e){
+    e.preventDefault();
+    jf.querySelectorAll('input,select').forEach(function(i){ i.classList.remove('bad'); });
+    var v = { name: jf.elements.name.value.trim(), business: jf.elements.business.value.trim(), email: jf.elements.email.value.trim(), phone: jf.elements.phone.value.trim(), type: jf.elements.type.value, textConsent: jf.elements.textConsent.checked };
+    if (!v.name){ jf.elements.name.classList.add('bad'); return say(jm, 'What should we call you?'); }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){ jf.elements.email.classList.add('bad'); return say(jm, 'We need an email to send your links to.'); }
+    if (v.phone && digits(v.phone).length < 10){ jf.elements.phone.classList.add('bad'); return say(jm, 'That phone number looks short.'); }
+    if (!v.type){ jf.elements.type.classList.add('bad'); return say(jm, 'Pick what you do, so we set up your reward right.'); }
+    if (!v.business) delete v.business; if (!v.phone) delete v.phone;
+    var b = $('#b-join'); b.disabled = true; b.textContent = 'Setting you up...';
+    post('partner-signup', v).then(function(r){
+      b.disabled = false; b.textContent = 'Get my referral link';
+      if (!r.j || !r.j.ok) return say(jm, (r.j && r.j.error) || 'That did not go through. Try again in a minute.');
+      if (r.j.known){ $('#k-msg').textContent = r.j.message; return show('v-known'); }
+      $('#j-name').textContent = v.name.split(' ')[0];
+      $('#j-refer').textContent = base + '?ref=' + r.j.code;
+      $('#j-dash').textContent = base + '#t=' + r.j.token;
+      $('#j-go').href = (DEMO ? '?demo=1' : '') + '#t=' + r.j.token;
+      show('v-joined'); copyBtns();
+    }, function(){ b.disabled = false; b.textContent = 'Get my referral link'; say(jm, 'Could not reach us. Check your connection and try again.'); });
+  });
+
+  // ---- route: #t=token (dashboard) > ?ref=code (referral) > join.
+  // The token rides in the #fragment: browsers never send it to any server or
+  // in a Referer header, so it does not land in access logs.
+  function route(){
+    var h = new URLSearchParams(location.hash.replace(/^#/, ''));
+    var t = h.get('t'), ref = (qs.get('ref') || '').toLowerCase();
+    if (t){ loadDash(t); return; }
+    if (ref){
+      if (!/^[a-z2-9]{8}$/.test(ref)){ $('#e-msg').textContent = 'That referral link looks incomplete. Ask whoever sent it for a fresh one.'; return show('v-err'); }
+      show('v-ref'); referForm($('#ref-card'), { code: ref }); return;
+    }
+    show('v-join');
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
