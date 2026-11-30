@@ -23,6 +23,22 @@
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://erikachoriego.exprealty.com; script-src 'self' 'unsafe-inline' https://widgets.leadconnectorhq.com https://stcdn.leadconnectorhq.com https://services.leadconnectorhq.com https://challenges.cloudflare.com https://va.vercel-scripts.com https://assets.calendly.com; connect-src 'self' https://services.leadconnectorhq.com https://services.msgsndr.com https://widgets.leadconnectorhq.com wss://services.leadconnectorhq.com wss://services.msgsndr.com https://proytech-crm.vercel.app https://script.google.com https://script.googleusercontent.com https://api.web3forms.com https://pvobppbsoqelfdqwovgd.supabase.co; style-src 'self' 'unsafe-inline' https://stcdn.leadconnectorhq.com https://widgets.leadconnectorhq.com https://fonts.googleapis.com https://assets.calendly.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://widgets.leadconnectorhq.com https://storage.googleapis.com https://img.chime.me https://landing-page-app-hero-images.s3.amazonaws.com https://pvobppbsoqelfdqwovgd.supabase.co https://grandframemedia.com https://bearcreek-ks.com https://imagescdn.homes.com; frame-src https://challenges.cloudflare.com https://widgets.leadconnectorhq.com https://maps.google.com https://www.google.com https://calendly.com"
         }
       ]
     },
