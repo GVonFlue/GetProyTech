@@ -176,6 +176,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--muted);font-size:.85rem
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}html{scroll-behavior:auto}}
 </style>
 <script type="module" src="/js/analytics.js"></script>
+  <script src="/js/email.js" defer></script>
 </head>
 <body>
 
@@ -400,8 +401,8 @@ footer{padding:34px 0 50px;text-align:center;color:var(--muted);font-size:.85rem
           <b>Sending files is easy.</b> Paste a link below if you have one — Drive, Dropbox, your website, anywhere.
           If that's a hassle, just email the files and skip these boxes.
           <div class="mailrow">
-            <a class="btn btn-blue" id="emailAssetsBtn" href="mailto:admin@getproytech.com?subject=CRM%20assets">Email our assets instead</a>
-            <span class="mailnote">Goes to admin@getproytech.com</span>
+            <a class="btn btn-blue" id="emailAssetsBtn" href="/book" class="pt-email" data-u="admin" data-d="getproytech.com" data-s="CRM%20assets">Email our assets instead</a>
+            <span class="mailnote">Goes to admin [at] getproytech.com</span>
           </div>
         </div>
 
@@ -531,7 +532,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--muted);font-size:.85rem
         <ul>
           <li>We build your instance and load your team — about a week.</li>
           <li>You get a login link and a 20-minute walkthrough.</li>
-          <li>If you said you'd email assets, send them to admin@getproytech.com whenever.</li>
+          <li>If you said you'd email assets, send them to admin [at] getproytech.com whenever.</li>
         </ul>
       </div>
     </div>
@@ -540,7 +541,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--muted);font-size:.85rem
     <div class="fallback" id="fallbackScreen">
       <h2>One hiccup — but your answers are safe.</h2>
       <p>Our server didn't pick up just now. Everything you typed is right here — hit copy, then email it to
-        <a href="mailto:admin@getproytech.com?subject=My%20CRM%20onboarding%20answers">admin@getproytech.com</a>
+        <a href="/book" class="pt-email" data-u="admin" data-d="getproytech.com" data-reveal="1" data-s="My%20CRM%20onboarding%20answers">Show email address</a>
         and we'll take it from there. Nothing lost, promise.</p>
       <pre id="fallbackData"></pre>
       <div class="fbrow">
@@ -552,7 +553,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--muted);font-size:.85rem
   </div>
 </div>
 
-<footer>ProyTech · AI systems for realtors &amp; lenders · <a href="https://getproytech.com">getproytech.com</a></footer>
+<footer>ProyTech · AI systems for realtors &amp; lenders · <a href="https://www.getproytech.com">getproytech.com</a></footer>
 
 <script>
 (function(){
@@ -801,7 +802,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--muted);font-size:.85rem
   function updateMailto(){
     var biz = readField("company_name") || "our company";
     document.getElementById("emailAssetsBtn").href =
-      "mailto:admin@getproytech.com?subject=" + encodeURIComponent("CRM assets — " + biz);
+      "mailto:admin" + "@" + "getproytech.com?subject=" + encodeURIComponent("CRM assets — " + biz);
   }
 
   /* ================= submit ================= */

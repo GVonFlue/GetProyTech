@@ -137,6 +137,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--muted);font-size:.85rem
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}html{scroll-behavior:auto}}
 </style>
 <script type="module" src="/js/analytics.js"></script>
+  <script src="/js/email.js" defer></script>
 </head>
 <body>
 
@@ -310,8 +311,8 @@ footer{padding:34px 0 50px;text-align:center;color:var(--muted);font-size:.85rem
           <b>Photos are the one thing we can't write for you.</b> A good headshot carries this whole page.
           Paste a link below, or email the files — either works.
           <div class="mailrow">
-            <a class="btn btn-blue" id="emailAssetsBtn" href="mailto:admin@getproytech.com?subject=Landing%20page%20assets">Email my photos instead</a>
-            <span class="mailnote">Goes to admin@getproytech.com</span>
+            <a class="btn btn-blue" id="emailAssetsBtn" href="/book" class="pt-email" data-u="admin" data-d="getproytech.com" data-s="Landing%20page%20assets">Email my photos instead</a>
+            <span class="mailnote">Goes to admin [at] getproytech.com</span>
           </div>
         </div>
 
@@ -415,7 +416,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--muted);font-size:.85rem
         <ul>
           <li>We'll send you a first draft to look at.</li>
           <li>You tell us what to change, we change it, we publish.</li>
-          <li>If you're emailing photos, send them to admin@getproytech.com whenever.</li>
+          <li>If you're emailing photos, send them to admin [at] getproytech.com whenever.</li>
         </ul>
       </div>
     </div>
@@ -423,7 +424,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--muted);font-size:.85rem
     <div class="fallback" id="fallbackScreen">
       <h2>One hiccup — but your answers are safe.</h2>
       <p>Our server didn't pick up just now. Everything you typed is right here — hit copy, then email it to
-        <a href="mailto:admin@getproytech.com?subject=My%20landing%20page%20answers">admin@getproytech.com</a>
+        <a href="/book" class="pt-email" data-u="admin" data-d="getproytech.com" data-reveal="1" data-s="My%20landing%20page%20answers">Show email address</a>
         and we'll take it from there. Nothing lost, promise.</p>
       <pre id="fallbackData"></pre>
       <div class="fbrow">
@@ -435,7 +436,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--muted);font-size:.85rem
   </div>
 </div>
 
-<footer>ProyTech · AI systems for realtors &amp; lenders · <a href="https://getproytech.com">getproytech.com</a></footer>
+<footer>ProyTech · AI systems for realtors &amp; lenders · <a href="https://www.getproytech.com">getproytech.com</a></footer>
 
 <script>
 (function(){
@@ -544,7 +545,7 @@ footer{padding:34px 0 50px;text-align:center;color:var(--muted);font-size:.85rem
   function updateMailto(){
     var who = readField("full_name") || "landing page";
     document.getElementById("emailAssetsBtn").href =
-      "mailto:admin@getproytech.com?subject=" + encodeURIComponent("Landing page assets — " + who);
+      "mailto:admin" + "@" + "getproytech.com?subject=" + encodeURIComponent("Landing page assets — " + who);
   }
 
   var PRETTY = {

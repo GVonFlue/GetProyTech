@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ProyTech | The Growth OS: a website and Business Suite that shows your whole business on one screen</title>
+<title>ProyTech | Website + Business Suite, live in 14 days</title>
+  <link rel="canonical" href="https://www.getproytech.com/" />
 <meta name="description" content="The Growth OS from ProyTech: a website and a Business Suite built around how you run, live in 14 days, so you can grow without hiring. Start with a free Nucleus Session.">
 <meta name="theme-color" content="#071A3D">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -11,8 +12,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="ProyTech | The Growth OS: a website and Business Suite that shows your whole business on one screen">
 <meta property="og:description" content="The Growth OS from ProyTech: a website and a Business Suite built around how you run, live in 14 days, so you can grow without hiring. Start with a free Nucleus Session.">
-<meta property="og:image" content="https://getproytech.com/images/proytech-dog.jpg">
-<meta property="og:url" content="https://getproytech.com/">
+<meta property="og:image" content="https://www.getproytech.com/images/proytech-dog.jpg">
+<meta property="og:url" content="https://www.getproytech.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,15 +26,14 @@
   "@graph": [
     {
       "@type": "ProfessionalService",
-      "@id": "https://getproytech.com/#business",
+      "@id": "https://www.getproytech.com/#business",
       "name": "ProyTech",
       "legalName": "ProyTech Business Solutions LLC",
-      "url": "https://getproytech.com/",
-      "logo": "https://getproytech.com/proytechlogo.png",
-      "image": "https://getproytech.com/og-image.png",
+      "url": "https://www.getproytech.com/",
+      "logo": "https://www.getproytech.com/proytechlogo.png",
+      "image": "https://www.getproytech.com/og-image.png",
       "description": "ProyTech builds the Growth OS for small businesses: a custom website and a Business Suite (CRM and back office) built together, so every lead lands in one dashboard that shows the whole business on one screen. Most builds go live in 14 days.",
       "telephone": "+1-901-335-3905",
-      "email": "admin@getproytech.com",
       "priceRange": "$$",
       "address": {
         "@type": "PostalAddress",
@@ -70,14 +70,14 @@
     },
     {
       "@type": "WebSite",
-      "@id": "https://getproytech.com/#website",
-      "url": "https://getproytech.com/",
+      "@id": "https://www.getproytech.com/#website",
+      "url": "https://www.getproytech.com/",
       "name": "ProyTech",
-      "publisher": { "@id": "https://getproytech.com/#business" }
+      "publisher": { "@id": "https://www.getproytech.com/#business" }
     },
     {
       "@type": "FAQPage",
-      "@id": "https://getproytech.com/#faq",
+      "@id": "https://www.getproytech.com/#faq",
       "mainEntity": [
         {
           "@type": "Question",
@@ -105,6 +105,7 @@
 }
 </script>
 <script type="module" src="/js/analytics.js"></script>
+  <script src="/js/email.js" defer></script>
 </head>
 <body>
 <svg class="techbg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -407,9 +408,9 @@
       </div>
       <div><h5>What we build</h5><a href="/#growth-os">Growth OS</a><a href="/websites">Websites</a><a href="/suite">Business Suite</a><a href="/automation">Automations</a></div>
       <div><h5>Company</h5><a href="/about">About us</a><a href="/work">Our work</a><a href="/events">Events</a><a href="/resources">Resources</a><a href="/partner">Partner Program</a></div>
-      <div><h5>Talk to us</h5><a href="/book">Free Nucleus Session</a><a href="tel:9013353905">901-335-3905</a><a href="mailto:admin@getproytech.com">admin@getproytech.com</a></div>
+      <div><h5>Talk to us</h5><a href="/book">Free Nucleus Session</a><a href="tel:9013353905">901-335-3905</a><a href="/book" class="pt-email" data-u="admin" data-d="getproytech.com" data-reveal="1">Show email address</a></div>
     </div>
-    <div class="foot-base"><span>© <span id="yr"></span> ProyTech Business Solutions LLC · 201 N Water St, Wichita, KS 67202 · 901-335-3905 · admin@getproytech.com</span><span><a href="/terms">Terms of Service</a> · <a href="/privacy">Privacy Policy</a> &middot; Text STOP to opt out</span><span>Based in Wichita, building for businesses across the country.</span></div>
+    <div class="foot-base"><span>© <span id="yr"></span> ProyTech Business Solutions LLC · 201 N Water St, Wichita, KS 67202 · 901-335-3905 · <a href="/book" class="pt-email" data-u="admin" data-d="getproytech.com" data-reveal="1">Show email address</a></span><span><a href="/terms">Terms of Service</a> · <a href="/privacy">Privacy Policy</a> &middot; Text STOP to opt out</span><span>Based in Wichita, building for businesses across the country.</span></div>
   </div>
 </footer>
 <div class="mcta"><a class="btn btn-o" href="/book">Book your free Nucleus Session</a></div>

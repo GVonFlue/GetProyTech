@@ -282,8 +282,8 @@ test('ANALYTICS: "Score started" and "Score completed", by listed names, once ea
 });
 
 test('THE SITE: /score is in the sitemap, and the page is the site\'s own shell', () => {
-  assert.match(read('sitemap.xml'), /<loc>https:\/\/getproytech\.com\/score<\/loc>/);
-  assert.match(page, /<link rel="canonical" href="https:\/\/getproytech\.com\/score">/);
+  assert.match(read('sitemap.xml'), /<loc>https:\/\/www\.getproytech\.com\/score<\/loc>/);
+  assert.match(page, /<link rel="canonical" href="https:\/\/www\.getproytech\.com\/score">/);
   assert.match(page, /<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">/);
   for (const piece of ['<link rel="stylesheet" href="/css/pt-site.css?v=3">', '<nav class="nav" id="nav">', '<footer>', '<script src="/js/pt-site.js?v=3"></script>']) assert.ok(page.includes(piece), piece);
 });
