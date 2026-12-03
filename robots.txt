@@ -21,4 +21,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://getproytech.com/sitemap.xml
+Sitemap: https://www.getproytech.com/sitemap.xml
