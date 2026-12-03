@@ -129,6 +129,8 @@ h2.sec{font-family:Lobster,cursive;font-weight:400;font-size:clamp(42px,5vw,60px
 .items h3{font-family:"Abril Fatface",serif;font-weight:400;font-size:23px;line-height:1.15;color:#F6ECD9}
 .items p{grid-column:1;font-size:15px;color:#CBBDA3}
 .items .pr{grid-row:1/span 2;grid-column:2;align-self:center;font-family:Lobster,cursive;font-size:30px;color:var(--sun);min-width:76px;text-align:right}
+.items .pr small{font-family:Figtree,sans-serif;font-size:13px;color:#B9AC93}
+.items li.tip{display:block;border-bottom:0}.items li.tip p{color:#E7B135;font-weight:700}
 .items .pr.flip{animation:flip .35s ease}
 @keyframes flip{from{transform:translateY(-8px);opacity:0}to{transform:none;opacity:1}}
 .mb-foot{margin-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;color:#B9AC93}
@@ -227,7 +229,9 @@ footer.site b{font-family:Lobster,cursive;font-weight:400;font-size:22px;color:v
   .hero figcaption{left:10px}
   .revs{grid-template-columns:minmax(0,1fr)}
   .two{grid-template-columns:minmax(0,1fr)}
-  .mb-top{flex-direction:column;align-items:flex-start}
+  .mb-top{flex-direction:column;align-items:stretch}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -6px;padding:0 6px 4px;scrollbar-width:none}
+  .tabs button{flex:none}
   .items h3{font-size:20px}
   .items .pr{font-size:26px;min-width:62px}
   .mbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--board);border-top:2px solid var(--brass)}
@@ -258,7 +262,7 @@ footer.site b{font-family:Lobster,cursive;font-weight:400;font-size:22px;color:v
     <div class="signtype" aria-hidden="true"><span class="t">THE</span><span class="c">Coffee</span><span class="b">BARN</span></div>
     <h1>Valley Center's drive-thru coffee barn on South Meridian.</h1>
     <p class="sub">Handcrafted lattes, cold brew and Lotus energy drinks, made fresh at the window and handed out with a smile. Pull up, roll down, and we'll take it from there.</p>
-    <div class="ctas"><a class="btn b-gold" href="#menu">See the holiday menu</a><a class="btn b-line" href="https://www.google.com/maps/dir/?api=1&destination=1550+S+Meridian+Ave+Valley+Center+KS+67147">Get directions</a></div>
+    <div class="ctas"><a class="btn b-gold" href="#menu">See the menu</a><a class="btn b-line" href="https://www.google.com/maps/dir/?api=1&destination=1550+S+Meridian+Ave+Valley+Center+KS+67147">Get directions</a></div>
     <div class="openline" data-hours='[null,[360,1020],[360,1020],[360,1020],[360,1020],[360,1020],[420,960]]'><span class="pill status">Checking hours</span><span>Mon to Fri 6 AM to 5 PM, Sat 7 AM to 4 PM</span></div>
   </div>
   <figure>
@@ -275,35 +279,90 @@ footer.site b{font-family:Lobster,cursive;font-weight:400;font-size:22px;color:v
 </ul></div></section>
 
 <section class="boardwrap pad" id="menu"><div class="w">
-  <h2 class="sec">The holiday menu</h2>
-  <p class="intro">Festive coffee, cozy sips and Lotus refreshers for the season. Pick a size and the board updates.</p>
+  <h2 class="sec">The menu board</h2>
+  <p class="intro">The holiday menu, craft drinks, classics, Lotus energy and quick bites. Pick a size and every price on the board updates.</p>
   <div class="mb" data-board>
     <div class="mb-top">
       <div class="tabs" role="tablist" aria-label="Menu sections">
-        <button role="tab" aria-selected="true" aria-controls="p-coffee" id="t-coffee">Coffee</button>
+        <button role="tab" aria-selected="true" aria-controls="p-holiday" id="t-holiday">Holiday</button>
+        <button role="tab" aria-selected="false" aria-controls="p-craft" id="t-craft" tabindex="-1">Craft drinks</button>
+        <button role="tab" aria-selected="false" aria-controls="p-classics" id="t-classics" tabindex="-1">Classics</button>
+        <button role="tab" aria-selected="false" aria-controls="p-more" id="t-more" tabindex="-1">Chai, matcha and more</button>
         <button role="tab" aria-selected="false" aria-controls="p-lotus" id="t-lotus" tabindex="-1">Lotus energy</button>
-        <button role="tab" aria-selected="false" aria-controls="p-sips" id="t-sips" tabindex="-1">Other sips</button>
+        <button role="tab" aria-selected="false" aria-controls="p-noncoffee" id="t-noncoffee" tabindex="-1">Non-coffee</button>
+        <button role="tab" aria-selected="false" aria-controls="p-extras" id="t-extras" tabindex="-1">Add-ons and bites</button>
       </div>
       <div class="sizes"><span id="szl">Size</span><div class="grp" role="group" aria-labelledby="szl"><button type="button" data-size="0" aria-pressed="false">S</button><button type="button" data-size="1" aria-pressed="true">M</button><button type="button" data-size="2" aria-pressed="false">L</button></div></div>
     </div>
-    <ul class="items" role="tabpanel" id="p-coffee" aria-labelledby="t-coffee">
+    <ul class="items" role="tabpanel" id="p-holiday" aria-labelledby="t-holiday">
       <li><h3>Candy Cane Mocha</h3><p>Peppermint and white chocolate</p><span class="pr" data-p="5.50,5.95,7.95"></span></li>
       <li><h3>Sleigh All Day</h3><p>Sugar cookie, white chocolate, cold foam and sprinkles</p><span class="pr" data-p="6.25,6.50,8.50"></span></li>
       <li><h3>Gingersnapped</h3><p>Gingerbread and white chocolate</p><span class="pr" data-p="5.25,5.50,7.50"></span></li>
       <li><h3>Crème Brûlée Latte</h3><p>Vanilla, salted caramel, cold foam and caramelized sugar</p><span class="pr" data-p="6.25,6.50,8.50"></span></li>
       <li><h3>Peppermint Bark Cold Brew</h3><p>White chocolate with peppermint cold foam</p><span class="pr" data-p="6.25,7.25,8.50"></span></li>
-    </ul>
-    <ul class="items" role="tabpanel" id="p-lotus" aria-labelledby="t-lotus" hidden>
+      <li><h3>Frosted Nog Chai</h3><p>Eggnog, chai and cozy spices</p><span class="pr" data-p="5.50,6.50,7.95"></span></li>
+      <li><h3>Fireside Hot Cocoa</h3><p>Toasted marshmallow with marshmallows on top</p><span class="pr" data-p="3.75,4.75,5.75"></span></li>
       <li><h3>Jingle Juice</h3><p>Orange, coconut and white peach with gold Lotus</p><span class="pr" data-p="5.50,6.50,7.50"></span></li>
       <li><h3>Merry Berry</h3><p>White peach and strawberry with pink Lotus</p><span class="pr" data-p="5.50,6.50,7.50"></span></li>
       <li><h3>Cranberry Twist</h3><p>Cranberry, lime and fresh lime with sugar free white Lotus</p><span class="pr" data-p="5.50,6.50,7.50"></span></li>
       <li><h3>Frostbite</h3><p>Blue raspberry, vanilla and dragonfruit with Lotus cream and blue Lotus</p><span class="pr" data-p="5.50,6.50,7.50"></span></li>
     </ul>
-    <ul class="items" role="tabpanel" id="p-sips" aria-labelledby="t-sips" hidden>
-      <li><h3>Frosted Nog Chai</h3><p>Eggnog, chai and cozy spices</p><span class="pr" data-p="5.50,6.50,7.95"></span></li>
-      <li><h3>Fireside Hot Cocoa</h3><p>Toasted marshmallow with marshmallows on top</p><span class="pr" data-p="3.75,4.75,5.75"></span></li>
+    <ul class="items" role="tabpanel" id="p-craft" aria-labelledby="t-craft" hidden>
+      <li><h3>Golden Hour</h3><p>Caramel and vanilla</p><span class="pr" data-p="5.25,5.50,7.50"></span></li>
+      <li><h3>Salted Caramel Bliss</h3><p>Salted caramel and white chocolate</p><span class="pr" data-p="5.25,5.50,7.50"></span></li>
+      <li><h3>The Hornet</h3><p>Honey and cinnamon with a hint of vanilla</p><span class="pr" data-p="5.25,5.50,7.50"></span></li>
+      <li><h3>Campfire Mocha</h3><p>Marshmallow with a hint of butterscotch</p><span class="pr" data-p="5.50,5.95,7.95"></span></li>
+      <li><h3>Puppychow Mocha</h3><p>Peanut butter with a hint of vanilla</p><span class="pr" data-p="5.50,5.95,7.95"></span></li>
+      <li><h3>Cookies n Cream Mocha</h3><p>White chocolate and cupcake</p><span class="pr" data-p="5.50,5.95,7.95"></span></li>
     </ul>
-    <div class="mb-foot"><span>Seasonal menu. Your everyday favorites are always on the board too.</span><a href="tel:+13166489172">Questions? (316) 648-9172</a></div>
+    <ul class="items" role="tabpanel" id="p-classics" aria-labelledby="t-classics" hidden>
+      <li><h3>Latte</h3><span class="pr" data-p="5.25,5.50,7.50"></span></li>
+      <li><h3>Breve</h3><span class="pr" data-p="6.25,6.75,8.50"></span></li>
+      <li><h3>Mocha</h3><span class="pr" data-p="5.50,5.95,7.95"></span></li>
+      <li><h3>Americano</h3><span class="pr" data-p="3.95,4.25,5.50"></span></li>
+      <li><h3>Drip</h3><span class="pr" data-p="2.75,3.25,3.95"></span></li>
+      <li><h3>Cold Brew</h3><span class="pr" data-p="5.25,6.25,7.50"></span></li>
+    </ul>
+    <ul class="items" role="tabpanel" id="p-more" aria-labelledby="t-more" hidden>
+      <li><h3>Chai</h3><p>Snickerdoodle, Strawberry Horchata or Honey Blossom</p><span class="pr" data-p="5.50,6.50,7.95"></span></li>
+      <li><h3>Matcha</h3><p>Vanilla Bean, Strawberry Breeze or Toasted Coco</p><span class="pr" data-p="6.25,7.75"></span></li>
+      <li><h3>Frappe</h3><p>Cookie Crunch, Vanilla Creme or Cookie Butter Crumble</p><span class="pr" data-p="6.25,6.75,8.50"></span></li>
+      <li><h3>Macchiato</h3><p>Tiramisu, Salted Caramel or Maple Roll</p><span class="pr" data-p="5.50,5.95,7.95"></span></li>
+    </ul>
+    <ul class="items" role="tabpanel" id="p-lotus" aria-labelledby="t-lotus" hidden>
+      <li><h3>Blue Typhoon</h3><p>Almond, kiwi and blue raspberry</p><span class="pr" data-p="5.50,6.50,7.50"></span></li>
+      <li><h3>Pink Burst</h3><p>Strawberry, white chocolate and watermelon</p><span class="pr" data-p="5.50,6.50,7.50"></span></li>
+      <li><h3>The Stinger</h3><p>Lavender, pomegranate and blue raspberry</p><span class="pr" data-p="5.50,6.50,7.50"></span></li>
+      <li><h3>Pink Mirage</h3><p>Lemonade base, dragonfruit and dessert pear</p><span class="pr" data-p="5.50,6.50,7.50"></span></li>
+      <li><h3>Sunset Splash</h3><p>Strawberry, orange and pineapple</p><span class="pr" data-p="5.50,6.50,7.50"></span></li>
+      <li><h3>Electric Tide</h3><p>Mango, lime, blue raspberry and fresh lime</p><span class="pr" data-p="5.50,6.50,7.50"></span></li>
+      <li class="tip"><p>Make any Lotus a chiller for $5.95, $6.95 or $7.95.</p></li>
+    </ul>
+    <ul class="items" role="tabpanel" id="p-noncoffee" aria-labelledby="t-noncoffee" hidden>
+      <li><h3>Red Bull Infusions</h3><span class="pr" data-p="6.25,7.50,8.75"></span></li>
+      <li><h3>Smoothies</h3><p>Strawberry, Wildberry, Mango or Pina Colada</p><span class="pr" data-p="6.25,7.50,8.75"></span></li>
+      <li><h3>Chai Chiller</h3><span class="pr" data-p="6.25,7.50,8.75"></span></li>
+      <li><h3>Lemonade</h3><span class="pr" data-p="3.95,4.50,5.95"></span></li>
+      <li><h3>Lemonade Chiller</h3><span class="pr" data-p="4.25,4.95,5.95"></span></li>
+      <li><h3>Italian Soda</h3><span class="pr" data-p="4.25,4.95,5.95"></span></li>
+      <li><h3>Hot Chocolate</h3><span class="pr" data-p="2.75,3.75,4.75"></span></li>
+      <li><h3>Chocolate Milk</h3><span class="pr" data-p="2.75,3.75,4.75"></span></li>
+    </ul>
+    <ul class="items" role="tabpanel" id="p-extras" aria-labelledby="t-extras" hidden>
+      <li><h3>Breakfast Sandwich</h3><p>Quick bite</p><span class="pr" data-p="4.00"></span></li>
+      <li><h3>Egg Bites</h3><p>Quick bite</p><span class="pr" data-p="5.00"></span></li>
+      <li><h3>Muffins</h3><p>Quick bite</p><span class="pr" data-p="2.50"></span></li>
+      <li><h3>Cold Foam</h3><span class="pr" data-p="1.00"></span></li>
+      <li><h3>Whipped Cream</h3><span class="pr" data-p="1.00"></span></li>
+      <li><h3>Milk Alternative</h3><span class="pr" data-p="1.00"></span></li>
+      <li><h3>Boosted Energy</h3><span class="pr" data-p="1.00"></span></li>
+      <li><h3>Extra Shot</h3><p>Two shots for $1.00</p><span class="pr" data-p="0.75"></span></li>
+      <li><h3>Popping Pearls</h3><span class="pr" data-p="0.75"></span></li>
+      <li><h3>Lotus Cream</h3><span class="pr" data-p="0.50"></span></li>
+      <li><h3>Drizzle</h3><span class="pr" data-p="0.50"></span></li>
+      <li><h3>Extra Sweet</h3><span class="pr" data-p="0.50"></span></li>
+    </ul>
+    <div class="mb-foot"><span>Holiday drinks are here for the season. Everything else is on the board all year.</span><a href="tel:+13166489172">Questions? (316) 648-9172</a></div>
   </div>
 </div></section>
 
@@ -414,7 +473,7 @@ footer.site b{font-family:Lobster,cursive;font-weight:400;font-size:22px;color:v
   });
   /* menu board: tabs and size toggle */
   var board=document.querySelector('[data-board]'),size=1;
-  function paint(anim){board.querySelectorAll('.pr').forEach(function(p){p.textContent='$'+p.getAttribute('data-p').split(',')[size];if(anim){p.classList.remove('flip');void p.offsetWidth;p.classList.add('flip');}});}
+  function paint(anim){board.querySelectorAll('.pr').forEach(function(p){var v=p.getAttribute('data-p').split(',');if(v.length===1){p.textContent='$'+v[0];}else if(v[size]){p.textContent='$'+v[size];}else{p.innerHTML='<small>S or M only</small>';}if(anim){p.classList.remove('flip');void p.offsetWidth;p.classList.add('flip');}});}
   board.querySelectorAll('[data-size]').forEach(function(b){b.addEventListener('click',function(){size=+b.getAttribute('data-size');board.querySelectorAll('[data-size]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});paint(true);});});
   var tabs=board.querySelectorAll('[role=tab]');
   tabs.forEach(function(t,i){t.addEventListener('click',function(){tabs.forEach(function(x,j){var on=j===i;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});});
@@ -422,10 +481,11 @@ footer.site b{font-family:Lobster,cursive;font-weight:400;font-size:22px;color:v
   paint(false);
   /* assistant */
   var F={nodes:{
-    start:{say:["Hey, welcome to The Coffee Barn!","What are you in the mood for?"],opts:[["Something festive","fest"],["Lotus energy","lotus"],["Not a coffee person","non"],["Hours and location","hours"]]},
+    start:{say:["Hey, welcome to The Coffee Barn!","What are you in the mood for?"],opts:[["Something festive","fest"],["Lotus energy","lotus"],["Breakfast","food"],["Not a coffee person","non"],["Hours and location","hours"]]},
+    food:{say:["We have breakfast sandwiches for $4, egg bites for $5 and muffins for $2.50.","Pair it with a Golden Hour latte, caramel and vanilla."],opts:[["Coffee for a group","cap"],["When are you open?","hours"]]},
     fest:{say:["The Sleigh All Day and the Crème Brûlée Latte are holiday favorites.","Want it cold? Try the Peppermint Bark Cold Brew."],opts:[["Coffee for a group","cap"],["When are you open?","hours"]]},
-    lotus:{say:["Lotus drinks are mixed to order. Frostbite is blue raspberry, vanilla and dragonfruit, and Merry Berry is white peach and strawberry.","Sugar free? Ask for Cranberry Twist with sugar free white Lotus."],opts:[["Coffee for a group","cap"],["When are you open?","hours"]]},
-    non:{say:["No problem. Fireside Hot Cocoa or the Frosted Nog Chai are both great.","Lotus refreshers are caffeinated but taste like fruit, not coffee."],opts:[["When are you open?","hours"],["Coffee for a group","cap"]]},
+    lotus:{say:["Lotus drinks are mixed to order. Blue Typhoon is almond, kiwi and blue raspberry, and Sunset Splash is strawberry, orange and pineapple.","For the holidays, try Frostbite or Merry Berry. Any Lotus can be made a chiller too."],opts:[["Coffee for a group","cap"],["When are you open?","hours"]]},
+    non:{say:["No problem. Try a smoothie (strawberry, wildberry, mango or pina colada), an Italian soda or a Fireside Hot Cocoa.","Lotus drinks are caffeinated but taste like fruit, not coffee."],opts:[["When are you open?","hours"],["Coffee for a group","cap"]]},
     hours:{say:["We're at 1550 S Meridian Ave in Valley Center.","Monday to Friday 6 AM to 5 PM, Saturday 7 AM to 4 PM, closed Sunday."],opts:[["Coffee for a group","cap"],["Thanks!","end"]]},
     end:{say:["See you at the window!"]}},
     ask:"Planning a coffee run? Leave your name, number and roughly how many drinks, and the barn will text you to set it up.",
