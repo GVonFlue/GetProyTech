@@ -11,7 +11,7 @@
    Analytics is turned on for the project; until then that request 404s and
    nothing is counted.
 
-   NO PERSONAL DATA. Five events, each sent with a name only and no
+   NO PERSONAL DATA. Nine events, each sent with a name only and no
    properties: no email, phone, business name, website or src tag. The page
    view is Vercel's own (path and referrer, no cookies). */
 import { inject, track } from './vendor/vercel-analytics-2.0.1.js';
@@ -27,6 +27,10 @@ export const EVENTS = Object.freeze({
   teardownStarted: 'Teardown started',    // audit.html: a website scan began
   scoreStarted: 'Score started',          // score.html: the visitor picked their first answer
   scoreCompleted: 'Score completed',      // score.html: the CRM returned their score
+  christmasStarred: 'Christmas event starred',      // christmas.html: an event went on a visitor's plan
+  christmasToCalendar: 'Christmas plan to calendar', // christmas.html: a Google link or calendar file was used
+  christmasShared: 'Christmas plan shared',          // christmas.html: share sheet, text or copy link
+  christmasSignup: 'Christmas signup',               // christmas.html: the CRM saved an email signup
 });
 const NAMES = Object.values(EVENTS);
 
