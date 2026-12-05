@@ -535,10 +535,31 @@ let day=null,city='all',cat='all',q='',free=false,sort='top',past=false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(plan))}catch(x){}};
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3200)}
 
-/* snowfall */
-{const c=$('snow'),x=c.getContext('2d');let W,H;const F=[];const fit=()=>{W=c.width=innerWidth;H=c.height=innerHeight};fit();addEventListener('resize',fit);
-const n=Math.min(140,Math.round(innerWidth/9));for(let i=0;i<n;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.8,s:Math.random()*.7+.3,d:Math.random()*Math.PI*2});
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const tick=()=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';for(const f of F){f.y+=f.s;f.d+=.01;f.x+=Math.sin(f.d)*.4;if(f.y>H){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}requestAnimationFrame(tick)};tick()}}
+/* snowfall: real-looking six-sided crystals, each one different, drawn once
+   into small sprites and then drifted, spun and layered by depth. Distant
+   flakes are soft dots so the page stays light on phones. */
+{const c=$('snow'),x=c.getContext('2d');let W,H,dpr=Math.min(2,devicePixelRatio||1);
+const fit=()=>{W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(dpr,0,0,dpr,0,0)};fit();addEventListener('resize',fit);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function crystal(size){const cv=document.createElement('canvas');const S=Math.ceil(size*2*dpr);cv.width=cv.height=S;const g=cv.getContext('2d');g.scale(dpr,dpr);g.translate(size,size);
+const R=size*.86,style=Math.floor(Math.random()*3),lw=Math.max(.8,size/22);
+const branches=[];const nb=2+Math.floor(Math.random()*3);for(let i=0;i<nb;i++)branches.push({at:rnd(.28,.85),len:rnd(.16,.42)*(1.1-i*.12),ang:rnd(.75,1.05)});
+const plate=style===1?rnd(.18,.3):0,tips=style!==2;
+g.strokeStyle='rgba(255,255,255,.95)';g.fillStyle='rgba(255,255,255,.9)';g.lineCap='round';g.lineJoin='round';g.shadowColor='rgba(220,240,255,.9)';g.shadowBlur=size/5;
+for(let k=0;k<6;k++){g.save();g.rotate(k*Math.PI/3);g.lineWidth=lw*1.3;g.beginPath();g.moveTo(0,0);g.lineTo(0,-R);g.stroke();
+g.lineWidth=lw;for(const b of branches){const y=-R*b.at,l=R*b.len;g.beginPath();g.moveTo(0,y);g.lineTo(-Math.sin(b.ang)*l,y-Math.cos(b.ang)*l);g.moveTo(0,y);g.lineTo(Math.sin(b.ang)*l,y-Math.cos(b.ang)*l);g.stroke();
+if(style===2){const y2=y-Math.cos(b.ang)*l*.55,l2=l*.35;g.beginPath();g.moveTo(-Math.sin(b.ang)*l*.55,y2);g.lineTo(-Math.sin(b.ang)*l*.55-l2*.5,y2-l2*.6);g.moveTo(Math.sin(b.ang)*l*.55,y2);g.lineTo(Math.sin(b.ang)*l*.55+l2*.5,y2-l2*.6);g.stroke()}}
+if(tips){g.beginPath();g.arc(0,-R,lw*1.1,0,7);g.fill()}g.restore()}
+if(plate){g.lineWidth=lw;g.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3;g.lineTo(Math.sin(a)*R*plate,-Math.cos(a)*R*plate)}g.closePath();g.globalAlpha=.35;g.fill();g.globalAlpha=1;g.stroke()}
+g.beginPath();g.arc(0,0,lw*1.4,0,7);g.fill();return cv}
+const sprites=[];for(let i=0;i<14;i++)sprites.push(crystal(rnd(10,26)));
+const F=[];const n=Math.min(130,Math.round(innerWidth/9));
+for(let i=0;i<n;i++){const z=Math.random();const near=z>.55;F.push({x:Math.random()*W,y:Math.random()*H,z,near,img:sprites[i%sprites.length],sz:near?rnd(9,22)*(.6+z*.7):rnd(.8,2.2),s:(.25+z*.9)*rnd(.8,1.2),d:Math.random()*7,rot:Math.random()*7,spin:rnd(-.012,.012),a:near?rnd(.55,.95):rnd(.35,.7)})}
+F.sort((a,b)=>a.z-b.z);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const tick=()=>{x.clearRect(0,0,W,H);for(const f of F){f.y+=f.s;f.d+=.008+f.z*.006;f.x+=Math.sin(f.d)*(.25+f.z*.5);f.rot+=f.spin;
+if(f.y>H+30){f.y=-30;f.x=Math.random()*W}if(f.x<-30)f.x=W+30;if(f.x>W+30)f.x=-30;
+if(f.near){x.save();x.globalAlpha=f.a;x.translate(f.x,f.y);x.rotate(f.rot);x.drawImage(f.img,-f.sz,-f.sz,f.sz*2,f.sz*2);x.restore()}
+else{x.globalAlpha=f.a;x.fillStyle='#fff';x.beginPath();x.arc(f.x,f.y,f.sz,0,7);x.fill()}}x.globalAlpha=1;requestAnimationFrame(tick)};tick()}}
 
 /* filters */
 const cities=[...new Set(E.map(e=>e.y))].sort((a,b)=>a==='Wichita'?-1:b==='Wichita'?1:a.localeCompare(b));
