@@ -395,21 +395,12 @@ body.xm{background:#062419;color:#FFFDF7}
 
 <style>
 .signoff{text-align:center;max-width:780px;margin:0 auto;padding:70px 0 40px}
-.orn{overflow:visible;width:200px;height:248px;margin:0 auto 10px;display:block}
-.orn .sw{transform-origin:75px 0;animation:swing 3.2s ease-in-out infinite}
+.orn{display:block;width:min(240px,62vw);margin:0 auto 14px}
+.orn img{display:block;background:none!important;width:100%;height:auto;transform-origin:50% 0;animation:orn 3.2s cubic-bezier(.45,0,.55,1) infinite;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45)) drop-shadow(0 0 26px rgba(245,196,81,.25))}
+@keyframes orn{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
 </style>
 <section class="wrap signoff" aria-label="About this calendar">
-  <svg class="orn" viewBox="0 0 150 186" aria-hidden="true">
-    <defs><clipPath id="oc"><circle cx="75" cy="112" r="60"/></clipPath><radialGradient id="og" cx=".35" cy=".3"><stop offset="0" stop-color="#2A8A63"/><stop offset="1" stop-color="#0B3B2C"/></radialGradient></defs>
-    <g class="sw">
-      <path d="M75 0 V44" stroke="#F5C451" stroke-width="2"/>
-      <rect x="62" y="40" width="26" height="14" rx="3" fill="#F5C451"/>
-      <circle cx="75" cy="112" r="64" fill="#F5C451"/><circle cx="75" cy="112" r="60" fill="url(#og)"/>
-      <image href="/images/proytech-dog.png" x="-22" y="46" width="180" height="166" clip-path="url(#oc)"/>
-      <g transform="translate(-12 10) rotate(-12 84 66)"><path d="M58 68 Q80 30 112 58 L116 68 Q86 56 58 68Z" fill="#D7263D"/><rect x="52" y="62" width="62" height="11" rx="5.5" fill="#FFFDF7"/><circle cx="117" cy="68" r="7" fill="#FFFDF7"/></g>
-      <circle cx="50" cy="86" r="10" fill="#fff" opacity=".14"/>
-    </g>
-  </svg>
+  <picture class="orn"><source srcset="/images/roxie-ornament.webp" type="image/webp"><img src="/images/roxie-ornament.png" alt="Roxie, the ProyTech dog, in a Santa hat inside a Christmas ornament" width="520" height="719" loading="lazy"></picture>
   <h2 class="ttl">Merry Christmas, <em>Wichita</em></h2>
   <p class="sub" style="font-size:1.05rem">Know an event we missed? Text the name, date and place to <a href="sms:9013353905" style="color:var(--gold2)">901-335-3905</a> and we'll add it. Dates come from Visit Wichita, Downtown Wichita and the venues themselves. Times can change, so check with the venue before you buy tickets.</p>
   <p class="sub" style="font-size:1.05rem;margin-top:12px">Made with love by Roxie and the ProyTech team, a Wichita crew that builds websites and the systems behind them for local businesses.</p>
