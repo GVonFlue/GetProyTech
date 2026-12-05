@@ -248,7 +248,8 @@ body.xm{background:#062419;color:#FFFDF7}
 .tg.free{background:rgba(245,196,81,.2);color:var(--gold2)}
 .ev h3{font-weight:800;font-size:1.3rem;line-height:1.12}
 .where{font-size:.9rem;color:var(--dim)}
-.where a{color:var(--gold2)}
+.where a,.lnk{color:var(--gold2)}
+.lnk{font:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;font-weight:600}
 .ev p{font-size:.95rem;color:#E3EFE8;line-height:1.5}
 .warn{font-size:.8rem;font-weight:700;color:var(--gold2)}
 .pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
@@ -394,7 +395,7 @@ body.xm{background:#062419;color:#FFFDF7}
 
 <style>
 .signoff{text-align:center;max-width:780px;margin:0 auto;padding:70px 0 40px}
-.orn{width:200px;height:248px;margin:0 auto 10px;display:block}
+.orn{overflow:visible;width:200px;height:248px;margin:0 auto 10px;display:block}
 .orn .sw{transform-origin:75px 0;animation:swing 3.2s ease-in-out infinite}
 </style>
 <section class="wrap signoff" aria-label="About this calendar">
@@ -415,6 +416,31 @@ body.xm{background:#062419;color:#FFFDF7}
   <p style="margin-top:18px"><a class="xb ghost" href="/websites">See what we build</a></p>
 </section>
 </main>
+<style>
+.dv{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center}
+.dv[hidden]{display:none}
+.dv-bg{position:absolute;inset:0;background:rgba(2,14,10,.78);backdrop-filter:blur(4px)}
+.dv-box{position:relative;width:min(96vw,1400px);height:92vh;background:#062419;border:1px solid var(--gold);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.dv-top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}
+.dv-info{min-width:0}.dv-info b{display:block;font-family:var(--xf);font-size:1.15rem}.dv-info span{font-size:.85rem;color:var(--dim)}
+.dv-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dv-x{font:inherit;font-size:28px;line-height:1;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,253,247,.3);background:transparent;color:#fff;cursor:pointer}
+.dv-frame{position:relative;flex:1;background:#fff}
+.dv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+.dv-wait{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;text-align:center;color:#0B3B2C;font-weight:700;padding:20px}
+.dv-wait small{font-weight:500;color:#4a5d55;max-width:40ch}
+@media (max-width:600px){.dv-box{width:100vw;height:100%;border-radius:0}.dv-acts .b.sm{min-height:36px}}
+</style>
+<div class="dv" id="dv" hidden role="dialog" aria-modal="true" aria-labelledby="dvT">
+  <div class="dv-bg" data-close></div>
+  <div class="dv-box">
+    <div class="dv-top">
+      <div class="dv-info"><b id="dvT"></b><span id="dvS"></span></div>
+      <div class="dv-acts"><button class="b sm" id="dvStar"></button><a class="b sm" id="dvDir" target="_blank" rel="noopener">Directions</a><a class="b sm" id="dvOpen" target="_blank" rel="noopener">Open in new tab</a><button class="dv-x" data-close aria-label="Close">×</button></div>
+    </div>
+    <div class="dv-frame"><div class="dv-wait" id="dvWait">Loading their page…<small>If it stays blank, that site doesn't allow previews. Tap <b>Open in new tab</b> above.</small></div><iframe id="dvF" title="Event website" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+</div>
 <a class="bar" id="bar" href="#plan">★ <span id="barN">0</span> in my plan · send to calendar</a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <footer>
@@ -542,7 +568,7 @@ $('cal').innerHTML=h;$('clearDay').hidden=!day}
 function card(e){const p=plan[e.id];const isPast=!e.up.length||(day&&day<TODAY);
 const d=p?p.d:(day&&e.ds.includes(day)?day:(e.up[0]||e.ds[0]));const st=p?p.st:startFor(e,d),en=p?p.en:e.en;
 const tags=`<div class="tags"><span class="tg city">${esc(e.y)}</span><span class="tg">${esc(CATS[e.c])}</span>${e.f?'<span class="tg free">Free</span>':''}</div>`;
-const head=`${tags}<h3>${esc(e.t)}</h3><div class="where">${esc(e.v)} · ${esc(e.p)} · <a href="${esc(e.u)}" target="_blank" rel="noopener">Details</a></div><p>${esc(e.n)}</p>`;
+const head=`${tags}<h3>${esc(e.t)}</h3><div class="where">${esc(e.v)} · ${esc(e.p)} · <button type="button" class="lnk" data-detail="${e.id}">Details</button></div><p>${esc(e.n)}</p>`;
 if(isPast&&!p)return `<article class="ev was">${head}<div class="warn" style="color:var(--dim)">Already happened${e.ds.length===1?' ('+esc(fmtDay(e.ds[0]))+')':''}</div></article>`;
 const sel=e.up.length>1&&!p?`<select data-d="${e.id}" aria-label="Day for ${esc(e.t)}">${e.up.map(x=>`<option value="${x}"${x===d?' selected':''}>${esc(fmtDay(x))}</option>`).join('')}</select>`:`<select disabled aria-label="Date"><option>${esc(fmtDay(d))}</option></select>`;
 return `<article class="ev${p?' on':''}">${head}${e.tk?'':'<div class="warn">Time not posted yet, so check the venue.</div>'}
@@ -571,13 +597,13 @@ function render(){renderCal();renderList();renderPlan()}
 
 /* map (Leaflet + OpenStreetMap). Pins are approximate; Directions uses the street address. */
 let map=null,layer=null;
-function renderMap(list){if(!window.L)return;if(!map){map=L.map('map',{scrollWheelZoom:false}).setView([37.69,-97.34],11);
+function renderMap(list){if(!window.L)return;if(!map){map=L.map('map',{scrollWheelZoom:true,dragging:true,wheelPxPerZoomLevel:90}).setView([37.69,-97.34],11);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);layer=L.layerGroup().addTo(map)}
 layer.clearLayers();const pts=[];const groups={};
 list.filter(e=>e.g).forEach(e=>{const k=e.g.join(',');(groups[k]=groups[k]||[]).push(e)});
 Object.values(groups).forEach(g=>{g.forEach((e,i)=>{const ll=[e.g[0]+i*.0009,e.g[1]+i*.0009];pts.push(ll);const on=!!plan[e.id];
 const m=L.circleMarker(ll,{radius:on?11:8,color:on?'#FFE29A':'#062419',weight:on?3:2,fillColor:CCOL[e.c],fillOpacity:.95});
-m.bindPopup(()=>`<b>${esc(e.t)}</b>${esc(e.v)}<br>${esc(e.y)} · ${esc(e.p)}<div class="pa"><button data-star="${e.id}">${plan[e.id]?'Remove from plan':'Add to my plan'}</button><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.a)}" target="_blank" rel="noopener">Directions</a></div>`);m.addTo(layer)})});
+m.bindPopup(()=>`<b>${esc(e.t)}</b>${esc(e.v)}<br>${esc(e.y)} · ${esc(e.p)}<div class="pa"><button data-detail="${e.id}">Details</button><button data-star="${e.id}">${plan[e.id]?'Remove from plan':'Add to my plan'}</button><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.a)}" target="_blank" rel="noopener">Directions</a></div>`);m.addTo(layer)})});
 if(pts.length&&(city!=='all'||day||q))map.fitBounds(pts,{padding:[30,30],maxZoom:13})}
 
 /* delivery */
@@ -605,7 +631,8 @@ $('dropShared').onclick=()=>{$('sharedBox').innerHTML='';history.replaceState(nu
 setTimeout(()=>$('plan').scrollIntoView({behavior:'smooth'}),400)}
 
 /* events. Analytics names are the fixed list in js/analytics.js. */
-document.addEventListener('click',ev=>{const t=ev.target.closest('[data-day],[data-cat],[data-star],[data-ics],[data-g],[data-pg],#clearDay,#showPast,#icsAll,#gList,#shareBtn,#copyBtn,#printBtn');if(!t)return;
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-detail],[data-day],[data-cat],[data-star],[data-ics],[data-g],[data-pg],#clearDay,#showPast,#icsAll,#gList,#shareBtn,#copyBtn,#printBtn');if(!t)return;
+if(t.dataset.detail){openDetail(t.dataset.detail);return}
 if(t.dataset.day){day=day===t.dataset.day?null:t.dataset.day;render();document.querySelector('.list-head').scrollIntoView({behavior:'smooth',block:'start'});return}
 if(t.dataset.cat){cat=t.dataset.cat;document.querySelectorAll('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',b===t));render();return}
 if(t.dataset.star){const id=t.dataset.star;if(plan[id]){delete plan[id];toast('Removed from your plan')}else{const x=readCard(id);plan[id]={d:x.d,st:x.st,en:x.en};try{if(window.ptTrack)window.ptTrack('Christmas event starred')}catch(_){}toast('★ Added. Your plan is below the map')}save();if(map)map.closePopup();render();return}
@@ -623,6 +650,21 @@ document.addEventListener('change',ev=>{const s=ev.target;if(s.dataset&&s.datase
 if(s.id==='city'){city=s.value;render()}if(s.id==='free'){free=s.checked;render()}if(s.id==='sort'){sort=s.value;renderList()}});
 $('q').addEventListener('input',ev=>{q=ev.target.value.trim().toLowerCase();renderCal();renderList()});
 
+
+/* in-page viewer for an event's own website. Some sites refuse to be shown
+   inside another site (their choice); the browser gives no reliable signal
+   for that, so the note under the frame and "Open in new tab" always show. */
+let dvLast=null;
+function openDetail(id){const e=byId[id];if(!e)return;dvLast=document.activeElement;if(map)map.closePopup();
+$('dvT').textContent=e.t;$('dvS').textContent=`${e.v} · ${e.y} · ${e.p}`;
+$('dvDir').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.a);
+$('dvOpen').href=/^https:\/\//.test(e.u)?e.u:'#';
+const sb=$('dvStar');sb.dataset.star=id;sb.textContent=plan[id]?'★ In my plan':'☆ Add to my plan';sb.className='b sm'+(plan[id]?' star on':' star');
+$('dvWait').hidden=false;const f=$('dvF');f.onload=()=>{$('dvWait').hidden=true};f.src=/^https:\/\//.test(e.u)?e.u:'about:blank';
+$('dv').hidden=false;document.documentElement.style.overflow='hidden';$('dvT').focus&&sb.focus()}
+function closeDetail(){$('dv').hidden=true;$('dvF').src='about:blank';document.documentElement.style.overflow='';if(dvLast&&dvLast.focus)dvLast.focus()}
+document.addEventListener('click',ev=>{if(ev.target.closest('[data-close]'))closeDetail();const st=ev.target.closest('#dvStar');if(st)setTimeout(()=>{const id=st.dataset.star;st.textContent=plan[id]?'★ In my plan':'☆ Add to my plan';st.className='b sm star'+(plan[id]?' on':'')},0)});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('dv').hidden)closeDetail()});
 /* email signup: /api/christmas-signup forwards it to the CRM's website lead door */
 $('joinForm').addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target,msg=$('joinMsg'),btn=$('joinBtn');
 const firstName=f.firstName.value.trim(),email=f.email.value.trim();msg.className='';
