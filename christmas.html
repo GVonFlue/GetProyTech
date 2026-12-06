@@ -144,7 +144,7 @@ body.xm{background:#062419;color:#FFFDF7}
 .ttl{font-weight:900;font-size:clamp(1.7rem,3.4vw,2.6rem);letter-spacing:-.01em;line-height:1.05}
 .ttl em{font-style:italic;color:var(--gold)}
 .sub{color:var(--dim);margin-top:6px}
-.cal-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:70px}
+.cal-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:140px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cal .wd{font-size:.72rem;color:var(--dim);text-align:center;font-weight:700;padding-bottom:2px}
 .dc{position:relative;min-height:66px;border-radius:12px;border:1px solid rgba(255,253,247,.14);background:rgba(6,36,25,.55);color:var(--snow);cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:7px 8px;font:inherit;text-align:left;transition:transform .15s ease,background .15s ease}
@@ -168,7 +168,10 @@ body.xm{background:#062419;color:#FFFDF7}
 .tog{display:flex!important;align-items:center;gap:10px!important;font-size:.95rem!important;color:var(--snow)!important;min-height:40px;cursor:pointer}
 .tog input{width:22px;height:22px;accent-color:var(--cran)}
 .mini{font-size:.85rem;color:var(--dim)}
-.elf{position:absolute;top:-58px;left:30px;width:96px;height:70px;pointer-events:none}
+.elf{position:absolute;top:-128px;left:22px;width:136px;pointer-events:none;z-index:2;animation:peek 5s ease-in-out infinite;transform-origin:50% 100%}
+.elf img,.santa img{display:block;width:100%;height:auto;background:none!important}
+@keyframes peek{0%,100%{transform:translateY(16px) rotate(-2deg)}35%,70%{transform:translateY(0) rotate(2deg)}}
+@media (max-width:600px){.elf{width:104px;top:-98px}.cal-wrap{margin-top:110px}}
 .blink{animation:blink 4s infinite}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 .elf .bell{transform-origin:62px 6px;animation:swing 1.8s ease-in-out infinite}
@@ -181,14 +184,7 @@ body.xm{background:#062419;color:#FFFDF7}
   <p class="sub">Tap a day to see what's on. Red days are on your plan.</p>
   <div class="cal-wrap">
     <div class="panel">
-      <svg class="elf" viewBox="0 0 96 70" aria-hidden="true">
-        <path d="M18 34 Q40 -14 70 6 Q60 16 76 34 Z" fill="#1F8A5B"/><g class="bell"><circle cx="70" cy="8" r="6" fill="#F5C451"/></g>
-        <rect x="14" y="30" width="64" height="9" rx="4" fill="#FFFDF7"/>
-        <ellipse cx="46" cy="52" rx="26" ry="20" fill="#FCD9BD"/><path d="M18 46 l-12 -8 4 14 z M74 46 l12 -8 -4 14 z" fill="#FCD9BD"/>
-        <g class="blink" style="transform-origin:46px 50px"><circle cx="37" cy="50" r="3.4" fill="#2A1608"/><circle cx="55" cy="50" r="3.4" fill="#2A1608"/></g>
-        <circle cx="30" cy="58" r="4" fill="#F7A7A7" opacity=".7"/><circle cx="62" cy="58" r="4" fill="#F7A7A7" opacity=".7"/>
-        <rect x="10" y="64" width="16" height="10" rx="5" fill="#FCD9BD"/><rect x="66" y="64" width="16" height="10" rx="5" fill="#FCD9BD"/>
-      </svg>
+      <picture class="elf"><source srcset="/images/christmas/elf-peek.webp" type="image/webp"><img src="/images/christmas/elf-peek.png" alt="" width="440" height="452" loading="lazy" decoding="async"></picture>
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px"><h3 style="font-weight:900;font-size:1.5rem">December 2026</h3><button class="chip" id="clearDay" hidden>All of December</button></div>
       <div class="cal" id="cal"></div>
     </div>
@@ -207,7 +203,9 @@ body.xm{background:#062419;color:#FFFDF7}
 
 <style>
 .list-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin:60px 0 16px;position:relative}
-.santa{width:120px;height:150px;flex:none;margin-bottom:-10px}
+.santa{width:150px;flex:none;margin-bottom:-10px;transform-origin:50% 100%;animation:rock 2.6s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@media (max-width:600px){.santa{width:104px}}
 .santa .belly{transform-origin:60px 110px;animation:belly 1.2s ease-in-out infinite}
 @keyframes belly{50%{transform:scale(1.04,.97)}}
 .santa .arm{transform-origin:88px 82px;animation:wave 1.4s ease-in-out infinite}
@@ -242,18 +240,7 @@ body.xm{background:#062419;color:#FFFDF7}
 <section class="wrap" aria-label="Events">
   <div class="list-head">
     <div><h2 class="ttl" id="listTitle">Everything in December</h2><p class="sub" id="count"></p></div>
-    <svg class="santa" viewBox="0 0 120 150" aria-hidden="true">
-      <ellipse cx="60" cy="144" rx="40" ry="5" fill="#000" opacity=".25"/>
-      <g class="belly"><path d="M20 140 Q14 86 60 78 Q106 86 100 140 Z" fill="#D7263D"/><rect x="18" y="112" width="84" height="12" rx="3" fill="#1C1C1C"/><rect x="52" y="110" width="16" height="16" rx="2" fill="none" stroke="#F5C451" stroke-width="3"/><path d="M60 80 V112" stroke="#FFFDF7" stroke-width="7"/></g>
-      <rect x="30" y="136" width="22" height="10" rx="4" fill="#1C1C1C"/><rect x="68" y="136" width="22" height="10" rx="4" fill="#1C1C1C"/>
-      <path d="M32 86 Q16 100 22 116" stroke="#D7263D" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="22" cy="118" r="7" fill="#1C1C1C"/>
-      <g class="arm"><path d="M88 82 Q104 66 104 48" stroke="#D7263D" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="104" cy="44" r="7" fill="#1C1C1C"/></g>
-      <circle cx="60" cy="52" r="24" fill="#FCD9BD"/>
-      <path d="M36 54 Q38 92 60 96 Q82 92 84 54 Q74 66 60 64 Q46 66 36 54 Z" fill="#FFFDF7"/>
-      <path d="M48 62 q12 -8 24 0 q-12 6 -24 0z" fill="#FFFDF7"/><circle cx="60" cy="58" r="4" fill="#F29A8A"/>
-      <g class="blink" style="transform-origin:60px 48px"><circle cx="51" cy="48" r="2.6" fill="#2A1608"/><circle cx="69" cy="48" r="2.6" fill="#2A1608"/></g>
-      <path d="M34 38 Q60 -6 92 30 L96 40 Q60 24 34 38Z" fill="#D7263D"/><rect x="32" y="34" width="56" height="10" rx="5" fill="#FFFDF7"/><circle cx="96" cy="40" r="7" fill="#FFFDF7"/>
-    </svg>
+    <picture class="santa"><source srcset="/images/christmas/santa-wave.webp" type="image/webp"><img src="/images/christmas/santa-wave.png" alt="" width="420" height="604" loading="lazy" decoding="async"></picture>
   </div>
   <div class="grid" id="grid"></div>
   <div class="more"><button class="b" id="showPast" hidden>Show events that already happened</button></div>
