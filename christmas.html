@@ -512,6 +512,8 @@ const byId=Object.fromEntries(E.map(e=>[e.id,e]));
 const fmtDay=s=>new Date(s+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
 const fmtT=t=>{let[h,m]=t.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return h+(m?':'+String(m).padStart(2,'0'):'')+' '+ap};
 const startFor=(e,d)=>(e.ts&&e.ts[d])||e.st;
+/* A per-date start (matinees) keeps the show's normal length; using e.en there made a 2pm show end at 10pm. */
+const endFor=(e,d)=>{const s=startFor(e,d);if(s===e.st)return e.en;const m=t=>+t.slice(0,2)*60+ +t.slice(3);const x=Math.min(23*60+59,m(s)+m(e.en)-m(e.st));return String(x/60|0).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
 const KEY='pt-xmas-2026';
 let plan={};try{plan=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(x){}
 Object.keys(plan).forEach(k=>{if(!byId[k])delete plan[k]});
@@ -580,7 +582,7 @@ return `<button class="dc${d<TODAY?' past':''}${d===TODAY?' today':''}${mine?' m
 $('cal').innerHTML=h;$('clearDay').hidden=!day}
 
 function card(e){const p=plan[e.id];const isPast=!e.up.length||(day&&day<TODAY);
-const d=p?p.d:(day&&e.ds.includes(day)?day:(e.up[0]||e.ds[0]));const st=p?p.st:startFor(e,d),en=p?p.en:e.en;
+const d=p?p.d:(day&&e.ds.includes(day)?day:(e.up[0]||e.ds[0]));const st=p?p.st:startFor(e,d),en=p?p.en:endFor(e,d);
 const tags=`<div class="tags"><span class="tg city">${esc(e.y)}</span><span class="tg">${esc(CATS[e.c])}</span>${e.f?'<span class="tg free">Free</span>':''}</div>`;
 const head=`${tags}<h3>${esc(e.t)}</h3><div class="where">${esc(e.v)} · ${esc(e.p)} · <button type="button" class="lnk" data-detail="${e.id}">Details</button></div><p>${esc(e.n)}</p>`;
 if(isPast&&!p)return `<article class="ev was">${head}<div class="warn" style="color:var(--dim)">Already happened${e.ds.length===1?' ('+esc(fmtDay(e.ds[0]))+')':''}</div></article>`;
@@ -624,14 +626,14 @@ if(pts.length&&(city!=='all'||day||q))map.fitBounds(pts,{padding:[30,30],maxZoom
 function gLink(e,d,st,en){const z=(x,t)=>x.replace(/-/g,'')+'T'+t.replace(':','')+'00';return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:e.t,dates:z(d,st)+'/'+z(d,en),ctz:'America/Chicago',location:e.a,details:desc(e)})}
 const desc=e=>`${e.n}\n${e.v} · ${e.p}${e.tk?'':'\nStart time not posted by the venue, check before you go.'}\nDetails: ${e.u}\n\nFrom the Wichita Christmas 2026 calendar: https://www.getproytech.com/christmas`;
 const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1');
-const fold=l=>{const o=[];while(l.length>74){o.push(l.slice(0,74));l=' '+l.slice(74)}o.push(l);return o.join('\r\n')};
+const fold=l=>{const te=new TextEncoder(),o=[];let cur='',n=0;for(const ch of l){const b=te.encode(ch).length;if(n+b>74){o.push(cur);cur=' ';n=1}cur+=ch;n+=b}o.push(cur);return o.join('\r\n')};
 function ics(items){const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ProyTech//Wichita Christmas 2026//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Wichita Christmas 2026',
 'BEGIN:VTIMEZONE','TZID:America/Chicago','BEGIN:STANDARD','DTSTART:19701101T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','TZOFFSETFROM:-0500','TZOFFSETTO:-0600','TZNAME:CST','END:STANDARD','BEGIN:DAYLIGHT','DTSTART:19700308T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','TZOFFSETFROM:-0600','TZOFFSETTO:-0500','TZNAME:CDT','END:DAYLIGHT','END:VTIMEZONE'];
-items.forEach(x=>{const z=t=>x.d.replace(/-/g,'')+'T'+t.replace(':','')+'00';L.push('BEGIN:VEVENT','UID:'+x.e.id+'-'+x.d+'@getproytech.com','DTSTAMP:'+now,'DTSTART;TZID=America/Chicago:'+z(x.st),'DTEND;TZID=America/Chicago:'+z(x.en),fold('SUMMARY:'+icsEsc(x.e.t)),fold('LOCATION:'+icsEsc(x.e.a)),fold('DESCRIPTION:'+icsEsc(desc(x.e))),'URL:'+x.e.u,'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(x.e.t),'END:VALARM','END:VEVENT')});
+items.forEach(x=>{const z=t=>x.d.replace(/-/g,'')+'T'+t.replace(':','')+'00';L.push('BEGIN:VEVENT','UID:'+x.e.id+'-'+x.d+'@getproytech.com','DTSTAMP:'+now,'DTSTART;TZID=America/Chicago:'+z(x.st),'DTEND;TZID=America/Chicago:'+z(x.en),fold('SUMMARY:'+icsEsc(x.e.t)),fold('LOCATION:'+icsEsc(x.e.a)),fold('DESCRIPTION:'+icsEsc(desc(x.e))),fold('URL:'+x.e.u),'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(x.e.t),'END:VALARM','END:VEVENT')});
 L.push('END:VCALENDAR');return L.join('\r\n')}
 function download(items,name){const blob=new Blob([ics(items)],{type:'text/calendar;charset=utf-8'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 function readCard(id){const e=byId[id],p=plan[id];if(p)return{e,...p};const s=document.querySelector(`#grid [data-d="${id}"]`);const d=s?s.value:(day&&e.ds.includes(day)?day:(e.up[0]||e.ds[0]));
-let st=(document.querySelector(`#grid [data-s="${id}"]`)||{}).value||startFor(e,d),en=(document.querySelector(`#grid [data-e="${id}"]`)||{}).value||e.en;if(en<=st)en=st;return{e,d,st,en}}
+let st=(document.querySelector(`#grid [data-s="${id}"]`)||{}).value||startFor(e,d),en=(document.querySelector(`#grid [data-e="${id}"]`)||{}).value||endFor(e,d);if(en<=st)en=st;return{e,d,st,en}}
 const enc=()=>btoa(planItems().map(x=>[x.e.id,x.d.slice(5).replace('-',''),x.st.replace(':',''),x.en.replace(':','')].join('.')).join('~')).replace(/=+$/,'');
 function shareUrl(){return 'https://www.getproytech.com/christmas#plan='+enc()}
 function planText(){return 'My Wichita Christmas plan:\n'+planItems().map(x=>`${fmtDay(x.d)} ${fmtT(x.st)}: ${x.e.t} (${x.e.v}, ${x.e.y})`).join('\n')+'\n\nAdd them to your calendar: '+shareUrl()}
@@ -660,7 +662,7 @@ if(t.id==='gList'){toast('Tap Google next to each event in your plan');$('planLi
 if(t.id==='shareBtn'){const text=planText();try{if(window.ptTrack)window.ptTrack('Christmas plan shared')}catch(_){}if(navigator.share){navigator.share({title:'My Wichita Christmas plan',text}).catch(()=>{})}else{location.href='sms:?&body='+encodeURIComponent(text)}return}
 if(t.id==='copyBtn'){try{if(window.ptTrack)window.ptTrack('Christmas plan shared')}catch(_){}navigator.clipboard.writeText(shareUrl()).then(()=>toast('Link copied. Anyone who opens it can add your plan'),()=>toast(shareUrl()));return}
 if(t.id==='printBtn'){window.print();return}});
-document.addEventListener('change',ev=>{const s=ev.target;if(s.dataset&&s.dataset.d){const e=byId[s.dataset.d];if(e.ts){const i=document.querySelector(`#grid [data-s="${e.id}"]`);if(i)i.value=startFor(e,s.value)}}
+document.addEventListener('change',ev=>{const s=ev.target;if(s.dataset&&s.dataset.d){const e=byId[s.dataset.d];if(e.ts){const i=document.querySelector(`#grid [data-s="${e.id}"]`);if(i)i.value=startFor(e,s.value);const j=document.querySelector(`#grid [data-e="${e.id}"]`);if(j)j.value=endFor(e,s.value)}}
 if(s.id==='city'){city=s.value;render()}if(s.id==='free'){free=s.checked;render()}if(s.id==='sort'){sort=s.value;renderList()}});
 $('q').addEventListener('input',ev=>{q=ev.target.value.trim().toLowerCase();renderCal();renderList()});
 
