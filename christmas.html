@@ -408,25 +408,31 @@ body.xm{background:#062419;color:#FFFDF7}
 .dv{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center}
 .dv[hidden]{display:none}
 .dv-bg{position:absolute;inset:0;background:rgba(2,14,10,.78);backdrop-filter:blur(4px)}
-.dv-box{position:relative;width:min(96vw,1400px);height:92vh;background:#062419;border:1px solid var(--gold);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.dv-box{position:relative;width:min(96vw,820px);max-height:92vh;background:#062419;border:1px solid var(--gold);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .dv-top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}
 .dv-info{min-width:0}.dv-info b{display:block;font-family:var(--xf);font-size:1.15rem}.dv-info span{font-size:.85rem;color:var(--dim)}
 .dv-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .dv-x{font:inherit;font-size:28px;line-height:1;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,253,247,.3);background:transparent;color:#fff;cursor:pointer}
-.dv-frame{position:relative;flex:1;background:#fff}
-.dv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
-.dv-wait{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;text-align:center;color:#0B3B2C;font-weight:700;padding:20px}
-.dv-wait small{font-weight:500;color:#4a5d55;max-width:40ch}
-@media (max-width:600px){.dv-box{width:100vw;height:100%;border-radius:0}.dv-acts .b.sm{min-height:36px}}
+.dv-body{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;padding:18px;overflow:auto}
+.dv-facts{display:grid;gap:12px;align-content:start}
+.dv-facts dt{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.dv-facts dd{margin:2px 0 0;font-size:1rem;line-height:1.45}
+.dv-map{min-height:260px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.dv-foot{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 18px}
+.dv-note{font-size:.82rem;color:var(--dim);padding:0 18px 16px}
+@media (max-width:700px){.dv-box{overflow:auto}.dv-body{grid-template-columns:1fr;overflow:visible}.dv-map{min-height:200px}}
+@media (max-width:600px){.dv-box{width:100vw;height:100%;max-height:100%;border-radius:0}.dv-acts .b.sm{min-height:36px}}
 </style>
 <div class="dv" id="dv" hidden role="dialog" aria-modal="true" aria-labelledby="dvT">
   <div class="dv-bg" data-close></div>
   <div class="dv-box">
     <div class="dv-top">
       <div class="dv-info"><b id="dvT"></b><span id="dvS"></span></div>
-      <div class="dv-acts"><button class="b sm" id="dvStar"></button><a class="b sm" id="dvDir" target="_blank" rel="noopener">Directions</a><a class="b sm" id="dvOpen" target="_blank" rel="noopener">Open in new tab</a><button class="dv-x" data-close aria-label="Close">×</button></div>
+      <div class="dv-acts"><button class="b sm" id="dvStar"></button><a class="b sm" id="dvDir" target="_blank" rel="noopener">Directions</a><button class="dv-x" data-close aria-label="Close">×</button></div>
     </div>
-    <div class="dv-frame"><div class="dv-wait" id="dvWait">Loading their page…<small>If it stays blank, that site doesn't allow previews. Tap <b>Open in new tab</b> above.</small></div><iframe id="dvF" title="Event website" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <div class="dv-body"><dl class="dv-facts" id="dvFacts"></dl><div class="dv-map" id="dvMap" aria-label="Map"></div></div>
+    <div class="dv-foot"><a class="b sm main" id="dvOpen" target="_blank" rel="noopener">Visit their website ↗</a><a class="b sm" id="dvG" data-g="" href="#" target="_blank" rel="noopener">Add to Google</a><button class="b sm" id="dvIcs" data-ics="">Apple / Outlook</button></div>
+    <p class="dv-note">Their website opens in a new tab. Come back here to keep planning, your stars are saved.</p>
   </div>
 </div>
 <a class="bar" id="bar" href="#plan">★ <span id="barN">0</span> in my plan · send to calendar</a>
@@ -711,9 +717,18 @@ $('dvT').textContent=e.t;$('dvS').textContent=`${e.v} · ${e.y} · ${e.p}`;
 $('dvDir').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.a);
 $('dvOpen').href=/^https:\/\//.test(e.u)?e.u:'#';
 const sb=$('dvStar');sb.dataset.star=id;sb.textContent=plan[id]?'★ In my plan':'☆ Add to my plan';sb.className='b sm'+(plan[id]?' star on':' star');
-$('dvWait').hidden=false;const f=$('dvF');f.onload=()=>{$('dvWait').hidden=true};f.src=/^https:\/\//.test(e.u)?e.u:'about:blank';
-$('dv').hidden=false;document.documentElement.style.overflow='hidden';$('dvT').focus&&sb.focus()}
-function closeDetail(){$('dv').hidden=true;$('dvF').src='about:blank';document.documentElement.style.overflow='';if(dvLast&&dvLast.focus)dvLast.focus()}
+/* Our own card, not their site in a frame: many venue sites refuse to be framed and showed a broken page. */
+const up=e.up.length?e.up:e.ds;const when=!up.length?'':up.length===1?fmtDay(up[0]):up.length<=5?up.map(fmtDay).join(', '):`${fmtDay(up[0])} to ${fmtDay(up[up.length-1])} (${up.length} nights)`;
+const st=startFor(e,up[0]),en=endFor(e,up[0]);
+const rows=[['When',when],/* nightly displays are open for hours; the start/end is only the calendar slot we suggest, so say so */
+[up.length>5&&e.c==='lights'?'Calendar slot':'Time',e.tk?`${fmtT(st)} to ${fmtT(en)}${e.ts?' (some days differ)':''}${up.length>5&&e.c==='lights'?'. Open longer, see below':''}`:'Not posted yet, check before you go'],['Where',`${e.v}, ${e.a}`],['Cost',e.p],['Good to know',e.n]].filter(r=>r[1]);
+$('dvFacts').innerHTML=rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+$('dvG').dataset.g=id;$('dvIcs').dataset.ics=id;$('dvOpen').hidden=!/^https:\/\//.test(e.u);
+$('dv').hidden=false;document.documentElement.style.overflow='hidden';dvMapShow(e);$('dvT').focus&&sb.focus()}
+let dvMap=null;
+function dvMapShow(e){if(!window.L||!e.g){$('dvMap').hidden=true;return}$('dvMap').hidden=false;if(!dvMap){dvMap=L.map('dvMap',{scrollWheelZoom:false,zoomControl:true});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(dvMap)}
+dvMap.eachLayer(l=>{if(l instanceof L.CircleMarker)dvMap.removeLayer(l)});L.circleMarker(e.g,{radius:10,color:'#062419',weight:2,fillColor:CCOL[e.c],fillOpacity:.95}).addTo(dvMap);dvMap.setView(e.g,14);setTimeout(()=>dvMap.invalidateSize(),60)}
+function closeDetail(){$('dv').hidden=true;document.documentElement.style.overflow='';if(dvLast&&dvLast.focus)dvLast.focus()}
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-close]'))closeDetail();const st=ev.target.closest('#dvStar');if(st)setTimeout(()=>{const id=st.dataset.star;st.textContent=plan[id]?'★ In my plan':'☆ Add to my plan';st.className='b sm star'+(plan[id]?' on':'')},0)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('dv').hidden)closeDetail()});
 /* suggestion box: /api/christmas-suggest forwards it to the CRM the same way as the signup */
