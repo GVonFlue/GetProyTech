@@ -70,7 +70,7 @@ test('PRODUCTION: getproytech.com and www load Vercel\'s script once, in product
 test('NO PERSONAL DATA: the five events go out as a name only; any other name is dropped', async () => {
   const w = await load('www.getproytech.com');
   try {
-    assert.deepEqual(Object.values(w.mod.EVENTS), ['Booking started', 'Booking completed', 'Teardown started', 'Score started', 'Score completed', 'Christmas event starred', 'Christmas plan to calendar', 'Christmas plan shared', 'Christmas signup']);
+    assert.deepEqual(Object.values(w.mod.EVENTS), ['Booking started', 'Booking completed', 'Teardown started', 'Score started', 'Score completed', 'Christmas event starred', 'Christmas plan to calendar', 'Christmas plan shared', 'Christmas signup', 'Christmas suggestion']);
     for (const n of Object.values(w.mod.EVENTS)) globalThis.ptTrack(n, { email: 'jo@reed.com' });
     globalThis.ptTrack('Booking Started');      // a typo
     globalThis.ptTrack('Lead email jo@reed.com');
