@@ -554,7 +554,7 @@ if(plate){g.lineWidth=lw;g.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3;
 g.beginPath();g.arc(0,0,lw*1.4,0,7);g.fill();return cv}
 const sprites=[];for(let i=0;i<14;i++)sprites.push(crystal(rnd(10,26)));
 const F=[];const n=Math.min(130,Math.round(innerWidth/9));
-for(let i=0;i<n;i++){const z=Math.random();const near=z>.55;F.push({x:Math.random()*W,y:Math.random()*H,z,near,img:sprites[i%sprites.length],sz:near?rnd(9,22)*(.6+z*.7):rnd(.8,2.2),s:(.25+z*.9)*rnd(.8,1.2),d:Math.random()*7,rot:Math.random()*7,spin:rnd(-.012,.012),a:near?rnd(.55,.95):rnd(.35,.7)})}
+for(let i=0;i<n;i++){const z=Math.random();const near=z>.55;F.push({x:Math.random()*W,y:Math.random()*H,z,near,img:sprites[i%sprites.length],sz:(near?rnd(9,22)*(.6+z*.7):rnd(.8,2.2))*.6,s:(.25+z*.9)*rnd(.8,1.2),d:Math.random()*7,rot:Math.random()*7,spin:rnd(-.012,.012),a:near?rnd(.55,.95):rnd(.35,.7)})}
 F.sort((a,b)=>a.z-b.z);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const tick=()=>{x.clearRect(0,0,W,H);for(const f of F){f.y+=f.s;f.d+=.008+f.z*.006;f.x+=Math.sin(f.d)*(.25+f.z*.5);f.rot+=f.spin;
 if(f.y>H+30){f.y=-30;f.x=Math.random()*W}if(f.x<-30)f.x=W+30;if(f.x>W+30)f.x=-30;
