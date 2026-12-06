@@ -31,6 +31,7 @@ export const EVENTS = Object.freeze({
   christmasToCalendar: 'Christmas plan to calendar', // christmas.html: a Google link or calendar file was used
   christmasShared: 'Christmas plan shared',          // christmas.html: share sheet, text or copy link
   christmasSignup: 'Christmas signup',               // christmas.html: the CRM saved an email signup
+  christmasSuggest: 'Christmas suggestion',         // christmas.html: the CRM saved a suggestion box entry
 });
 const NAMES = Object.values(EVENTS);
 

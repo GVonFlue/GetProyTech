@@ -328,6 +328,41 @@ body.xm{background:#062419;color:#FFFDF7}
 .snowman2{width:150px;height:190px;justify-self:center}
 @media (max-width:760px){.join{grid-template-columns:1fr}.snowman2{display:none}}
 </style>
+<style>
+.sugg{display:grid;gap:14px}
+.sugg [hidden]{display:none!important}
+.sugg .seg{display:flex;gap:8px;flex-wrap:wrap}
+.sugg .seg button[aria-pressed="true"]{background:var(--gold);color:#1a1200;border-color:var(--gold)}
+.sugg textarea.fld{min-height:96px;resize:vertical;font:inherit}
+.sugg .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:600px){.sugg .row2{grid-template-columns:1fr}}
+#sgMsg.ok{font-weight:700;color:var(--gold)}#sgMsg.err{font-weight:700;color:#FFB3BD}
+</style>
+<section class="wrap sec-x" id="suggest" aria-label="Suggestion box">
+  <div class="panel" style="padding:28px">
+    <h2 class="ttl">Did we <em>miss something?</em></h2>
+    <p class="sub" style="margin-bottom:16px">Know a house with crazy lights, a church concert, a market or a Santa visit that isn't here? Tell us and we'll add it. Got an idea that would make this page better? We want that too.</p>
+    <form id="sgForm" class="sugg" novalidate>
+      <div class="seg" role="group" aria-label="What are you sending">
+        <button type="button" class="b sm" data-sgtype="event" aria-pressed="true">Add an event</button>
+        <button type="button" class="b sm" data-sgtype="idea" aria-pressed="false">Make the page better</button>
+      </div>
+      <textarea class="fld" name="what" id="sgWhat" maxlength="800" placeholder="What is it? (Lights on Maple St, synced to music on 101.3 FM)" aria-label="What is it"></textarea>
+      <div class="row2" id="sgEventOnly">
+        <input class="fld" name="when" maxlength="200" placeholder="When and where (dates, times, address)" aria-label="When and where">
+        <input class="fld" name="link" type="url" maxlength="300" placeholder="Link, if there is one" aria-label="Link">
+      </div>
+      <div class="row2">
+        <input class="fld" name="name" maxlength="59" placeholder="First name (optional)" autocomplete="given-name" aria-label="First name">
+        <input class="fld" name="email" type="email" maxlength="160" placeholder="Email, so we can say thanks" autocomplete="email" required aria-label="Email">
+      </div>
+      <label class="hp" aria-hidden="true">Fax<input name="fax" tabindex="-1" autocomplete="off"></label>
+      <button class="xb gold" type="submit" id="sgBtn" style="justify-self:start">Send it to the elves</button>
+      <p id="sgMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
 <section class="wrap sec-x" aria-label="Get updates">
   <div class="panel join" style="padding:28px">
     <div>
@@ -681,6 +716,22 @@ $('dv').hidden=false;document.documentElement.style.overflow='hidden';$('dvT').f
 function closeDetail(){$('dv').hidden=true;$('dvF').src='about:blank';document.documentElement.style.overflow='';if(dvLast&&dvLast.focus)dvLast.focus()}
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-close]'))closeDetail();const st=ev.target.closest('#dvStar');if(st)setTimeout(()=>{const id=st.dataset.star;st.textContent=plan[id]?'★ In my plan':'☆ Add to my plan';st.className='b sm star'+(plan[id]?' on':'')},0)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('dv').hidden)closeDetail()});
+/* suggestion box: /api/christmas-suggest forwards it to the CRM the same way as the signup */
+let sgType='event';
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-sgtype]');if(!t)return;sgType=t.dataset.sgtype;
+document.querySelectorAll('[data-sgtype]').forEach(b=>b.setAttribute('aria-pressed',b===t));$('sgEventOnly').hidden=sgType!=='event';
+$('sgWhat').placeholder=sgType==='event'?'What is it? (Lights on Maple St, synced to music on 101.3 FM)':'What would make this page better for you?'});
+$('sgForm').addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target,msg=$('sgMsg'),btn=$('sgBtn');msg.className='';
+const what=f.what.value.trim(),email=f.email.value.trim();
+if(what.length<3){msg.className='err';msg.textContent=sgType==='event'?'Tell us what the event is.':'Tell us your idea.';return}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.className='err';msg.textContent='Add a real email so we can thank you.';return}
+btn.disabled=true;btn.textContent='Sending…';
+try{const body={type:sgType,what,when:sgType==='event'?f.when.value:'',link:sgType==='event'?f.link.value:'',name:f.name.value,email,fax:f.fax.value};
+const r=await fetch('/api/christmas-suggest',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+const j=await r.json().catch(()=>null);if(r.ok&&j&&j.ok){msg.className='ok';msg.textContent=sgType==='event'?'Got it! We check every one and add the good ones.':'Thank you! We read every idea.';f.reset();try{if(window.ptTrack)window.ptTrack('Christmas suggestion')}catch(_){}}
+else{msg.className='err';msg.textContent=(j&&j.error)||'That did not go through. Try again in a minute.'}}
+catch(x){msg.className='err';msg.textContent='That did not go through. Try again in a minute.'}
+btn.disabled=false;btn.textContent='Send it to the elves'});
 /* email signup: /api/christmas-signup forwards it to the CRM's website lead door */
 $('joinForm').addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target,msg=$('joinMsg'),btn=$('joinBtn');
 const firstName=f.firstName.value.trim(),email=f.email.value.trim();msg.className='';
