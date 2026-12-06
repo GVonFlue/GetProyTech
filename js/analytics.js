@@ -37,7 +37,22 @@ const NAMES = Object.values(EVENTS);
 
 export const isProd = host => PROD_HOSTS.includes(String(host || '').toLowerCase());
 
-const on = typeof location !== 'undefined' && isProd(location.hostname);
+/* OWNER OPT-OUT. Visiting any page with ?notrack=1 marks this browser as ours
+   (localStorage 'pt-notrack'), and from then on it counts nothing: no page
+   views, no events. ?notrack=0 undoes it. Per browser, so each phone, laptop
+   and in-app browser (Facebook, Instagram) is marked once. Vercel Web
+   Analytics has no IP filter, so this is the way to keep our own visits out. */
+export const OPT_KEY = 'pt-notrack';
+export function optedOut(search, store) {
+  try {
+    const q = new URLSearchParams(String(search || '')).get('notrack');
+    if (q === '1') store.setItem(OPT_KEY, '1');
+    if (q === '0') store.removeItem(OPT_KEY);
+    return store.getItem(OPT_KEY) === '1';
+  } catch (_) { return false; }
+}
+const on = typeof location !== 'undefined' && isProd(location.hostname)
+  && !optedOut(location.search, typeof localStorage !== 'undefined' ? localStorage : null);
 if (on) inject({ mode: 'production' });
 
 if (typeof window !== 'undefined') {

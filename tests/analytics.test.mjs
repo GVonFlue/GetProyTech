@@ -31,12 +31,13 @@ test('PINNED: the vendored loader is @vercel/analytics 2.0.1, unmodified below i
 });
 
 /* A fake browser: enough of window/document/location for inject() and track(). */
-async function load(hostname) {
+async function load(hostname, search = '', store = new Map()) {
   const added = [];
   const g = globalThis;
-  const saved = { window: g.window, document: g.document, location: g.location };
+  const saved = { window: g.window, document: g.document, location: g.location, localStorage: g.localStorage };
   g.window = g;
-  g.location = { hostname, search: '' };
+  g.location = { hostname, search };
+  g.localStorage = { getItem: k => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k) };
   g.document = { head: { querySelector: () => null, appendChild: el => added.push(el) }, createElement: () => ({ dataset: {} }) };
   delete g.va; delete g.vaq; delete g.ptTrack; delete g.PT_EVENTS;
   const mod = await import('../js/analytics.js?host=' + encodeURIComponent(hostname) + '&n=' + Math.random());
@@ -136,4 +137,14 @@ test('SOURCE: both Ace front ends send the page\'s ?src=, and the route passes i
   assert.match(chat, /let \{ messages, leadCaptured, src \} = req\.body \|\| \{\};/);
   assert.match(chat, /captured = await fireLead\(lead, trimmed, src\);/);
   assert.match(chat, /const payload = leadPayload\(lead, messages, src\);/);
+});
+
+test('OPT-OUT: ?notrack=1 marks the browser and nothing loads; ?notrack=0 turns counting back on', async () => {
+  const store = new Map();
+  let w = await load('www.getproytech.com', '?notrack=1', store);
+  try { assert.equal(w.added.length, 0); globalThis.ptTrack('Booking started'); assert.equal(w.queue().length, 0); } finally { w.restore(); }
+  w = await load('www.getproytech.com', '', store);
+  try { assert.equal(w.added.length, 0, 'a later visit with no query still counts nothing'); } finally { w.restore(); }
+  w = await load('www.getproytech.com', '?notrack=0', store);
+  try { assert.equal(w.added.length, 1, 'notrack=0 turns it back on'); } finally { w.restore(); }
 });
