@@ -91,6 +91,11 @@ body.xm{background:#062419;color:#FFFDF7}
 </style>
 <style>
 .story{position:relative;height:560vh;background:#062419}
+/* phones came from Facebook and had to scroll ~6 screens before seeing an event; 360vh keeps every chapter, just faster */
+@media (max-width:700px){.story{height:360vh}}
+.skip{position:absolute;top:84px;right:16px;z-index:5;font:700 .9rem/1 Inter,system-ui,sans-serif;color:#1a1200;background:var(--gold);border:0;border-radius:999px;padding:11px 16px;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
+.skip:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.story.static .skip{display:none}
 .story.static{height:auto}
 .story-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .story.static .story-pin{position:relative;min-height:100svh}
@@ -133,6 +138,7 @@ body.xm{background:#062419;color:#FFFDF7}
       <div class="ch" data-ch="3"><h2>Pick your <em>nights</em></h2><p>Filter by city, by night and by kind of fun, then star what you want to do.</p></div>
       <div class="ch" data-ch="4"><h2>Send it to your <em>calendar</em></h2><p>Google, Apple or Outlook in one tap, with a reminder before each event.</p><div class="cta"><a class="xb red" href="#cal-sec">Open the calendar</a></div></div>
     </div>
+    <button class="skip" id="skipFilm" type="button">Skip to the calendar ↓</button>
     <div class="hint" id="hint">Scroll to fly with Santa<span>⌄</span></div>
   </div>
 </section>
@@ -737,6 +743,16 @@ dvMap.eachLayer(l=>{if(l instanceof L.CircleMarker)dvMap.removeLayer(l)});L.circ
 function closeDetail(){$('dv').hidden=true;document.documentElement.style.overflow='';if(dvLast&&dvLast.focus)dvLast.focus()}
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-close]'))closeDetail();const st=ev.target.closest('#dvStar');if(st)setTimeout(()=>{const id=st.dataset.star;st.textContent=plan[id]?'★ In my plan':'☆ Add to my plan';st.className='b sm star'+(plan[id]?' on':'')},0)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('dv').hidden)closeDetail()});
+
+/* Where visitors drop off. Name-only events (no personal data), each sent once per page view. */
+const sent=new Set();const countOnce=name=>{if(sent.has(name))return;sent.add(name);try{if(window.ptTrack)window.ptTrack(name)}catch(_){}};
+$('skipFilm').addEventListener('click',()=>{countOnce('Christmas skipped film');const c=$('cal-sec');if(c)window.scrollTo(0,c.getBoundingClientRect().top+scrollY-80)});
+try{const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){countOnce('Christmas calendar seen');io.disconnect()}}),{threshold:.25});const c=$('cal-sec');if(c)io.observe(c)}catch(_){}
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;if(h<=0)return;const pct=scrollY/h;
+if(pct>=.25)countOnce('Christmas scrolled 25%');if(pct>=.5)countOnce('Christmas scrolled 50%');if(pct>=.75)countOnce('Christmas scrolled 75%');if(pct>=.97)countOnce('Christmas scrolled 100%')},{passive:true});
+document.addEventListener('click',ev=>{if(ev.target.closest('[data-cat]'))countOnce('Christmas filter used');if(ev.target.closest('[data-detail]'))countOnce('Christmas details opened')},true);
+['city','free','sort'].forEach(id=>{const el=$(id);if(el)el.addEventListener('change',()=>countOnce('Christmas filter used'))});
+$('q').addEventListener('input',()=>countOnce('Christmas searched'));
 /* suggestion box: /api/christmas-suggest forwards it to the CRM the same way as the signup */
 let sgType='event';
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-sgtype]');if(!t)return;sgType=t.dataset.sgtype;

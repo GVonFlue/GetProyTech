@@ -32,6 +32,15 @@ export const EVENTS = Object.freeze({
   christmasShared: 'Christmas plan shared',          // christmas.html: share sheet, text or copy link
   christmasSignup: 'Christmas signup',               // christmas.html: the CRM saved an email signup
   christmasSuggest: 'Christmas suggestion',         // christmas.html: the CRM saved a suggestion box entry
+  christmasSkipped: 'Christmas skipped film',       // christmas.html: tapped Skip to the calendar on the Santa film
+  christmasCalSeen: 'Christmas calendar seen',      // christmas.html: the December calendar scrolled into view
+  christmasScroll25: 'Christmas scrolled 25%',      // christmas.html: scroll depth
+  christmasScroll50: 'Christmas scrolled 50%',
+  christmasScroll75: 'Christmas scrolled 75%',
+  christmasScroll100: 'Christmas scrolled 100%',
+  christmasFilter: 'Christmas filter used',         // christmas.html: a category, city, free or sort change
+  christmasSearched: 'Christmas searched',          // christmas.html: typed in the search box
+  christmasDetails: 'Christmas details opened',     // christmas.html: opened an event's Details card
 });
 const NAMES = Object.values(EVENTS);
 
