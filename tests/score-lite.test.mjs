@@ -106,6 +106,15 @@ test('THE ROUTE: /score?src=jumpstart is sent here (before the file system), /sc
   assert.equal(r[0].permanent, false, 'temporary: the slide link should not be cached as a forever-move');
 });
 
+test('THE TYPED LINK: getproytech.com/jumpstart lands on the same page with the same src', () => {
+  const v = JSON.parse(read('vercel.json'));
+  const r = (v.redirects || []).filter(x => x.source === '/jumpstart');
+  assert.equal(r.length, 1);
+  assert.equal(r[0].destination, '/score-lite?src=jumpstart');
+  assert.equal(r[0].permanent, false);
+  assert.ok(!fs.existsSync(new URL('../jumpstart.html', import.meta.url)), 'a jumpstart.html would be shadowed by the redirect');
+});
+
 test('A ROOM ON ONE IP: /api/score allows 60 per IP per 10 minutes, still capped per day', () => {
   assert.match(read('api/score.js'), /await guard\(req, res, \{ name: 'score', perIp: 60, windowMin: 10, perDay: 1000, maxChars: 4000 \}\);/);
 });

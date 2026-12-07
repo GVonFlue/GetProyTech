@@ -24,6 +24,11 @@
       ],
       "destination": "/score-lite?src=jumpstart",
       "permanent": false
+    },
+    {
+      "source": "/jumpstart",
+      "destination": "/score-lite?src=jumpstart",
+      "permanent": false
     }
   ],
   "headers": [
