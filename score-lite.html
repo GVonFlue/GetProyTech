@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Business Nucleus Score | ProyTech</title>
+<meta name="description" content="The Business Nucleus Score: nine quick questions, two minutes. A score out of 100, your three weakest areas and where to start.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#061431">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://www.getproytech.com/score">
+<!--
+  score-lite.html: the Business Nucleus Score for a room full of phones on bad
+  Wi-Fi (events, QR codes on a slide). Served at /score?src=jumpstart by a
+  rewrite in vercel.json, so the URL on the slide stays /score. Also at
+  /score-lite?src=<anything>.
+
+  WHY A SECOND PAGE: /score pulls Google Fonts, a 43 KB stylesheet, the logo
+  image and the site shell before the first question shows. On a conference
+  network that is the difference between a scan and a bounce. This page is
+  one file: no web fonts, no images, no other stylesheet, inline script.
+  The one other request is js/analytics.js, a module, so it never blocks.
+
+  SAME QUESTIONS, SAME DOOR: the nine questions and the consent box are copied
+  from score.html by a build step (tests/score-lite.test.mjs fails if they
+  drift), and it posts to the same /api/score, which never scores: the CRM
+  does. With JavaScript off it is a plain form post, all nine on one page.
+
+  BAD WIFI, ON PURPOSE:
+    - one question per screen, a tap moves on, nothing is fetched between
+    - answers save on this phone as they go (localStorage), so a reload or a
+      dropped page picks up where it was. Kept 24 hours, removed once sent
+    - "Show my score" with no signal does not lose anything: the submission
+      is kept on the phone and sent the moment the network is back (on
+      "online", on coming back to the tab, and on a backoff while the tab is
+      open; and on the next visit within 24 hours)
+    - a busy server or a rate limit (a whole room on one IP) is retried the
+      same way, never shown as a dead end
+  A retry after a reply that was lost on the way back reaches the CRM twice;
+  the CRM matches by email, then phone, and adds the score to the same lead
+  (the CRM's lead matching), so it does not make a second lead.
+-->
+<script type="module" src="/js/analytics.js"></script>
+<script>document.documentElement.className='js';</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#061431;color:#fff;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+a{color:#7DD3FC}
+.wrap{max-width:560px;margin:0 auto;padding:18px 18px 40px}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:1.15rem;color:#fff;text-decoration:none}
+.brand b{color:#FB6926}
+h1{font-size:1.65rem;line-height:1.2;margin:18px 0 6px;letter-spacing:-.01em}
+.lede{color:#A9BCD8;font-size:.96rem;margin-bottom:16px}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;width:0;background:#FB6926;transition:width .2s}
+.step{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7DD3FC;min-height:1.3em}
+fieldset{border:0;margin:22px 0}
+legend{display:block;font-weight:700;font-size:1.2rem;line-height:1.35;margin-bottom:14px;padding:0}
+legend .qn{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#7DD3FC;margin-bottom:6px}
+.choices{display:grid;gap:10px}
+.choice{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:2px solid rgba(125,211,252,.22);cursor:pointer;font-weight:500;line-height:1.35}
+.choice input{width:22px;height:22px;accent-color:#FB6926;flex:none}
+.choice.sel{border-color:#FB6926;background:rgba(251,105,38,.14)}
+.err{display:none;color:#FF8A4C;font-size:.88rem;margin-top:8px}
+.bad .err{display:block}
+.contact h2{font-size:1.25rem;margin:22px 0 4px}
+.contact > p{color:#A9BCD8;font-size:.92rem;margin-bottom:12px}
+.contact .field{margin:12px 0}
+.contact label{display:block;font-weight:600;margin-bottom:6px}
+.contact input[type=text],.contact input[type=tel],.contact input[type=email]{width:100%;font:inherit;font-size:16px;padding:14px;border-radius:12px;color:#fff;background:rgba(255,255,255,.06);border:2px solid rgba(125,211,252,.25);-webkit-appearance:none;appearance:none}
+.contact input:focus{outline:0;border-color:#7DD3FC}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sms-consent-wrap{font-size:.8rem;line-height:1.45;color:#A9BCD8;margin:14px 0}
+.sms-consent-wrap label{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.sms-consent-wrap input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#FB6926}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:999px;background:#FB6926;color:#fff;font:inherit;font-weight:800;font-size:1.05rem;text-decoration:none;cursor:pointer;margin-top:16px}
+.btn[disabled]{opacity:.6}
+.btn-ghost{background:none;border:2px solid rgba(125,211,252,.35);font-weight:700}
+.back{background:none;border:0;color:#A9BCD8;font:inherit;font-weight:600;text-decoration:underline;padding:12px 4px;cursor:pointer}
+.msg{margin-top:12px;color:#FFB59A;font-size:.95rem}
+.box{margin-top:22px;padding:18px;border-radius:16px;background:rgba(125,211,252,.08);border:2px solid rgba(125,211,252,.25)}
+.box b{display:block;font-size:1.1rem;margin-bottom:6px}
+.box p{color:#C9D7EC;font-size:.95rem}
+.out{text-align:center;padding-top:10px}
+.big{font-weight:800;font-size:5rem;line-height:1}
+.big small{display:block;font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;color:#7DD3FC;margin-top:8px}
+.band{display:inline-block;margin-top:12px;padding:6px 16px;border-radius:999px;border:2px solid #FB6926;font-weight:700}
+.out h3{text-align:left;font-size:1.1rem;margin:26px 0 8px}
+.out ol{text-align:left;padding-left:22px;color:#C9D7EC}
+.out li{margin:8px 0}
+.out li b{color:#fff}
+.track{text-align:left;color:#C9D7EC}
+.track b{display:block;color:#fff;font-size:1.2rem;margin-bottom:4px}
+.foot{margin-top:28px;color:#6F84A8;font-size:.8rem;text-align:center}
+.js fieldset.field,.js .contact{display:none}
+.js fieldset.field.on,.js .contact.on{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="/">Proy<b>Tech</b></a>
+  <h1>Your Business Nucleus Score</h1>
+  <p class="lede">Nine taps, about two minutes. A score out of 100, your three weakest areas and where to start. Your answers save on this phone as you go, so a bad signal won't lose them.</p>
+  <div class="step" id="scoreStep" aria-live="polite">9 questions</div>
+  <div class="bar"><i id="scoreBar"></i></div>
+
+  <form id="scoreForm" method="post" action="/api/score" autocomplete="on">
+    <input type="hidden" name="src" value="">
+      <fieldset class="field" data-q="leads"><legend><span class="qn">1 of 9</span>How do new leads reach you?</legend><div class="choices" role="radiogroup">
+            <label class="choice"><input type="radio" name="leads" value="word_of_mouth" required><span>Word of mouth, nothing I control</span></label>
+            <label class="choice"><input type="radio" name="leads" value="one_source" required><span>One steady source</span></label>
+            <label class="choice"><input type="radio" name="leads" value="two_sources" required><span>Two or more steady sources</span></label>
+            <label class="choice"><input type="radio" name="leads" value="tracked" required><span>Several, and I know what each brings in</span></label>
+          </div><div class="err">Pick one.</div></fieldset>
+      <fieldset class="field" data-q="speed"><legend><span class="qn">2 of 9</span>When a lead calls, texts or fills in a form, how fast do they hear back?</legend><div class="choices" role="radiogroup">
+            <label class="choice"><input type="radio" name="speed" value="five_min" required><span>Within 5 minutes, every time</span></label>
+            <label class="choice"><input type="radio" name="speed" value="hour" required><span>Within the hour</span></label>
+            <label class="choice"><input type="radio" name="speed" value="same_day" required><span>Same day</span></label>
+            <label class="choice"><input type="radio" name="speed" value="next_day" required><span>Next day or later</span></label>
+            <label class="choice"><input type="radio" name="speed" value="never" required><span>Some never hear back</span></label>
+          </div><div class="err">Pick one.</div></fieldset>
+      <fieldset class="field" data-q="followup"><legend><span class="qn">3 of 9</span>If they don’t reply the first time, what happens?</legend><div class="choices" role="radiogroup">
+            <label class="choice"><input type="radio" name="followup" value="let_go" required><span>We let it go</span></label>
+            <label class="choice"><input type="radio" name="followup" value="one_try" required><span>One more try when someone remembers</span></label>
+            <label class="choice"><input type="radio" name="followup" value="by_hand" required><span>A few tries, by hand</span></label>
+            <label class="choice"><input type="radio" name="followup" value="sequence" required><span>A set sequence that runs on its own</span></label>
+          </div><div class="err">Pick one.</div></fieldset>
+      <fieldset class="field" data-q="website"><legend><span class="qn">4 of 9</span>What does your website do for you?</legend><div class="choices" role="radiogroup">
+            <label class="choice"><input type="radio" name="website" value="none" required><span>No website</span></label>
+            <label class="choice"><input type="radio" name="website" value="nothing" required><span>Have one, brings in nothing</span></label>
+            <label class="choice"><input type="radio" name="website" value="few" required><span>A few leads a month</span></label>
+            <label class="choice"><input type="radio" name="website" value="steady" required><span>Steady leads and I can see the numbers</span></label>
+          </div><div class="err">Pick one.</div></fieldset>
+      <fieldset class="field" data-q="reviews"><legend><span class="qn">5 of 9</span>Where are your Google reviews?</legend><div class="choices" role="radiogroup">
+            <label class="choice"><input type="radio" name="reviews" value="under_10" required><span>Fewer than 10</span></label>
+            <label class="choice"><input type="radio" name="reviews" value="some" required><span>10 to 49, we ask now and then</span></label>
+            <label class="choice"><input type="radio" name="reviews" value="many" required><span>50 or more, when we remember</span></label>
+            <label class="choice"><input type="radio" name="reviews" value="automatic" required><span>50 or more, every customer is asked automatically</span></label>
+          </div><div class="err">Pick one.</div></fieldset>
+      <fieldset class="field" data-q="booking"><legend><span class="qn">6 of 9</span>How does a customer get on your calendar?</legend><div class="choices" role="radiogroup">
+            <label class="choice"><input type="radio" name="booking" value="call" required><span>They call and hope we answer</span></label>
+            <label class="choice"><input type="radio" name="booking" value="back_forth" required><span>Back and forth by text or email</span></label>
+            <label class="choice"><input type="radio" name="booking" value="link" required><span>A booking link, confirmed by hand</span></label>
+            <label class="choice"><input type="radio" name="booking" value="online" required><span>They book online and reminders send themselves</span></label>
+          </div><div class="err">Pick one.</div></fieldset>
+      <fieldset class="field" data-q="revenue"><legend><span class="qn">7 of 9</span>Revenue over the last 12 months</legend><div class="choices" role="radiogroup">
+            <label class="choice"><input type="radio" name="revenue" value="under_50k" required><span>Under $50k</span></label>
+            <label class="choice"><input type="radio" name="revenue" value="50k_250k" required><span>$50k to $250k</span></label>
+            <label class="choice"><input type="radio" name="revenue" value="250k_1m" required><span>$250k to $1M</span></label>
+            <label class="choice"><input type="radio" name="revenue" value="1m_3m" required><span>$1M to $3M</span></label>
+            <label class="choice"><input type="radio" name="revenue" value="3m_10m" required><span>$3M to $10M</span></label>
+            <label class="choice"><input type="radio" name="revenue" value="over_10m" required><span>Over $10M</span></label>
+          </div><div class="err">Pick one.</div></fieldset>
+      <fieldset class="field" data-q="teamSize"><legend><span class="qn">8 of 9</span>How many people work in the business, counting you?</legend><div class="choices" role="radiogroup">
+            <label class="choice"><input type="radio" name="teamSize" value="just_me" required><span>Just me</span></label>
+            <label class="choice"><input type="radio" name="teamSize" value="2_5" required><span>2 to 5</span></label>
+            <label class="choice"><input type="radio" name="teamSize" value="6_15" required><span>6 to 15</span></label>
+            <label class="choice"><input type="radio" name="teamSize" value="16_50" required><span>16 to 50</span></label>
+            <label class="choice"><input type="radio" name="teamSize" value="over_50" required><span>Over 50</span></label>
+          </div><div class="err">Pick one.</div></fieldset>
+      <fieldset class="field" data-q="want"><legend><span class="qn">9 of 9</span>What would help most right now?</legend><div class="choices" role="radiogroup">
+            <label class="choice"><input type="radio" name="want" value="website" required><span>A website</span></label>
+            <label class="choice"><input type="radio" name="want" value="website_system" required><span>A website and a system</span></label>
+            <label class="choice"><input type="radio" name="want" value="scale" required><span>To scale</span></label>
+          </div><div class="err">Pick one.</div></fieldset>
+    <div class="contact" id="contact">
+      <h2>Where do we send your score?</h2>
+      <p>Your score shows on the next screen. We ask so we can follow up on it.</p>
+      <div class="field" data-req="text"><label for="s_first">First name</label><input type="text" id="s_first" name="firstName" autocomplete="given-name" maxlength="59" required><div class="err">What is your first name?</div></div>
+      <div class="field" data-req="text"><label for="s_last">Last name</label><input type="text" id="s_last" name="lastName" autocomplete="family-name" maxlength="60" required><div class="err">What is your last name?</div></div>
+      <div class="field" data-req="phone"><label for="s_phone">Mobile</label><input type="tel" id="s_phone" name="phone" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(316) 555-0142" required><div class="err">We need a 10-digit mobile number.</div></div>
+      <div class="field" data-req="email"><label for="s_email">Email</label><input type="email" id="s_email" name="email" inputmode="email" autocomplete="email" maxlength="160" placeholder="you@business.com" required><div class="err">That email doesn't look right.</div></div>
+      <div class="hp" aria-hidden="true"><label for="s_fax">Fax</label><input type="text" id="s_fax" name="fax" tabindex="-1" autocomplete="off"></div>
+      <div class="sms-consent-wrap"><label><input type="checkbox" class="js-score-consent" name="textConsent" value="1"> <span>I agree to receive text messages from ProyTech at the number provided, including replies to my inquiry, appointment reminders, follow ups, and occasional offers. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener">Terms</a>.</span></label></div>
+      <button type="submit" class="btn" id="scoreBtn">Show my score</button>
+      <p class="msg" id="scoreMsg" role="alert"></p>
+    </div>
+    <button type="button" class="back" id="backBtn" hidden>Back</button>
+  </form>
+
+  <div class="box" id="pendingBox" hidden role="status">
+    <b id="pendingHead">Saved on this phone</b>
+    <p id="pendingLine">The signal dropped, so your answers are waiting on this phone. They send by themselves the moment you're back online. Keep this tab open, or come back to this page today.</p>
+    <button type="button" class="btn btn-ghost" id="retryBtn">Try again now</button>
+  </div>
+
+  <div class="out" id="scoreResult" hidden tabindex="-1">
+    <div class="big"><span id="rTotal"></span><small>out of 100</small></div>
+    <div class="band" id="rBand"></div>
+    <h3 id="rWeakH">Your three weakest areas</h3>
+    <ol id="rWeak"></ol>
+    <h3>Where to start</h3>
+    <div class="track"><b id="rTrack"></b><span id="rPitch"></span></div>
+    <a class="btn" id="rBook" href="/book?src=score">Book your Nucleus Session</a>
+    <p class="lede" style="margin-top:12px">Free, on Google Meet. We walk through your score and show you the plan.</p>
+  </div>
+
+  <p class="foot">ProyTech · Wichita, KS · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+</div>
+<script>
+(function(){
+  "use strict";
+  /* the nine questions, by the CRM's ids (proytech-crm src/lib/nucleusscore.js),
+     in score.html's order. The page sends which answer was picked; it adds nothing up. */
+  var QUESTIONS = ["leads","speed","followup","website","reviews","booking","revenue","teamSize","want"];
+  var HANDOFF = 'nucleus-score-handoff-v1';        // what /book reads once (same key as score.html)
+  var DRAFT = 'pt-score-draft-v1', PENDING = 'pt-score-pending-v1';
+  var KEEP_MS = 24 * 3600 * 1000;                   // nothing personal stays on the phone past a day
+  var TIMEOUT_MS = 20000;                           // a slow network gets 20 seconds before we call it a drop
+  var DELAYS = [4, 10, 25, 60, 120];                // seconds between automatic tries, then every 120
+  var TRACK_PITCH = {
+    website: 'From your answers, the place to start is a website that brings in leads. On a Nucleus Session we confirm the fit and show you the plan.',
+    growth_os: 'From your answers, you need more than a website. Growth OS is your site plus the Business Suite that runs your leads, follow-up and customers.',
+    empire_os: 'A company your size needs a real plan before anyone quotes a number. Empire OS is the full operating system and AI team, and the Nucleus Session is where we learn the business.'
+  };
+
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
+  var form = $('#scoreForm'), msg = $('#scoreMsg'), btn = $('#scoreBtn'), back = $('#backBtn');
+  var steps = $$('fieldset.field', form).concat([$('#contact')]);
+  var params = new URLSearchParams(location.search);
+  /* ?src= rides along as its own field: a short slug, never anything typed */
+  var src = (params.get('src') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
+  form.elements.src.value = src;
+  form.noValidate = true;
+
+  var store = {
+    get: function(k){ try { var v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && Date.now() - v.at < KEEP_MS) return v; localStorage.removeItem(k); } catch(e){} return null; },
+    set: function(k, v){ try { v.at = v.at || Date.now(); localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } },
+    del: function(k){ try { localStorage.removeItem(k); } catch(e){} }
+  };
+
+  var counted = {};
+  function countOnce(name){
+    if (counted[name]) return;
+    counted[name] = true;
+    try { if (window.ptTrack) window.ptTrack(name); } catch(e){}
+  }
+
+  function picked(q){ var r = $('input[name="' + q + '"]:checked', form); return r ? r.value : ''; }
+  function val(k){ var el = form.elements[k]; return el ? String(el.value || '').trim() : ''; }
+  var digits = function(s){ return String(s || '').replace(/\D/g, ''); };
+  function phone10(v){ var d = digits(v); if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1); return d; }
+  function fmtPhone(v){ var d = phone10(v).slice(0, 10); if (d.length < 4) return d; if (d.length < 7) return '(' + d.slice(0,3) + ') ' + d.slice(3); return '(' + d.slice(0,3) + ') ' + d.slice(3,6) + '-' + d.slice(6); }
+  form.elements.phone.addEventListener('input', function(e){ e.target.value = fmtPhone(e.target.value); });
+
+  /* ---- one question per screen ---------------------------------------- */
+  var at = 0;
+  function go(i){
+    at = Math.max(0, Math.min(steps.length - 1, i));
+    steps.forEach(function(s, n){ s.classList.toggle('on', n === at); });
+    back.hidden = at === 0;
+    var n = QUESTIONS.filter(picked).length;
+    $('#scoreBar').style.width = Math.round(at / steps.length * 100) + '%';
+    $('#scoreStep').textContent = at < 9 ? 'Question ' + (at + 1) + ' of 9' : (n === 9 ? 'Last step' : n + ' of 9 answered');
+    try { window.scrollTo(0, 0); } catch(e){}
+  }
+  back.addEventListener('click', function(){ go(at - 1); });
+
+  function saveDraft(){
+    var a = {}; QUESTIONS.forEach(function(q){ var v = picked(q); if (v) a[q] = v; });
+    store.set(DRAFT, { at: Date.now(), a: a, c: { firstName: val('firstName'), lastName: val('lastName'), phone: val('phone'), email: val('email'), textConsent: $('.js-score-consent', form).checked } });
+  }
+  function restoreDraft(){
+    var d = store.get(DRAFT); if (!d) return false;
+    QUESTIONS.forEach(function(q){
+      var v = d.a && d.a[q]; if (!v) return;
+      var r = $('input[name="' + q + '"][value="' + String(v).replace(/[^a-z0-9_]/g, '') + '"]', form);
+      if (r){ r.checked = true; r.parentNode.classList.add('sel'); }
+    });
+    var c = d.c || {};
+    ['firstName','lastName','phone','email'].forEach(function(k){ if (typeof c[k] === 'string' && c[k] && form.elements[k]) form.elements[k].value = c[k].slice(0, 160); });
+    /* the consent box is never ticked for them from storage: they tick it again */
+    return true;
+  }
+
+  form.addEventListener('change', function(e){
+    if (e.target.type === 'radio'){
+      $$('input[name="' + e.target.name + '"]', form).forEach(function(r){ r.parentNode.classList.toggle('sel', r.checked); });
+      var f = e.target.closest('.field'); if (f) f.classList.remove('bad');
+      countOnce('Score started');
+      saveDraft();
+      var i = steps.indexOf(f);
+      if (i === at) setTimeout(function(){ go(firstOpen(at + 1)); }, 180);
+      return;
+    }
+    saveDraft();
+  });
+  form.addEventListener('input', function(e){ var f = e.target.closest('.field'); if (f && f.classList.contains('bad') && fieldOk(f)) f.classList.remove('bad'); saveDraft(); });
+
+  function firstOpen(from){ for (var i = from; i < 9; i++) if (!picked(QUESTIONS[i])) return i; for (i = 0; i < 9; i++) if (!picked(QUESTIONS[i])) return i; return 9; }
+  function fieldOk(f){
+    var q = f.getAttribute('data-q'); if (q) return !!picked(q);
+    var inp = $('input', f), kind = f.getAttribute('data-req'), v = String(inp.value || '').trim();
+    if (kind === 'phone') return phone10(v).length === 10;
+    if (kind === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    return !!v;
+  }
+  function check(){
+    var open = firstOpen(0);
+    if (open < 9){ steps[open].classList.add('bad'); go(open); return false; }
+    var first = null;
+    $$('.contact .field[data-req]', form).forEach(function(f){ var ok = fieldOk(f); f.classList.toggle('bad', !ok); if (!ok && !first) first = f; });
+    if (first){ try { $('input', first).focus(); } catch(e){} }
+    return !first;
+  }
+  var NAMES = { name: 'firstName', firstName: 'firstName', lastName: 'lastName', email: 'email', phone: 'phone' };
+  function mark(fields){
+    var jump = 9;
+    (fields || []).forEach(function(k){
+      var i = QUESTIONS.indexOf(k);
+      if (i >= 0){ steps[i].classList.add('bad'); jump = Math.min(jump, i); return; }
+      if (NAMES[k] && form.elements[NAMES[k]]) form.elements[NAMES[k]].closest('.field').classList.add('bad');
+    });
+    go(jump);
+  }
+
+  /* ---- the result ------------------------------------------------------- */
+  function show(r){
+    $('#rTotal').textContent = r.total;
+    $('#rBand').textContent = r.band || '';
+    $('#rBand').hidden = !r.band;
+    var list = $('#rWeak'); list.textContent = '';
+    (r.weak || []).forEach(function(w){
+      var li = document.createElement('li'), b = document.createElement('b');
+      b.textContent = w.label + '. '; li.appendChild(b); li.appendChild(document.createTextNode(w.line)); list.appendChild(li);
+    });
+    $('#rWeakH').textContent = !(r.weak || []).length ? 'No weak area: full marks everywhere' : r.weak.length === 1 ? 'Your weakest area' : 'Your ' + (r.weak.length === 3 ? 'three' : 'two') + ' weakest areas';
+    $('#rTrack').textContent = r.track.label || '';
+    $('#rPitch').textContent = TRACK_PITCH[r.track.name] || '';
+    /* only src goes in the link; who they are goes to /book through this tab's
+       sessionStorage, which /book reads once and removes */
+    $('#rBook').setAttribute('href', '/book?src=' + (src || 'score'));
+    form.hidden = true; $('#pendingBox').hidden = true;
+    $('#scoreStep').textContent = 'Your Business Nucleus Score';
+    $('#scoreBar').style.width = '100%';
+    var out = $('#scoreResult'); out.hidden = false;
+    try { window.scrollTo(0, 0); out.focus({ preventScroll: true }); } catch(e){}
+    countOnce('Score completed');
+  }
+
+  /* ---- sending, with a bad signal in mind --------------------------------- */
+  var inflight = false, tries = 0, timer = null, handoff = null;
+  function pendingUI(head, line){
+    form.hidden = true;
+    $('#pendingHead').textContent = head; $('#pendingLine').textContent = line;
+    $('#pendingBox').hidden = false;
+    $('#scoreStep').textContent = 'Almost there';
+  }
+  function later(){
+    clearTimeout(timer);
+    var s = DELAYS[Math.min(tries, DELAYS.length - 1)]; tries++;
+    timer = setTimeout(attempt, s * 1000);
+  }
+  function attempt(){
+    var p = store.get(PENDING);
+    var body = (p && p.body) || (attempt.mem && attempt.mem.body);
+    if (p && p.handoff && !handoff) handoff = p.handoff;
+    if (!body || inflight) return;
+    inflight = true; clearTimeout(timer);
+    btn.disabled = true; btn.textContent = 'Working it out…';
+    $('#retryBtn').disabled = true; $('#retryBtn').textContent = 'Sending…';
+    var ctl = window.AbortController ? new AbortController() : null;
+    var cut = setTimeout(function(){ if (ctl) ctl.abort(); }, TIMEOUT_MS);
+    fetch('/api/score', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
+      .then(function(r){ return r.json().catch(function(){ return null; }).then(function(j){ return { status: r.status, j: j }; }); })
+      .then(function(x){
+        var j = x.j || {};
+        if (x.status === 200 && j.ok){
+          store.del(PENDING); store.del(DRAFT); attempt.mem = null;
+          if (handoff) try { sessionStorage.setItem(HANDOFF, JSON.stringify(handoff)); } catch(e){}
+          if (j.result) return show(j.result);
+          form.hidden = true; $('#pendingBox').hidden = true; $('#scoreStep').textContent = 'Thanks. We have your answers.'; return;
+        }
+        if (x.status === 400){
+          /* the server named what it could not read: nothing to retry, they fix it */
+          store.del(PENDING); attempt.mem = null;
+          form.hidden = false; $('#pendingBox').hidden = true;
+          mark(j.fields || []);
+          msg.textContent = 'Check the highlighted answers and try again.';
+          return;
+        }
+        throw new Error('later');
+      })
+      .catch(function(){
+        pendingUI(navigator.onLine === false ? 'No signal right now' : 'Saved on this phone',
+          'Your answers are waiting on this phone and send by themselves the moment the connection is back. Keep this tab open, or come back to this page today.');
+        later();
+      })
+      .then(function(){
+        clearTimeout(cut); inflight = false;
+        btn.disabled = false; btn.textContent = 'Show my score';
+        $('#retryBtn').disabled = false; $('#retryBtn').textContent = 'Try again now';
+      });
+  }
+  $('#retryBtn').addEventListener('click', function(){ tries = 0; attempt(); });
+  window.addEventListener('online', function(){ tries = 0; attempt(); });
+  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') attempt(); });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (inflight) return;
+    msg.textContent = '';
+    if (!check()) return;
+    var body = { firstName: val('firstName'), lastName: val('lastName'), phone: val('phone'), email: val('email'), src: src,
+      fax: val('fax'), textConsent: $('.js-score-consent', form).checked };
+    QUESTIONS.forEach(function(q){ body[q] = picked(q); });
+    handoff = { firstName: val('firstName'), lastName: val('lastName'), phone: val('phone'), email: val('email'),
+      revenue: picked('revenue'), team: picked('teamSize'), lookingFor: picked('want') };
+    /* kept on the phone BEFORE the first try, so a drop mid-send loses nothing;
+       if storage is full or blocked it still goes, it just can't survive a reload */
+    if (!store.set(PENDING, { at: Date.now(), body: body, handoff: handoff })) attempt.mem = { body: body };
+    tries = 0;
+    attempt();
+  });
+
+  /* ---- on open: a send that never landed goes first ----------------------- */
+  if (store.get(PENDING)){
+    pendingUI('Sending your saved answers', 'You answered earlier and the signal dropped. Sending them now.');
+    attempt();
+  } else {
+    restoreDraft();
+    go(firstOpen(0));
+  }
+})();
+</script>
+</body>
+</html>

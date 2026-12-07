@@ -106,7 +106,11 @@ export function resultHtml(r, src) {
 export const messageHtml = (text, back = true) => page('Business Nucleus Score', `<h1 style="font-size:1.8rem">Business Nucleus Score</h1><p class="lede">${esc(text)}</p>${back ? '<p style="margin-top:26px"><a class="btn btn-o" href="/score">Back to the questions</a></p>' : ''}`);
 
 export default async function handler(req, res) {
-  const gate = await guard(req, res, { name: 'score', perIp: 10, windowMin: 10, perDay: 1000, maxChars: 4000 });
+  /* perIp 60, not 10: at an event (the Jan 2 AI Jumpstart, ~100 owners) a whole
+     room shares one venue Wi-Fi IP or one carrier NAT, and 10 per 10 minutes
+     would turn most of the room away. perDay still caps the total, and the
+     CRM still limits the key per hour. score-lite.html retries a refusal. */
+  const gate = await guard(req, res, { name: 'score', perIp: 60, windowMin: 10, perDay: 1000, maxChars: 4000 });
   if (!gate.ok) return;
   sweep();
   const b = req.body && typeof req.body === 'object' ? req.body : {};
