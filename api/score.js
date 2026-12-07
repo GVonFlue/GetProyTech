@@ -33,6 +33,16 @@ import { cleanSrc } from './chat.js';
 export const KEY_ENV = 'CRM_SCORE_SITE_KEY';
 export const CRM_URL = 'https://proytech-crm.vercel.app/api/site-lead';   // the same CRM /book posts to
 export const SOURCE = 'Business Nucleus Score';
+/* An industry landing page's quiz link carries its door (/score?src=industry-realtor). The lead's
+   source then names that door, so the CRM shows which industry page brought it in. Any other src
+   keeps the plain source; src itself always rides along unchanged. */
+export const INDUSTRY_SOURCES = Object.freeze({
+  'industry-realtor': 'Industry page: realtor',
+  'industry-lender': 'Industry page: lender',
+  'industry-home-services': 'Industry page: home services',
+  'industry-attorney': 'Industry page: attorney',
+});
+export const sourceFor = src => (Object.prototype.hasOwnProperty.call(INDUSTRY_SOURCES, src) ? INDUSTRY_SOURCES[src] : SOURCE);
 export const FORM = 'score';
 export const HONEYPOT = 'fax';
 /* the nine questions, by the id the CRM knows them by (its lib/nucleusscore.js) */
@@ -69,7 +79,8 @@ export function payload(b) {
   const score = {};
   for (const q of QUESTIONS) { const v = S(src[q], 40); if (SLUG.test(v)) score[q] = v; else fields.push(q); }
   const yes = ticked(src.textConsent);
-  const body = { kind: 'lead', source: SOURCE, form: FORM, page: '/score', name, email, phone, score, src: cleanSrc(src.src), textConsent: yes, ...(yes ? { consentText: CONSENT_TEXT } : {}) };
+  const tag = cleanSrc(src.src);
+  const body = { kind: 'lead', source: sourceFor(tag), form: FORM, page: '/score', name, email, phone, score, src: tag, textConsent: yes, ...(yes ? { consentText: CONSENT_TEXT } : {}) };
   return { ok: !fields.length, body, fields };
 }
 

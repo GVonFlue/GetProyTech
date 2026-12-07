@@ -287,3 +287,14 @@ test('THE SITE: /score is in the sitemap, and the page is the site\'s own shell'
   assert.match(page, /<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">/);
   for (const piece of ['<link rel="stylesheet" href="/css/pt-site.css?v=3">', '<nav class="nav" id="nav">', '<footer>', '<script src="/js/pt-site.js?v=3"></script>']) assert.ok(page.includes(piece), piece);
 });
+
+test('INDUSTRY DOORS: an industry page quiz link names its door as the lead source; anything else keeps the plain source', async () => {
+  const { INDUSTRY_SOURCES, sourceFor } = await import('../api/score.js');
+  for (const [src, label] of Object.entries(INDUSTRY_SOURCES)) {
+    const b = (await hit(SUB({ src }))).calls[0].body;
+    assert.equal(b.source, label); assert.equal(b.src, src);
+    assert.match(label, /^Industry page: /);
+  }
+  assert.equal(sourceFor('ig-post'), SOURCE); assert.equal(sourceFor(''), SOURCE); assert.equal(sourceFor('constructor'), SOURCE);
+  assert.equal((await hit(SUB({ src: 'Industry-Lender' }))).calls[0].body.source, 'Industry page: lender', 'src is cleaned before the lookup');
+});
