@@ -37,13 +37,13 @@
 // SITE_LEAD_KEY or ANTHROPIC_API_KEY is unset.
 import { open, cleanContact } from './_audit.js';
 import { auditGate, peek, take, hashed, readSite, askClaude, saveTeardown, shotHash, SHOT_MAX } from './_audit-net.js';
-import { ruleResults, checkAi, buildReport, topPainsOf, slugOf, aiSummary, cleanFacts, CONSENT_TEXT } from './_rubric.js';
-import { cleanSite, cleanTools } from './_crawl.js';
+import { CONSENT_TEXT } from './_rubric.js';
+import { reviewAndBuild, centralDate } from './_teardown-core.js';
 import { mockSite, mockClaude, mockSave, MOCK_KEY } from './_audit-mock.js';
 
 const KEYS = ['token', 'name', 'company', 'email', 'phone', 'consent', 'src', 'fax', 'shot'];
 export const CAPS = { perDay: 25, perIp: 3, ipWindowMin: 60, perSite: 3, perEmail: 1 };
-export const centralDate = now => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(now));
+export { centralDate };
 
 /* ===== A CAPTCHA GOES HERE ================================================
    There is none today (decision: not yet). When one is added, verify its
@@ -80,25 +80,13 @@ export function makeHandler({ crawl = readSite, claude = askClaude, save = saveT
     }
 
     const shot = typeof b.shot === 'string' && b.shot.length <= SHOT_MAX && result.shot && shotHash(b.shot) === result.shot ? b.shot : '';
-    const read = await (mock ? mockSite : crawl)(result.host).catch(() => null);
-    const pages = read && Array.isArray(read.pages) ? read.pages.filter(p => p && typeof p.text === 'string' && p.text) : [];
-    /* the fresh numbers when the site was read again, else the sealed ones */
-    const facts = (read && cleanFacts(read.facts)) || result.facts;
-    const site = read ? (read.site ? cleanSite(read.site) : null) : result.site;
-    const tools = read ? cleanTools(read.tools) : result.tools;
-    const raw = pages.length ? await (mock ? mockClaude : claude)({ pages, summary: aiSummary({ site, tools, pages }), shot }).catch(() => null) : null;
-    const ai = raw ? checkAi(raw, pages, { hadImage: !!shot }) : null;
-    if (raw && !ai) console.error('[audit-report] the review answer was unusable; reporting on the rule items alone');
-
-    const results = { ...ruleResults(facts, result, result.speed, site, tools), ...(ai ? ai.results : {}) };
-    const builtOn = centralDate(now());
-    const report = buildReport({ host: result.host, builtOn, results, ai, speed: result.speed, judgment: !!ai, pages, site, tools });
-    const slug = slugOf(result.host);
+    /* the review and the score: one shared step (./_teardown-core.js), the same one the Client Finder uses */
+    const { report, slug, builtOn, topPains } = await reviewAndBuild({ result, shot, crawl: mock ? mockSite : crawl, claude: mock ? mockClaude : claude, now });
 
     const saved = await (mock ? mockSave : save)({
       lead: { name: contact.name, email: contact.email, phone: contact.phone, company: contact.company, website: result.host,
         textConsent: { given: contact.consent, at: new Date(now()).toISOString(), ...(contact.consent ? { text: CONSENT_TEXT } : {}) } },
-      teardown: { grade: report.grade, score: report.score, slug, topPains: topPainsOf(report), report, builtOn },
+      teardown: { grade: report.grade, score: report.score, slug, topPains, report, builtOn },
     });
     if (!saved.ok) { res.status(502).json({ ok: false, error: 'save_failed' }); return; }
     if (!mock) { await take(emailBucket, CAPS.perEmail, 60 * 24); await take(siteBucket, CAPS.perSite, 60 * 24); }

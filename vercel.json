@@ -10,6 +10,9 @@
     },
     "api/audit-report.js": {
       "maxDuration": 150
+    },
+    "api/audit-prospect.js": {
+      "maxDuration": 150
     }
   },
   "headers": [
