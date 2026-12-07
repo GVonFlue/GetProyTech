@@ -230,7 +230,9 @@ export async function scanSite(host, opts = {}, now = Date.now()) {
     : fwd0.status >= 200 && fwd0.status < 400 ? 'fail' : 'na';
   const c = await crawlFrom(page, host, { ...opts, now });
   return { ok: true, data: { v: 3, host, at: now, https: isHttps, redirect, fwd: baseOf(page.finalHost) !== baseOf(host), facts: c.facts, site: c.site, tools: c.tools, speed: null, shot: '' },
-    pages: c.pages.map(p => p.path), stack: stackOf(c.site, c.tools) };
+    pages: c.pages.map(p => p.path), stack: stackOf(c.site, c.tools),
+    /* the pages' words, for the Client Finder's published-address read (api/audit-prospect.js); audit-scan does not pass them on */
+    texts: c.pages.map(p => p.text) };
 }
 
 /** The site read again for the review (the token carries numbers only):
