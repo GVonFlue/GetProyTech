@@ -12,6 +12,20 @@
       "maxDuration": 150
     }
   },
+  "redirects": [
+    {
+      "source": "/score",
+      "has": [
+        {
+          "type": "query",
+          "key": "src",
+          "value": "jumpstart"
+        }
+      ],
+      "destination": "/score-lite?src=jumpstart",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
