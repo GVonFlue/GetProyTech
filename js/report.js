@@ -230,7 +230,7 @@
       add(card, el(doc, 'p', '', code ? 'This code expired on ' + until + ". You can still book a call and we'll go over your report." : "Book a call and we'll go over your report."));
     }
 
-    add(m, el(doc, 'p', 'foot', 'Prepared by ProyTech for ' + business + '. Based on our own review of ' + (v2 ? (nPages === 1 ? 'the homepage of ' : nPages + ' pages of ') : 'the homepage of ') + str(d.domain || r.host, 120) + ' on ' + when + ', from the outside. ProyTech Business Solutions LLC, 201 N Water St, Wichita, KS 67202.'));
+    add(m, el(doc, 'p', 'foot', 'Prepared by ProyTech for ' + business + '. Based on our own review of ' + (v2 ? (nPages === 1 ? 'the homepage of ' : nPages + ' pages of ') : 'the homepage of ') + str(d.domain || r.host, 120) + ' on ' + when + ', from the outside. ProyTech Business Solutions LLC, Wichita, KS.'));
   };
 
   /* ------------------------------------------------------------ boot */
