@@ -56,7 +56,7 @@ test('13 QUESTIONS: nine on the application, four on the Nucleus Session', () =>
 test('NAMED PROOF: switch present and OFF; no client name in the file', () => {
   assert.match(page, /var EMPIRE_NAMED_PROOF = null;/);
   assert.match(page, /data-proof-name>A national mortgage brand</);
-  assert.doesNotMatch(page, /mortgage punk|waipa/i);
+  assert.doesNotMatch(page, /mortgage ?punk|waipa|\bchris\b/i, 'no client name anywhere in the served file, comments included');
 });
 
 test('LINKED: /book Empire card links to /empire; sitemap has /empire', () => {
