@@ -1,0 +1,11 @@
+{
+  "_readme": "The monthly class, one file. Each month: fill in date, time, teacher and meetUrl, then replayUrl and replayUntil after the class. Anything empty or starting with BLANK is treated as not set, and the pages show no date while date is a BLANK. Times are Central. startUtc/endUtc: noon Central is 18:00 UTC from November to early March, 17:00 UTC in summer (they feed the calendar links).",
+  "date": "BLANK: class date as YYYY-MM-DD (suggested 2027-01-21, a Thursday). Logan decides. Not published while blank.",
+  "teacher": "BLANK: who teaches (suggested: Garrett Von Flue teaches, Logan runs the demos and chat). Logan decides.",
+  "time": "12:00–12:45pm Central",
+  "startUtc": "18:00",
+  "endUtc": "18:45",
+  "meetUrl": "",
+  "replayUrl": "",
+  "replayUntil": ""
+}
