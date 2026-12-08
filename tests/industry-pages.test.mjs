@@ -60,3 +60,13 @@ for (const [slug, src] of Object.entries(PAGES)) {
 test('attorneys: says plainly there is no law firm build yet', () => {
   assert.match(read('attorneys.html'), /you&#39;d be our first law firm|you'd be our first law firm/i);
 });
+
+/* Logan, Dec 7 8:45pm: Agent Kidd / Cornerstone (Justus Kidd) did NOT OK being featured. Mortgage Punk,
+   dwell and Kleen Stripe did. Keep the client off every public marketing page until he says yes in writing.
+   (onboard-website.html is his own intake form, noindexed, not a feature.) */
+test('Agent Kidd / Cornerstone is not featured on any public marketing page', () => {
+  for (const f of ['index.html', 'work.html', 'realtors.html', 'lenders.html', 'home-services.html', 'attorneys.html', 'OPTIONAL-classic-hero/index.html']) {
+    assert.doesNotMatch(read(f), /Agent Kidd|Cornerstone/i, f);
+  }
+  for (const [f, name] of [['work.html', 'Mortgage Punk'], ['work.html', 'dwell Wichita'], ['work.html', 'Kleen Stripe'], ['index.html', 'Mortgage Punk']]) assert.ok(read(f).includes(name), `${f} still shows ${name}`);
+});
