@@ -41,6 +41,7 @@ export const EVENTS = Object.freeze({
   christmasFilter: 'Christmas filter used',         // christmas.html: a category, city, free or sort change
   christmasSearched: 'Christmas searched',          // christmas.html: typed in the search box
   christmasDetails: 'Christmas details opened',     // christmas.html: opened an event's Details card
+  christmasToSite: 'Christmas to ProyTech',          // christmas.html: tapped a link to another page of getproytech.com
 });
 const NAMES = Object.values(EVENTS);
 

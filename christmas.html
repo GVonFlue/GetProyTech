@@ -753,6 +753,10 @@ if(pct>=.25)countOnce('Christmas scrolled 25%');if(pct>=.5)countOnce('Christmas 
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-cat]'))countOnce('Christmas filter used');if(ev.target.closest('[data-detail]'))countOnce('Christmas details opened')},true);
 ['city','free','sort'].forEach(id=>{const el=$(id);if(el)el.addEventListener('change',()=>countOnce('Christmas filter used'))});
 $('q').addEventListener('input',()=>countOnce('Christmas searched'));
+/* Did the Christmas visitor go on to learn about ProyTech? Any tap on a link to another page of our own site
+   (nav, logo, footer, Book). Vercel drops same-site referrers, so this event is the only way to see it. */
+document.addEventListener('click',ev=>{const l=ev.target.closest('a[href]');if(!l)return;let u;try{u=new URL(l.href,location.href)}catch(_){return}
+if(u.host!==location.host)return;const path=u.pathname.replace(/\.html$/,'').replace(/\/$/,'');if(path==='/christmas')return;countOnce('Christmas to ProyTech')},true);
 /* suggestion box: /api/christmas-suggest forwards it to the CRM the same way as the signup */
 let sgType='event';
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-sgtype]');if(!t)return;sgType=t.dataset.sgtype;
