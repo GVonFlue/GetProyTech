@@ -450,6 +450,7 @@ Week 2: ..."></textarea>
         <label><input type="radio" name="contract_length" value="6 months"><span>6 months</span></label>
         <label><input type="radio" name="contract_length" value="12 months"><span>12 months</span></label>
         <label><input type="radio" name="contract_length" value="Mix"><span>Mix</span></label>
+        <label><input type="radio" name="contract_length" value="Something else"><span>Something else</span></label>
       </div>
     </div>
     <div class="field" data-key="billing">
@@ -461,6 +462,14 @@ Week 2: ..."></textarea>
         <label><input type="radio" name="billing" value="Mix"><span>Mix</span></label>
         <label><input type="radio" name="billing" value="Not sure"><span>Not sure</span></label>
       </div>
+    </div>
+    </div>
+    <div data-show-when="contract_length=Something else|Mix">
+    <div class="field" data-key="contract_length_other">
+      <label class="lbl" for="contract_length_other">Tell us how your agreements work
+        <small>Lengths, options, anything partners can choose.</small>
+      </label>
+      <input type="text" id="contract_length_other" placeholder="3 months to start, then 12 month renewals">
     </div>
     </div>
     <div class="field" data-key="partner_list">
