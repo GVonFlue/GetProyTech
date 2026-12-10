@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Real Producers setup · ProyTech</title>
+<meta name="description" content="How your publication actually runs, so we can automate the busywork around it. About twenty minutes." />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#181530" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#FBFAF8; --ink:#12142B; --muted:#63667A; --line:#ECE9E3; --card:#fff;
+  --accent:#FF4D14; --accent-soft:rgba(255,77,20,.13);
+  --indigo:#3A4AE0; --indigo-soft:rgba(58,74,224,.12);
+  --sb:#181530; --err:#C0392B; --good:#137A46;
+  --shadow:0 34px 80px -36px rgba(20,22,55,.34); --r:22px; --maxw:780px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.12;color:var(--ink)}
+a{color:var(--indigo)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+.topbar{background:var(--sb);padding:16px 0}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.wordmark{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:1.2rem;color:#fff;text-decoration:none;display:flex;align-items:center}
+.wordmark b{color:var(--accent)}
+.logo-img{height:40px;width:auto;display:block}
+@media(max-width:520px){.logo-img{height:32px}}
+.topbar .tag{font-size:.8rem;color:rgba(255,255,255,.6);font-weight:500}
+@media(max-width:560px){.topbar .tag{display:none}}
+
+.hero{background:var(--sb);color:#fff;padding:40px 0 108px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-150px;top:-160px;width:440px;height:440px;border-radius:50%;
+  background:radial-gradient(circle at center, rgba(58,74,224,.42), rgba(58,74,224,0) 68%);pointer-events:none}
+.kicker{font-weight:600;text-transform:uppercase;letter-spacing:.18em;font-size:.7rem;color:#A9AECD;display:inline-flex;align-items:center;gap:10px;margin-bottom:14px}
+.kicker::before{content:"";width:22px;height:2px;background:var(--accent)}
+.hero h1{color:#fff;font-size:clamp(2rem,5.6vw,3rem);margin-bottom:12px}
+.hero p{color:rgba(255,255,255,.78);font-size:1.05rem;max-width:580px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+  margin-top:-68px;position:relative;z-index:2;padding:34px 34px 40px;margin-bottom:70px}
+@media(max-width:600px){.card{padding:26px 20px 32px;border-radius:16px}}
+
+.progress{margin-bottom:28px}
+.ptrack{display:flex;gap:6px;margin-bottom:10px}
+.ptrack i{flex:1;height:6px;border-radius:99px;background:var(--line);transition:background .3s}
+.ptrack i.done{background:var(--accent)}
+.plabel{display:flex;justify-content:space-between;font-size:.78rem;font-weight:600;color:var(--muted);gap:12px}
+.plabel .cur{color:var(--ink)}
+
+.step{display:none;animation:fadeUp .35s ease both}
+.step.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.step h2{font-size:1.65rem;margin-bottom:6px}
+.step .lede{color:var(--muted);margin-bottom:24px;font-size:.97rem}
+
+.field{margin-bottom:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+label.lbl{display:block;font-weight:600;font-size:.92rem;margin-bottom:7px;color:var(--ink)}
+label.lbl small{display:block;font-weight:400;color:var(--muted);font-size:.83rem;margin-top:2px;line-height:1.45}
+.req{color:var(--accent);font-weight:700}
+input[type=text],input[type=tel],input[type=email],input[type=url],select,textarea{
+  width:100%;font:inherit;font-size:1rem;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;
+  background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2363667A' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 15px center;padding-right:40px}
+textarea{min-height:108px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px var(--indigo-soft)}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--err)}
+.errmsg{display:none;color:var(--err);font-size:.84rem;font-weight:500;margin-top:6px}
+.field.invalid .errmsg{display:block}
+
+.note{background:#F4F2FF;border:1.5px solid #DDD9F7;border-left:4px solid var(--indigo);border-radius:12px;padding:14px 16px;margin-bottom:22px;font-size:.9rem}
+.note b{color:var(--ink)}
+.flag{background:#FFF4EF;border:1.5px solid #FFDCCB;border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:.9rem}
+.flag b{color:var(--ink)}
+
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-block;padding:10px 17px;border:1.5px solid var(--line);border-radius:999px;font-weight:500;font-size:.92rem;
+  color:var(--ink);background:#fff;cursor:pointer;transition:all .15s;user-select:none}
+.chip input:checked + span{background:var(--sb);border-color:var(--sb);color:#fff}
+.chip input:focus-visible + span{box-shadow:0 0 0 3px var(--indigo-soft)}
+
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;flex-wrap:wrap;background:#fff}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{display:inline-block;padding:12px 20px;font-weight:600;font-size:.92rem;cursor:pointer;color:var(--muted);transition:all .15s}
+.seg label + label span{border-left:1.5px solid var(--line)}
+.seg input:checked + span{background:var(--accent);color:#fff}
+
+.subhead{display:flex;align-items:center;gap:10px;margin:34px 0 18px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+.subhead:first-of-type{margin-top:8px}
+.subhead h3{font-size:1.06rem}
+.subhead .pill{font-size:.67rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--bg);color:var(--muted)}
+
+/* repeater */
+.rep{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.rep-row{display:flex;gap:10px;align-items:flex-start;padding:12px 14px}
+.rep-row + .rep-row{border-top:1px solid var(--line)}
+.rep-row .grow{flex:1 1 auto;min-width:0}
+.rep-row select{flex:0 0 172px;width:172px}
+@media(max-width:600px){.rep-row{flex-wrap:wrap}.rep-row select{flex:1 1 100%;width:100%}}
+.rep-del{flex:0 0 auto;width:42px;height:48px;border:0;background:transparent;color:var(--muted);font-size:1.35rem;cursor:pointer;border-radius:10px;line-height:1}
+.rep-del:hover{background:#FFF4EF;color:var(--err)}
+.rep-head{display:flex;gap:10px;padding:10px 14px 0;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rep-head span{flex:1 1 auto;min-width:0}
+.rep-head .spacer{flex:0 0 42px}
+@media(max-width:600px){.rep-head{display:none}}
+.rep-row .sidelbl{display:none;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+@media(max-width:600px){.rep-row .sidelbl{display:block}}
+.rep-add{margin-top:12px;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px dashed var(--line);color:var(--ink);
+  font-weight:600;font-size:.92rem;padding:12px 18px;border-radius:12px;cursor:pointer;transition:all .15s;font-family:inherit}
+.rep-add:hover{border-color:var(--accent);color:var(--accent)}
+
+.stack{display:flex;flex-direction:column;gap:10px}
+.chkline{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:#fff;transition:background .12s}
+.chkline:hover{background:var(--bg)}
+.chkline input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:0 0 auto;cursor:pointer}
+.chkline b{font-weight:600;font-size:.95rem}
+.chkline small{display:block;color:var(--muted);font-size:.84rem;line-height:1.45}
+
+.navrow{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:.55rem;font-weight:600;font-size:1rem;font-family:inherit;
+  padding:15px 30px;border-radius:12px;border:0;cursor:pointer;transition:transform .14s,box-shadow .14s,background .14s;text-decoration:none}
+.btn .arw{transition:transform .14s}
+.btn:hover .arw{transform:translateX(4px)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 26px -8px rgba(255,77,20,.55)}
+.btn-primary:hover{transform:translateY(-2px);background:#ff6231}
+.btn-primary:disabled{opacity:.6;cursor:wait;transform:none}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-indigo{background:var(--indigo);color:#fff}
+.btn-indigo:hover{transform:translateY(-2px)}
+
+.success{display:none;text-align:center;padding:28px 0 10px;animation:fadeUp .4s ease both}
+.success.show{display:block}
+.checkwrap{width:104px;height:104px;margin:0 auto 24px}
+.checkwrap svg{width:100%;height:100%}
+.check-circle{stroke:var(--accent);stroke-width:4;fill:none;stroke-dasharray:302;stroke-dashoffset:302;animation:draw .7s .1s ease-out forwards}
+.check-mark{stroke:var(--accent);stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .45s .65s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.success h2{font-size:1.85rem;margin-bottom:10px}
+.success p{color:var(--muted);font-size:1.03rem;max-width:470px;margin:0 auto 18px}
+
+.fallback{display:none;animation:fadeUp .35s ease both}
+.fallback.show{display:block}
+.fallback h2{font-size:1.45rem;margin-bottom:8px}
+.fallback p{color:var(--muted);margin-bottom:16px;font-size:.94rem}
+.fallback pre{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:18px;font-size:.82rem;
+  line-height:1.55;white-space:pre-wrap;word-break:break-word;max-height:340px;overflow:auto;margin-bottom:16px}
+.fbrow{display:flex;flex-wrap:wrap;gap:12px}
+footer{padding:30px 0 48px;text-align:center;color:var(--muted);font-size:.84rem}
+
+.saved{font-size:.78rem;color:var(--muted);margin-top:8px;min-height:1.2em}
+
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="/" aria-label="ProyTech"><img src="/proytechlogo.png" alt="ProyTech" class="logo-img" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','Proy&lt;b&gt;Tech&lt;/b&gt;')"></a>
+    <div class="tag">Real Producers setup · ~20 minutes</div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">ProyTech onboarding · Real Producers</div>
+    <h1>Let&rsquo;s take the busywork off your plate.</h1>
+    <p>We&rsquo;re mapping how your publication really runs: partners, production, events, and the January list. Every answer here becomes something we can automate, so the more honest the better.</p>
+  </div>
+</div>
+
+<div class="wrap">
+<div class="card">
+
+  <div class="progress" id="progress">
+    <div class="ptrack" id="ptrack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="plabel"><span id="pstep" class="cur">Step 1 of 10</span><span id="pname">The basics</span></div>
+    <div class="saved" id="savedNote" aria-live="polite"></div>
+  </div>
+
+  <p style="display:none;margin:-14px 0 22px;font-size:.9rem;color:var(--muted)">Prepared for <b id="clientLabel"></b></p>
+
+  <form id="mainForm" novalidate>
+
+  <!-- ============ STEP 1: The basics ============ -->
+  <section class="step active" data-name="The basics">
+    <h2>First, the basics.</h2>
+    <p class="lede">This takes about 20 minutes and every step saves on this device as you go, so you can stop and come back. Messy answers are the useful ones.</p>
+
+    <div class="field" data-key="full_name" data-required data-msg="We need a name to put on this.">
+      <label class="lbl" for="full_name">Your name <span class="req">*</span>
+      </label>
+      <input autocomplete="name" type="text" id="full_name" placeholder="Samantha Lucciarini">
+      <div class="errmsg"></div>
+    </div>
+    <div class="field" data-key="business_name">
+      <label class="lbl" for="business_name">Your publication, exactly as it should be written
+        <small>This goes on every automatic email and post we set up.</small>
+      </label>
+      <input type="text" id="business_name" placeholder="Wichita Real Producers">
+    </div>
+    <div class="grid2">
+    <div class="field" data-key="email" data-required data-msg="We need the email the business runs on." data-type="email">
+      <label class="lbl" for="email">The email you run the business from <span class="req">*</span>
+        <small>The inbox you want us to help with.</small>
+      </label>
+      <input type="email" autocomplete="email" id="email" placeholder="you@yourdomain.com">
+      <div class="errmsg"></div>
+    </div>
+    <div class="field" data-key="phone" data-type="phone">
+      <label class="lbl" for="phone">Cell
+      </label>
+      <input type="tel" autocomplete="tel" id="phone" placeholder="(316) 555-0142">
+      <div class="errmsg"></div>
+    </div>
+    </div>
+    <div class="field" data-key="email_platform" data-required data-msg="Pick the closest one. &quot;Not sure&quot; is a fine answer.">
+      <label class="lbl">What kind of email account is that? <span class="req">*</span>
+        <small>Look at the address and at what you log in to. This one decides how we connect your inbox, so it matters more than it looks.</small>
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="email_platform" value="Gmail (ends in @gmail.com)"><span>Gmail (ends in @gmail.com)</span></label>
+        <label><input type="radio" name="email_platform" value="Google Workspace (my own domain, opens in Gmail)"><span>Google Workspace (my own domain, opens in Gmail)</span></label>
+        <label><input type="radio" name="email_platform" value="Outlook / Microsoft 365"><span>Outlook / Microsoft 365</span></label>
+        <label><input type="radio" name="email_platform" value="Something else"><span>Something else</span></label>
+        <label><input type="radio" name="email_platform" value="Not sure"><span>Not sure</span></label>
+      </div>
+      <div class="errmsg"></div>
+    </div>
+    <div data-show-when="email_platform=Gmail (ends in @gmail.com)">
+    <div class="note"><b>Good to know now.</b> A personal @gmail.com account works, but Google limits how outside apps stay connected to it. For automations that run every day without logging you out, we'll most likely move your business email onto Google Workspace with your own domain. We'll walk you through it; nothing changes until you say so.</div>
+    </div>
+    <div data-show-when="email_platform=Not sure">
+    <div class="note"><b>Quick way to tell:</b> if your address ends in <b>@gmail.com</b>, it's Gmail. If it ends in your own name or the magazine's name but you read it in Gmail, it's Google Workspace. If you read it in Outlook, pick Outlook. Still not sure? Leave it and we'll check together on the 16th.</div>
+    </div>
+    <div class="field" data-key="other_emails">
+      <label class="lbl">Any other email addresses you use for Real Producers?
+        <small>Old addresses partners still write to, an address from N2, a shared inbox.</small>
+      </label>
+      <div class="rep" data-rep="other_emails">
+        <div class="rep-row">
+          <div class="grow"><input type="text" placeholder="name@domain.com"></div>
+          <select aria-label="Details"><option value="">Choose…</option><option>Old address people still use</option><option>From N2 / corporate</option><option>Shared with my team</option><option>Personal, sometimes used for work</option><option>Other</option></select>
+          <button type="button" class="rep-del" aria-label="Remove this row">&times;</button>
+        </div>
+      </div>
+      <button type="button" class="rep-add" data-rep-add="other_emails">+ Add another address</button>
+    </div>
+    <div class="field" data-key="best_contact">
+      <label class="lbl">Best way to reach you during setup
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="best_contact" value="Text"><span>Text</span></label>
+        <label><input type="radio" name="best_contact" value="Call"><span>Call</span></label>
+        <label><input type="radio" name="best_contact" value="Email"><span>Email</span></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 2: Your team ============ -->
+  <section class="step" data-name="Your team">
+    <h2>Who does what today.</h2>
+    <p class="lede">This is the step that matters most. We&#x27;re building so the work keeps getting done, whatever happens to the roles around it.</p>
+
+    <div class="flag"><b>Be as candid as you like here.</b> Only Garrett sees this. If a role is going away, the most useful thing you can tell us is exactly what that person does each month, so nothing quietly stops happening when they leave.</div>
+    <div class="field" data-key="team">
+      <label class="lbl">Everyone who helps with the magazine
+        <small>Name and role in the first box, what&#x27;s happening with the role on the right. Include yourself.</small>
+      </label>
+      <div class="rep" data-rep="team">
+        <div class="rep-row">
+          <div class="grow"><input type="text" placeholder="Name — role"></div>
+          <select aria-label="Details"><option value="">Choose…</option><option>Keeping</option><option>Phasing out</option><option>Cutting back hours</option><option>Not sure yet</option><option>Already gone</option></select>
+          <button type="button" class="rep-del" aria-label="Remove this row">&times;</button>
+        </div>
+        <div class="rep-row">
+          <div class="grow"><input type="text" placeholder="Name — role"></div>
+          <select aria-label="Details"><option value="">Choose…</option><option>Keeping</option><option>Phasing out</option><option>Cutting back hours</option><option>Not sure yet</option><option>Already gone</option></select>
+          <button type="button" class="rep-del" aria-label="Remove this row">&times;</button>
+        </div>
+        <div class="rep-row">
+          <div class="grow"><input type="text" placeholder="Name — role"></div>
+          <select aria-label="Details"><option value="">Choose…</option><option>Keeping</option><option>Phasing out</option><option>Cutting back hours</option><option>Not sure yet</option><option>Already gone</option></select>
+          <button type="button" class="rep-del" aria-label="Remove this row">&times;</button>
+        </div>
+      </div>
+      <button type="button" class="rep-add" data-rep-add="team">+ Add someone</button>
+    </div>
+    <div class="field" data-key="phaseout_tasks">
+      <label class="lbl" for="phaseout_tasks">For anyone phasing out or cutting back: what exactly do they do each month?
+        <small>List the tasks, even small ones. These are the first things we automate.</small>
+      </label>
+      <textarea id="phaseout_tasks" placeholder="Content coordinator: emails agents for bios and photos, tracks article deadlines, sends proofs to agents.
+Ad strategist: chases partner artwork, ..."></textarea>
+    </div>
+    <div class="field" data-key="team_type">
+      <label class="lbl">How are they paid?
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="team_type" value="Employees"><span>Employees</span></label>
+        <label><input type="radio" name="team_type" value="Contractors / freelance"><span>Contractors / freelance</span></label>
+        <label><input type="radio" name="team_type" value="Mix"><span>Mix</span></label>
+        <label><input type="radio" name="team_type" value="Through N2"><span>Through N2</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="hours">
+      <label class="lbl">How many hours a week do you personally put in?
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="hours" value="Under 20"><span>Under 20</span></label>
+        <label><input type="radio" name="hours" value="20 to 30"><span>20 to 30</span></label>
+        <label><input type="radio" name="hours" value="30 to 40"><span>30 to 40</span></label>
+        <label><input type="radio" name="hours" value="40 to 50"><span>40 to 50</span></label>
+        <label><input type="radio" name="hours" value="50+"><span>50+</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="keep_human">
+      <label class="lbl" for="keep_human">Anything that should always stay a real person?
+        <small>Photography and writing usually do. Tell us what you&#x27;d never hand to automation.</small>
+      </label>
+      <textarea id="keep_human" placeholder="Photo shoots and the agent interviews stay human."></textarea>
+    </div>
+  </section>
+
+  <!-- ============ STEP 3: Your month ============ -->
+  <section class="step" data-name="Your month">
+    <h2>How one issue comes together.</h2>
+    <p class="lede">Real Producers runs on a monthly clock. Walk us through it and we&#x27;ll find the hours.</p>
+
+    <div class="field" data-key="cycle" data-required data-msg="A few lines is plenty. This shapes the whole build.">
+      <label class="lbl" for="cycle">Walk us through a typical month, start to finish <span class="req">*</span>
+        <small>From one issue mailing to the next one landing. What happens, roughly when, and who does it.</small>
+      </label>
+      <textarea id="cycle" placeholder="Week 1: confirm next month&#x27;s cover agent and rising star, book shoots...
+Week 2: ..."></textarea>
+      <div class="errmsg"></div>
+    </div>
+    <div class="field" data-key="deadlines">
+      <label class="lbl">Your hard deadlines each month
+        <small>What&#x27;s due, and roughly when. Add as many as you have.</small>
+      </label>
+      <div class="rep" data-rep="deadlines">
+        <div class="rep-row">
+          <div class="grow"><input type="text" placeholder="Partner ad artwork due"></div>
+          <select aria-label="Details"><option value="">Choose…</option><option>Week 1</option><option>Week 2</option><option>Week 3</option><option>Week 4</option><option>Set by N2</option><option>Varies</option></select>
+          <button type="button" class="rep-del" aria-label="Remove this row">&times;</button>
+        </div>
+        <div class="rep-row">
+          <div class="grow"><input type="text" placeholder="Partner ad artwork due"></div>
+          <select aria-label="Details"><option value="">Choose…</option><option>Week 1</option><option>Week 2</option><option>Week 3</option><option>Week 4</option><option>Set by N2</option><option>Varies</option></select>
+          <button type="button" class="rep-del" aria-label="Remove this row">&times;</button>
+        </div>
+        <div class="rep-row">
+          <div class="grow"><input type="text" placeholder="Partner ad artwork due"></div>
+          <select aria-label="Details"><option value="">Choose…</option><option>Week 1</option><option>Week 2</option><option>Week 3</option><option>Week 4</option><option>Set by N2</option><option>Varies</option></select>
+          <button type="button" class="rep-del" aria-label="Remove this row">&times;</button>
+        </div>
+      </div>
+      <button type="button" class="rep-add" data-rep-add="deadlines">+ Add a deadline</button>
+    </div>
+    <div class="field" data-key="time_eaters">
+      <label class="lbl">Where do the hours actually go?
+        <small>Tick everything that eats real time.</small>
+      </label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="time_eaters" value="Selling new partners"><span>Selling new partners</span></label>
+        <label class="chip"><input type="checkbox" data-group="time_eaters" value="Renewing partners"><span>Renewing partners</span></label>
+        <label class="chip"><input type="checkbox" data-group="time_eaters" value="Chasing ad artwork"><span>Chasing ad artwork</span></label>
+        <label class="chip"><input type="checkbox" data-group="time_eaters" value="Getting ad approvals"><span>Getting ad approvals</span></label>
+        <label class="chip"><input type="checkbox" data-group="time_eaters" value="Picking featured agents"><span>Picking featured agents</span></label>
+        <label class="chip"><input type="checkbox" data-group="time_eaters" value="Scheduling interviews and shoots"><span>Scheduling interviews and shoots</span></label>
+        <label class="chip"><input type="checkbox" data-group="time_eaters" value="Collecting agent bios and photos"><span>Collecting agent bios and photos</span></label>
+        <label class="chip"><input type="checkbox" data-group="time_eaters" value="Proofing pages"><span>Proofing pages</span></label>
+        <label class="chip"><input type="checkbox" data-group="time_eaters" value="Planning events"><span>Planning events</span></label>
+        <label class="chip"><input type="checkbox" data-group="time_eaters" value="Event invites and RSVPs"><span>Event invites and RSVPs</span></label>
+        <label class="chip"><input type="checkbox" data-group="time_eaters" value="Email back and forth"><span>Email back and forth</span></label>
+        <label class="chip"><input type="checkbox" data-group="time_eaters" value="Social media"><span>Social media</span></label>
+        <label class="chip"><input type="checkbox" data-group="time_eaters" value="Invoices and payments"><span>Invoices and payments</span></label>
+        <label class="chip"><input type="checkbox" data-group="time_eaters" value="Updating lists and the CRM"><span>Updating lists and the CRM</span></label>
+        <label class="chip"><input type="checkbox" data-group="time_eaters" value="Reporting to N2"><span>Reporting to N2</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="dread">
+      <label class="lbl" for="dread">Which of those do you dread, and which do you love?
+        <small>What you love, we leave with you. What you dread goes first.</small>
+      </label>
+      <textarea id="dread" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="n2_handles">
+      <label class="lbl" for="n2_handles">What does N2 already handle for you?
+        <small>Design, printing, mailing, billing, a portal you upload to. So we don&#x27;t rebuild what you already get.</small>
+      </label>
+      <textarea id="n2_handles" placeholder=""></textarea>
+    </div>
+  </section>
+
+  <!-- ============ STEP 4: Preferred partners ============ -->
+  <section class="step" data-name="Preferred partners">
+    <h2>Your partners and renewals.</h2>
+    <p class="lede">This is your revenue, so it&#x27;s the first thing we want running smoothly.</p>
+
+    <div class="grid2">
+    <div class="field" data-key="pcount">
+      <label class="lbl">Active partners today
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="pcount" value="Under 15"><span>Under 15</span></label>
+        <label><input type="radio" name="pcount" value="15 to 25"><span>15 to 25</span></label>
+        <label><input type="radio" name="pcount" value="25 to 40"><span>25 to 40</span></label>
+        <label><input type="radio" name="pcount" value="40+"><span>40+</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="lapsed_count">
+      <label class="lbl">Past partners who stopped
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="lapsed_count" value="Under 10"><span>Under 10</span></label>
+        <label><input type="radio" name="lapsed_count" value="10 to 25"><span>10 to 25</span></label>
+        <label><input type="radio" name="lapsed_count" value="25+"><span>25+</span></label>
+        <label><input type="radio" name="lapsed_count" value="No idea"><span>No idea</span></label>
+      </div>
+    </div>
+    </div>
+    <div class="field" data-key="packages">
+      <label class="lbl" for="packages">Your packages and pricing
+        <small>Ad sizes, monthly price, what&#x27;s included (spotlight, events, digital). Paste your rate card or describe it.</small>
+      </label>
+      <textarea id="packages" placeholder=""></textarea>
+    </div>
+    <div class="grid2">
+    <div class="field" data-key="contract_length">
+      <label class="lbl">Typical agreement length
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="contract_length" value="Month to month"><span>Month to month</span></label>
+        <label><input type="radio" name="contract_length" value="6 months"><span>6 months</span></label>
+        <label><input type="radio" name="contract_length" value="12 months"><span>12 months</span></label>
+        <label><input type="radio" name="contract_length" value="Mix"><span>Mix</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="billing">
+      <label class="lbl">Who bills partners?
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="billing" value="N2 does"><span>N2 does</span></label>
+        <label><input type="radio" name="billing" value="I do"><span>I do</span></label>
+        <label><input type="radio" name="billing" value="Mix"><span>Mix</span></label>
+        <label><input type="radio" name="billing" value="Not sure"><span>Not sure</span></label>
+      </div>
+    </div>
+    </div>
+    <div class="field" data-key="partner_list">
+      <label class="lbl">Where does your partner list live?
+      </label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="partner_list" value="My CRM"><span>My CRM</span></label>
+        <label class="chip"><input type="checkbox" data-group="partner_list" value="A spreadsheet"><span>A spreadsheet</span></label>
+        <label class="chip"><input type="checkbox" data-group="partner_list" value="N2&#x27;s system"><span>N2&#x27;s system</span></label>
+        <label class="chip"><input type="checkbox" data-group="partner_list" value="My email"><span>My email</span></label>
+        <label class="chip"><input type="checkbox" data-group="partner_list" value="My phone"><span>My phone</span></label>
+        <label class="chip"><input type="checkbox" data-group="partner_list" value="My head"><span>My head</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="renew_process">
+      <label class="lbl" for="renew_process">How do renewals happen today?
+        <small>When you start the conversation, how, and what usually makes someone renew or walk away.</small>
+      </label>
+      <textarea id="renew_process" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="renew_lead">
+      <label class="lbl">How far ahead would you like renewal reminders to start?
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="renew_lead" value="30 days"><span>30 days</span></label>
+        <label><input type="radio" name="renew_lead" value="60 days"><span>60 days</span></label>
+        <label><input type="radio" name="renew_lead" value="90 days"><span>90 days</span></label>
+        <label><input type="radio" name="renew_lead" value="Not sure"><span>Not sure</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="lapsed_why">
+      <label class="lbl" for="lapsed_why">Why did most past partners stop?
+        <small>Budget, results, a bad experience, they just drifted. We&#x27;ll write win back messages around this.</small>
+      </label>
+      <textarea id="lapsed_why" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="cats_have">
+      <label class="lbl">Categories you have covered
+      </label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="cats_have" value="Lender"><span>Lender</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_have" value="Title"><span>Title</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_have" value="Inspector"><span>Inspector</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_have" value="Insurance"><span>Insurance</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_have" value="Photography / media"><span>Photography / media</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_have" value="Staging"><span>Staging</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_have" value="Moving"><span>Moving</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_have" value="Cleaning"><span>Cleaning</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_have" value="Roofing"><span>Roofing</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_have" value="HVAC"><span>HVAC</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_have" value="Home warranty"><span>Home warranty</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_have" value="Attorney"><span>Attorney</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_have" value="Builder"><span>Builder</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_have" value="Landscaping"><span>Landscaping</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_have" value="Interior design"><span>Interior design</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_have" value="Signs / printing"><span>Signs / printing</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="cats_want">
+      <label class="lbl">Categories you want more of
+      </label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="cats_want" value="Lender"><span>Lender</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_want" value="Title"><span>Title</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_want" value="Inspector"><span>Inspector</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_want" value="Insurance"><span>Insurance</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_want" value="Photography / media"><span>Photography / media</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_want" value="Staging"><span>Staging</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_want" value="Moving"><span>Moving</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_want" value="Cleaning"><span>Cleaning</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_want" value="Roofing"><span>Roofing</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_want" value="HVAC"><span>HVAC</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_want" value="Home warranty"><span>Home warranty</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_want" value="Attorney"><span>Attorney</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_want" value="Builder"><span>Builder</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_want" value="Landscaping"><span>Landscaping</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_want" value="Interior design"><span>Interior design</span></label>
+        <label class="chip"><input type="checkbox" data-group="cats_want" value="Signs / printing"><span>Signs / printing</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="partner_onboard">
+      <label class="lbl" for="partner_onboard">What happens when a new partner signs?
+        <small>Artwork, headshots, their spotlight, intro at an event, posts about them. Every step, even the small ones.</small>
+      </label>
+      <textarea id="partner_onboard" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="prospect">
+      <label class="lbl" for="prospect">How do you find new partners today?
+        <small>Referrals from agents, events, cold outreach, they find you.</small>
+      </label>
+      <textarea id="prospect" placeholder=""></textarea>
+    </div>
+  </section>
+
+  <!-- ============ STEP 5: Production ============ -->
+  <section class="step" data-name="Production">
+    <h2>Features, artwork and proofs.</h2>
+    <p class="lede">The chasing part. Most of this can run on reminders that send themselves.</p>
+
+    <div class="field" data-key="features">
+      <label class="lbl" for="features">How do you pick cover stories, rising stars and other features?
+        <small>How far ahead, and who decides.</small>
+      </label>
+      <textarea id="features" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="nominations">
+      <label class="lbl">How do nominations come in?
+      </label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="nominations" value="Email"><span>Email</span></label>
+        <label class="chip"><input type="checkbox" data-group="nominations" value="A form"><span>A form</span></label>
+        <label class="chip"><input type="checkbox" data-group="nominations" value="Text"><span>Text</span></label>
+        <label class="chip"><input type="checkbox" data-group="nominations" value="Agents nominate each other"><span>Agents nominate each other</span></label>
+        <label class="chip"><input type="checkbox" data-group="nominations" value="I pick them"><span>I pick them</span></label>
+        <label class="chip"><input type="checkbox" data-group="nominations" value="N2 helps"><span>N2 helps</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="feature_steps">
+      <label class="lbl" for="feature_steps">Once an agent is picked, what are the steps?
+        <small>Questionnaire, interview, photo shoot, proof approval. Who sends what, and what gets chased.</small>
+      </label>
+      <textarea id="feature_steps" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="scheduling">
+      <label class="lbl">How do you book interviews and shoots?
+      </label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="scheduling" value="Back and forth texts"><span>Back and forth texts</span></label>
+        <label class="chip"><input type="checkbox" data-group="scheduling" value="Email"><span>Email</span></label>
+        <label class="chip"><input type="checkbox" data-group="scheduling" value="Calendly or a booking link"><span>Calendly or a booking link</span></label>
+        <label class="chip"><input type="checkbox" data-group="scheduling" value="Phone"><span>Phone</span></label>
+        <label class="chip"><input type="checkbox" data-group="scheduling" value="The photographer books"><span>The photographer books</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="artwork_flow">
+      <label class="lbl" for="artwork_flow">How do partner ads get made and approved?
+        <small>Who designs them, how artwork arrives, how many rounds of proofs, how you chase late ones.</small>
+      </label>
+      <textarea id="artwork_flow" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="files_live">
+      <label class="lbl">Where do photos and files live?
+      </label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="files_live" value="Google Drive"><span>Google Drive</span></label>
+        <label class="chip"><input type="checkbox" data-group="files_live" value="Dropbox"><span>Dropbox</span></label>
+        <label class="chip"><input type="checkbox" data-group="files_live" value="My phone"><span>My phone</span></label>
+        <label class="chip"><input type="checkbox" data-group="files_live" value="Email attachments"><span>Email attachments</span></label>
+        <label class="chip"><input type="checkbox" data-group="files_live" value="The photographer&#x27;s gallery"><span>The photographer&#x27;s gallery</span></label>
+        <label class="chip"><input type="checkbox" data-group="files_live" value="N2&#x27;s portal"><span>N2&#x27;s portal</span></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 6: Agents & January ============ -->
+  <section class="step" data-name="Agents &amp; January">
+    <h2>Your agents, and the new list.</h2>
+    <p class="lede">The list resets every year. A new year means a lot of new agents to welcome, so let&#x27;s make that run on its own.</p>
+
+    <div class="field" data-key="jan_timing">
+      <label class="lbl" for="jan_timing">When do you expect the new list?
+      </label>
+      <input type="text" id="jan_timing" placeholder="Early January">
+    </div>
+    <div class="grid2">
+    <div class="field" data-key="list_source">
+      <label class="lbl">Where does the list come from?
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="list_source" value="N2 provides it"><span>N2 provides it</span></label>
+        <label><input type="radio" name="list_source" value="I pull it from the MLS"><span>I pull it from the MLS</span></label>
+        <label><input type="radio" name="list_source" value="A partner pulls it"><span>A partner pulls it</span></label>
+        <label><input type="radio" name="list_source" value="Not sure"><span>Not sure</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="list_size">
+      <label class="lbl">How many agents are on it?
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="list_size" value="Under 300"><span>Under 300</span></label>
+        <label><input type="radio" name="list_size" value="300 to 500"><span>300 to 500</span></label>
+        <label><input type="radio" name="list_size" value="500+"><span>500+</span></label>
+      </div>
+    </div>
+    </div>
+    <div class="field" data-key="list_has">
+      <label class="lbl">What does the list include?
+        <small>Tick what you get.</small>
+      </label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="list_has" value="Names"><span>Names</span></label>
+        <label class="chip"><input type="checkbox" data-group="list_has" value="Emails"><span>Emails</span></label>
+        <label class="chip"><input type="checkbox" data-group="list_has" value="Cell numbers"><span>Cell numbers</span></label>
+        <label class="chip"><input type="checkbox" data-group="list_has" value="Mailing addresses"><span>Mailing addresses</span></label>
+        <label class="chip"><input type="checkbox" data-group="list_has" value="Brokerage"><span>Brokerage</span></label>
+        <label class="chip"><input type="checkbox" data-group="list_has" value="Sales volume / rank"><span>Sales volume / rank</span></label>
+        <label class="chip"><input type="checkbox" data-group="list_has" value="Not sure yet"><span>Not sure yet</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="list_rules">
+      <label class="lbl" for="list_rules">Any rules about how the list can be used?
+        <small>From N2 or the MLS, like no texting, no sharing with partners, mail only. We&#x27;ll build inside them.</small>
+      </label>
+      <textarea id="list_rules" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="welcome_now">
+      <label class="lbl" for="welcome_now">What does a new agent get from you today?
+        <small>Even if the answer is &quot;the magazine shows up.&quot;</small>
+      </label>
+      <textarea id="welcome_now" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="welcome_wish">
+      <label class="lbl">What would you love every new agent to get?
+      </label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="welcome_wish" value="Welcome email"><span>Welcome email</span></label>
+        <label class="chip"><input type="checkbox" data-group="welcome_wish" value="Welcome text"><span>Welcome text</span></label>
+        <label class="chip"><input type="checkbox" data-group="welcome_wish" value="Short intro video from you"><span>Short intro video from you</span></label>
+        <label class="chip"><input type="checkbox" data-group="welcome_wish" value="Invite to the next event"><span>Invite to the next event</span></label>
+        <label class="chip"><input type="checkbox" data-group="welcome_wish" value="Nomination form"><span>Nomination form</span></label>
+        <label class="chip"><input type="checkbox" data-group="welcome_wish" value="Social shout out"><span>Social shout out</span></label>
+        <label class="chip"><input type="checkbox" data-group="welcome_wish" value="Invite to the Facebook group"><span>Invite to the Facebook group</span></label>
+        <label class="chip"><input type="checkbox" data-group="welcome_wish" value="Partner directory"><span>Partner directory</span></label>
+        <label class="chip"><input type="checkbox" data-group="welcome_wish" value="A follow up a month later"><span>A follow up a month later</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="agent_comms">
+      <label class="lbl">How do you stay in touch with agents between issues?
+      </label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="agent_comms" value="Email"><span>Email</span></label>
+        <label class="chip"><input type="checkbox" data-group="agent_comms" value="Text"><span>Text</span></label>
+        <label class="chip"><input type="checkbox" data-group="agent_comms" value="Facebook group"><span>Facebook group</span></label>
+        <label class="chip"><input type="checkbox" data-group="agent_comms" value="Instagram"><span>Instagram</span></label>
+        <label class="chip"><input type="checkbox" data-group="agent_comms" value="Events"><span>Events</span></label>
+        <label class="chip"><input type="checkbox" data-group="agent_comms" value="Phone calls"><span>Phone calls</span></label>
+        <label class="chip"><input type="checkbox" data-group="agent_comms" value="Not much right now"><span>Not much right now</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="agent_wish">
+      <label class="lbl" for="agent_wish">What would you do for your agents if you had the time?
+      </label>
+      <textarea id="agent_wish" placeholder=""></textarea>
+    </div>
+  </section>
+
+  <!-- ============ STEP 7: Events ============ -->
+  <section class="step" data-name="Events">
+    <h2>How your events run.</h2>
+    <p class="lede">Events are where partners and agents actually meet, and where renewals get easier.</p>
+
+    <div class="grid2">
+    <div class="field" data-key="efreq">
+      <label class="lbl">How often?
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="efreq" value="Monthly"><span>Monthly</span></label>
+        <label><input type="radio" name="efreq" value="Every other month"><span>Every other month</span></label>
+        <label><input type="radio" name="efreq" value="Quarterly"><span>Quarterly</span></label>
+        <label><input type="radio" name="efreq" value="A few a year"><span>A few a year</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="esize">
+      <label class="lbl">Usual turnout
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="esize" value="Under 50"><span>Under 50</span></label>
+        <label><input type="radio" name="esize" value="50 to 100"><span>50 to 100</span></label>
+        <label><input type="radio" name="esize" value="100 to 200"><span>100 to 200</span></label>
+        <label><input type="radio" name="esize" value="200+"><span>200+</span></label>
+      </div>
+    </div>
+    </div>
+    <div class="field" data-key="eflow">
+      <label class="lbl" for="eflow">How do you plan one?
+        <small>Venue, featured business or sponsor, invites, RSVPs, check in, follow up. Step by step.</small>
+      </label>
+      <textarea id="eflow" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="rsvp_tools">
+      <label class="lbl">What do you use for invites and RSVPs?
+      </label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="rsvp_tools" value="Eventbrite"><span>Eventbrite</span></label>
+        <label class="chip"><input type="checkbox" data-group="rsvp_tools" value="Facebook event"><span>Facebook event</span></label>
+        <label class="chip"><input type="checkbox" data-group="rsvp_tools" value="Google Form"><span>Google Form</span></label>
+        <label class="chip"><input type="checkbox" data-group="rsvp_tools" value="Email replies"><span>Email replies</span></label>
+        <label class="chip"><input type="checkbox" data-group="rsvp_tools" value="Text replies"><span>Text replies</span></label>
+        <label class="chip"><input type="checkbox" data-group="rsvp_tools" value="Evite"><span>Evite</span></label>
+        <label class="chip"><input type="checkbox" data-group="rsvp_tools" value="Other"><span>Other</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="event_after">
+      <label class="lbl">What should happen automatically after an event?
+      </label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="event_after" value="Thank you email"><span>Thank you email</span></label>
+        <label class="chip"><input type="checkbox" data-group="event_after" value="Photo gallery link"><span>Photo gallery link</span></label>
+        <label class="chip"><input type="checkbox" data-group="event_after" value="Recap post"><span>Recap post</span></label>
+        <label class="chip"><input type="checkbox" data-group="event_after" value="Quick survey"><span>Quick survey</span></label>
+        <label class="chip"><input type="checkbox" data-group="event_after" value="Thank the sponsor"><span>Thank the sponsor</span></label>
+        <label class="chip"><input type="checkbox" data-group="event_after" value="Follow up with partners who attended"><span>Follow up with partners who attended</span></label>
+        <label class="chip"><input type="checkbox" data-group="event_after" value="Nudge no shows"><span>Nudge no shows</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="edrop">
+      <label class="lbl" for="edrop">What falls through the cracks around events?
+      </label>
+      <textarea id="edrop" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="next_event">
+      <label class="lbl" for="next_event">Your next event
+        <small>Date and venue, if you know.</small>
+      </label>
+      <input type="text" id="next_event" placeholder="">
+    </div>
+  </section>
+
+  <!-- ============ STEP 8: Inbox & social ============ -->
+  <section class="step" data-name="Inbox &amp; social">
+    <h2>Your inbox and your posts.</h2>
+    <p class="lede">This shapes the approve-or-edit screen on your dashboard.</p>
+
+    <div class="field" data-key="evol">
+      <label class="lbl">Emails a day that need you
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="evol" value="Under 25"><span>Under 25</span></label>
+        <label><input type="radio" name="evol" value="25 to 50"><span>25 to 50</span></label>
+        <label><input type="radio" name="evol" value="50 to 100"><span>50 to 100</span></label>
+        <label><input type="radio" name="evol" value="100+"><span>100+</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="etypes">
+      <label class="lbl">What fills your inbox most?
+      </label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="etypes" value="Partner questions"><span>Partner questions</span></label>
+        <label class="chip"><input type="checkbox" data-group="etypes" value="Ad artwork and proofs"><span>Ad artwork and proofs</span></label>
+        <label class="chip"><input type="checkbox" data-group="etypes" value="Agent nominations"><span>Agent nominations</span></label>
+        <label class="chip"><input type="checkbox" data-group="etypes" value="Event RSVPs"><span>Event RSVPs</span></label>
+        <label class="chip"><input type="checkbox" data-group="etypes" value="N2 / corporate"><span>N2 / corporate</span></label>
+        <label class="chip"><input type="checkbox" data-group="etypes" value="Invoices and payments"><span>Invoices and payments</span></label>
+        <label class="chip"><input type="checkbox" data-group="etypes" value="Vendor pitches"><span>Vendor pitches</span></label>
+        <label class="chip"><input type="checkbox" data-group="etypes" value="Newsletters and junk"><span>Newsletters and junk</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="draft_ok">
+      <label class="lbl" for="draft_ok">Which emails would you be happy to have drafted, so you just review and send?
+      </label>
+      <textarea id="draft_ok" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="never_auto">
+      <label class="lbl" for="never_auto">What should never go out without you reading it first?
+      </label>
+      <textarea id="never_auto" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="review_how">
+      <label class="lbl">How do you want to review drafts?
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="review_how" value="Dashboard with approve and edit buttons"><span>Dashboard with approve and edit buttons</span></label>
+        <label><input type="radio" name="review_how" value="Morning email digest"><span>Morning email digest</span></label>
+        <label><input type="radio" name="review_how" value="Text message"><span>Text message</span></label>
+        <label><input type="radio" name="review_how" value="A mix"><span>A mix</span></label>
+      </div>
+    </div>
+    <div class="subhead"><h3>Social</h3><span class="pill">Optional</span></div>
+    <div class="field" data-key="platforms">
+      <label class="lbl">Where do you post?
+      </label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="platforms" value="Facebook page"><span>Facebook page</span></label>
+        <label class="chip"><input type="checkbox" data-group="platforms" value="Private Facebook group"><span>Private Facebook group</span></label>
+        <label class="chip"><input type="checkbox" data-group="platforms" value="Instagram"><span>Instagram</span></label>
+        <label class="chip"><input type="checkbox" data-group="platforms" value="LinkedIn"><span>LinkedIn</span></label>
+        <label class="chip"><input type="checkbox" data-group="platforms" value="TikTok"><span>TikTok</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="posting_help">
+      <label class="lbl" for="posting_help">What does your current posting help do, and what&#x27;s missing?
+      </label>
+      <textarea id="posting_help" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="post_best">
+      <label class="lbl" for="post_best">What gets the best response?
+        <small>Features, event photos, partner spotlights, market stats.</small>
+      </label>
+      <textarea id="post_best" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="post_freq">
+      <label class="lbl">How often would you like to post?
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="post_freq" value="2 to 3 a week"><span>2 to 3 a week</span></label>
+        <label><input type="radio" name="post_freq" value="Daily"><span>Daily</span></label>
+        <label><input type="radio" name="post_freq" value="Whatever works"><span>Whatever works</span></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 9: Tools & access ============ -->
+  <section class="step" data-name="Tools &amp; access">
+    <h2>What we&#x27;ll connect.</h2>
+    <p class="lede">Each of these becomes a connection on your dashboard. No passwords here, ever. We set up access together.</p>
+
+    <div class="field" data-key="tools">
+      <label class="lbl">What do you use?
+        <small>Tick all that apply.</small>
+      </label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="tools" value="Google Calendar"><span>Google Calendar</span></label>
+        <label class="chip"><input type="checkbox" data-group="tools" value="Google Drive"><span>Google Drive</span></label>
+        <label class="chip"><input type="checkbox" data-group="tools" value="Canva"><span>Canva</span></label>
+        <label class="chip"><input type="checkbox" data-group="tools" value="QuickBooks"><span>QuickBooks</span></label>
+        <label class="chip"><input type="checkbox" data-group="tools" value="Square"><span>Square</span></label>
+        <label class="chip"><input type="checkbox" data-group="tools" value="Stripe"><span>Stripe</span></label>
+        <label class="chip"><input type="checkbox" data-group="tools" value="Eventbrite"><span>Eventbrite</span></label>
+        <label class="chip"><input type="checkbox" data-group="tools" value="Mailchimp"><span>Mailchimp</span></label>
+        <label class="chip"><input type="checkbox" data-group="tools" value="Meta Business Suite"><span>Meta Business Suite</span></label>
+        <label class="chip"><input type="checkbox" data-group="tools" value="Dropbox"><span>Dropbox</span></label>
+        <label class="chip"><input type="checkbox" data-group="tools" value="Calendly"><span>Calendly</span></label>
+        <label class="chip"><input type="checkbox" data-group="tools" value="N2&#x27;s portal or tools"><span>N2&#x27;s portal or tools</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="crm">
+      <label class="lbl" for="crm">Which CRM do you use, and what&#x27;s in it?
+        <small>We keep it. We just connect to it.</small>
+      </label>
+      <input type="text" id="crm" placeholder="">
+    </div>
+    <div class="field" data-key="admin_on">
+      <label class="lbl">Which are you an admin or owner on?
+        <small>So we know who can grant access.</small>
+      </label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="admin_on" value="Facebook page"><span>Facebook page</span></label>
+        <label class="chip"><input type="checkbox" data-group="admin_on" value="Facebook group"><span>Facebook group</span></label>
+        <label class="chip"><input type="checkbox" data-group="admin_on" value="Instagram"><span>Instagram</span></label>
+        <label class="chip"><input type="checkbox" data-group="admin_on" value="Google account"><span>Google account</span></label>
+        <label class="chip"><input type="checkbox" data-group="admin_on" value="CRM"><span>CRM</span></label>
+        <label class="chip"><input type="checkbox" data-group="admin_on" value="Canva"><span>Canva</span></label>
+        <label class="chip"><input type="checkbox" data-group="admin_on" value="Eventbrite"><span>Eventbrite</span></label>
+        <label class="chip"><input type="checkbox" data-group="admin_on" value="Website"><span>Website</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="n2_rules">
+      <label class="lbl" for="n2_rules">Does N2 have rules about outside tools or sharing your lists?
+        <small>We want to stay inside your agreement. If you&#x27;re not sure, say so and we&#x27;ll check.</small>
+      </label>
+      <textarea id="n2_rules" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="website">
+      <label class="lbl" for="website">Your website or main link, if you have one
+      </label>
+      <input type="text" id="website" placeholder="">
+    </div>
+  </section>
+
+  <!-- ============ STEP 10: Voice & priorities ============ -->
+  <section class="step" data-name="Voice &amp; priorities">
+    <h2>How it should sound, and what goes first.</h2>
+    <p class="lede">Last step.</p>
+
+    <div class="field" data-key="voice_tone">
+      <label class="lbl">Pick the tone
+      </label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="voice_tone" value="Warm and personal"><span>Warm and personal</span></label>
+        <label class="chip"><input type="checkbox" data-group="voice_tone" value="Professional"><span>Professional</span></label>
+        <label class="chip"><input type="checkbox" data-group="voice_tone" value="Upbeat"><span>Upbeat</span></label>
+        <label class="chip"><input type="checkbox" data-group="voice_tone" value="Straight-talking"><span>Straight-talking</span></label>
+        <label class="chip"><input type="checkbox" data-group="voice_tone" value="Funny"><span>Funny</span></label>
+        <label class="chip"><input type="checkbox" data-group="voice_tone" value="Polished"><span>Polished</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="voice_line">
+      <label class="lbl" for="voice_line">Finish this: &quot;An email from me should sound like...&quot;
+      </label>
+      <textarea id="voice_line" placeholder=""></textarea>
+    </div>
+    <div class="grid2">
+    <div class="field" data-key="words_use">
+      <label class="lbl" for="words_use">Words you always use
+      </label>
+      <textarea id="words_use" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="words_avoid">
+      <label class="lbl" for="words_avoid">Words we should never use
+      </label>
+      <textarea id="words_avoid" placeholder=""></textarea>
+    </div>
+    </div>
+    <div class="field" data-key="signoff">
+      <label class="lbl" for="signoff">How do you sign off?
+        <small>Exactly as you type it.</small>
+      </label>
+      <input type="text" id="signoff" placeholder="">
+    </div>
+    <div class="field" data-key="samples">
+      <label class="lbl" for="samples">Paste two or three emails you wrote that sound most like you
+        <small>Optional, but it makes drafts sound like you on day one.</small>
+      </label>
+      <textarea id="samples" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="top3">
+      <label class="lbl">Pick up to three to take off your plate first
+      </label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="top3" value="Drafted email replies"><span>Drafted email replies</span></label>
+        <label class="chip"><input type="checkbox" data-group="top3" value="Partner renewal reminders"><span>Partner renewal reminders</span></label>
+        <label class="chip"><input type="checkbox" data-group="top3" value="Win back past partners"><span>Win back past partners</span></label>
+        <label class="chip"><input type="checkbox" data-group="top3" value="January welcome for new agents"><span>January welcome for new agents</span></label>
+        <label class="chip"><input type="checkbox" data-group="top3" value="Event invites and reminders"><span>Event invites and reminders</span></label>
+        <label class="chip"><input type="checkbox" data-group="top3" value="Chasing ad artwork and proofs"><span>Chasing ad artwork and proofs</span></label>
+        <label class="chip"><input type="checkbox" data-group="top3" value="Feature agent outreach and scheduling"><span>Feature agent outreach and scheduling</span></label>
+        <label class="chip"><input type="checkbox" data-group="top3" value="Social posts written and scheduled"><span>Social posts written and scheduled</span></label>
+        <label class="chip"><input type="checkbox" data-group="top3" value="Invoice and payment follow up"><span>Invoice and payment follow up</span></label>
+        <label class="chip"><input type="checkbox" data-group="top3" value="A dashboard showing what&#x27;s handled"><span>A dashboard showing what&#x27;s handled</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="ten_hours">
+      <label class="lbl" for="ten_hours">If this saved you ten hours a week, what would you do with them?
+      </label>
+      <textarea id="ten_hours" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="dec16">
+      <label class="lbl" for="dec16">What would make our December 16 meeting a win for you?
+      </label>
+      <textarea id="dec16" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="notes">
+      <label class="lbl" for="notes">Anything else
+        <small>Anything we didn&#x27;t ask that matters. This box is genuinely read.</small>
+      </label>
+      <textarea id="notes" placeholder="Type away."></textarea>
+    </div>
+  </section>
+
+    <div class="navrow">
+      <button type="button" class="btn btn-ghost" id="backBtn">Back</button>
+      <button type="button" class="btn btn-primary" id="nextBtn">Continue <span class="arw">&rarr;</span></button>
+    </div>
+  </form>
+
+  <div class="success" id="successScreen">
+    <div class="checkwrap">
+      <svg viewBox="0 0 110 110" aria-hidden="true">
+        <circle class="check-circle" cx="55" cy="55" r="48"/>
+        <path class="check-mark" d="M34 57 L48 71 L76 41"/>
+      </svg>
+    </div>
+    <h2>Got it, thank you.</h2>
+    <p>That&rsquo;s everything we need to start building. Garrett will have the first pieces ready to walk through at our meeting.</p>
+    <a class="btn btn-indigo" href="/">Back to ProyTech</a>
+  </div>
+
+  <div class="fallback" id="fallbackScreen">
+    <h2>That didn't go through.</h2>
+    <p>Your answers are safe below, nothing is lost. Copy them and email them to
+       <a href="mailto:hello@getproytech.com">hello@getproytech.com</a>, or hit retry.</p>
+    <pre id="fallbackData"></pre>
+    <div class="fbrow">
+      <button type="button" class="btn btn-primary" id="copyBtn">Copy my answers</button>
+      <button type="button" class="btn btn-ghost" id="retryBtn">Try sending again</button>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<footer>ProyTech · Wichita, KS · <a href="/">getproytech.com</a></footer>
+
+<script>
+window.ENDPOINT  = "/api/real-producers";
+window.FORM_TYPE = "real_producers_v1";
+window.DRAFT_KEY = "pt-real-producers-draft-v1";
+/* Labels come from the page itself, so a reworded question can never ship
+   with a stale label in the sheet. */
+window.PRETTY = {};
+Array.prototype.forEach.call(document.querySelectorAll("[data-key]"), function(f){
+  var l = f.querySelector(".lbl");
+  if (l && l.firstChild) window.PRETTY[f.getAttribute("data-key")] = String(l.firstChild.textContent).trim();
+});
+</script>
+<script>
+/* Draft save. This form is long and she may stop halfway, so answers are kept
+   in this browser until it is sent. Runs before the engine so restored repeater
+   rows are wired up by the engine like any other row. */
+(function(){
+"use strict";
+var KEY = window.DRAFT_KEY, note = document.getElementById("savedNote"), t = null;
+function fields(){ return document.querySelectorAll("#mainForm [data-key]"); }
+function snap(){
+  var o = {};
+  Array.prototype.forEach.call(fields(), function(f){
+    var k = f.getAttribute("data-key"), rep = f.querySelector(".rep");
+    if (rep){ o[k] = {rep: Array.prototype.map.call(rep.querySelectorAll(".rep-row"), function(r){
+      return Array.prototype.map.call(r.querySelectorAll("input,select"), function(e){ return e.value; }); })}; return; }
+    var boxes = f.querySelectorAll("input[type=checkbox]");
+    if (boxes.length){ o[k] = {c: Array.prototype.filter.call(boxes, function(b){ return b.checked; }).map(function(b){ return b.value; })}; return; }
+    if (f.querySelector("input[type=radio]")){ var r = f.querySelector("input[type=radio]:checked"); o[k] = {r: r ? r.value : ""}; return; }
+    var el = f.querySelector("input,textarea,select"); if (el) o[k] = {v: el.value};
+  });
+  return o;
+}
+function restore(o){
+  Array.prototype.forEach.call(fields(), function(f){
+    var k = f.getAttribute("data-key"), s = o[k]; if (!s) return;
+    if (s.rep){
+      var rep = f.querySelector(".rep"), rows = rep.querySelectorAll(".rep-row");
+      for (var i = rows.length; i < s.rep.length; i++){
+        var c = rows[0].cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("input,select"), function(e){ e.value = ""; });
+        rep.appendChild(c);
+      }
+      Array.prototype.forEach.call(rep.querySelectorAll(".rep-row"), function(r, i){
+        Array.prototype.forEach.call(r.querySelectorAll("input,select"), function(e, j){
+          if (s.rep[i] && s.rep[i][j] != null) e.value = s.rep[i][j]; });
+      });
+    } else if (s.c){
+      Array.prototype.forEach.call(f.querySelectorAll("input[type=checkbox]"), function(b){ b.checked = s.c.indexOf(b.value) !== -1; });
+    } else if (s.r != null){
+      Array.prototype.forEach.call(f.querySelectorAll("input[type=radio]"), function(b){ b.checked = b.value === s.r; });
+    } else if (s.v != null){ var el = f.querySelector("input,textarea,select"); if (el) el.value = s.v; }
+  });
+}
+try { var d = JSON.parse(localStorage.getItem(KEY) || "null"); if (d){ restore(d); note.textContent = "Welcome back. We kept your answers on this device."; } } catch(e){}
+function save(){ clearTimeout(t); t = setTimeout(function(){
+  try { localStorage.setItem(KEY, JSON.stringify(snap())); note.textContent = "Saved on this device"; }
+  catch(e){ note.textContent = ""; } }, 400); }
+document.getElementById("mainForm").addEventListener("input", save);
+document.getElementById("mainForm").addEventListener("change", save);
+document.getElementById("mainForm").addEventListener("click", function(e){ if (e.target.closest(".rep-del,.rep-add")) save(); });
+})();
+</script>
+<script>
+(function(){
+"use strict";
+
+var steps   = Array.prototype.slice.call(document.querySelectorAll(".step"));
+var formData = {};
+
+/* ---------- repeaters ---------- */
+function repRows(rep){ return Array.prototype.slice.call(rep.querySelectorAll(".rep-row")); }
+
+function repSerialize(rep){
+  var out = [];
+  repRows(rep).forEach(function(row){
+    var parts = [];
+    Array.prototype.forEach.call(
+      row.querySelectorAll("input[type=text],input[type=url],input[type=tel],select"),
+      function(el){ var v = String(el.value).trim(); if (v) parts.push(v); }
+    );
+    var first = row.querySelector("input[type=text],input[type=url],input[type=tel]");
+    if (first && !String(first.value).trim()) return;   /* blank row = skip */
+    if (parts.length) out.push(parts.join(" — "));
+  });
+  return out.join("\n");
+}
+
+function repSyncDelete(rep){
+  var rows = repRows(rep);
+  rows.forEach(function(row){
+    var del = row.querySelector(".rep-del");
+    if (del) del.style.visibility = rows.length > 1 ? "visible" : "hidden";
+  });
+}
+
+function repAddRow(rep, value, selValue, focus){
+  var tpl = rep.getAttribute("data-tpl") || "";
+  var row = document.createElement("div");
+  row.className = "rep-row";
+  row.innerHTML = tpl;
+  rep.appendChild(row);
+  var txts = row.querySelectorAll("input[type=text],input[type=url],input[type=tel]");
+  var sel  = row.querySelector("select");
+  if (txts[0] && value)    txts[0].value = value;
+  if (txts[1] && selValue) txts[1].value = selValue;   /* paired-label rows */
+  else if (sel && selValue) sel.value = selValue;
+  var del = row.querySelector(".rep-del");
+  if (del) del.addEventListener("click", function(){
+    if (repRows(rep).length <= 1){
+      var t = row.querySelector("input"); if (t) t.value = "";
+      var s = row.querySelector("select"); if (s) s.selectedIndex = 0;
+      return;
+    }
+    row.remove();
+    repSyncDelete(rep);
+  });
+  repSyncDelete(rep);
+  if (focus && txts[0]) try { txts[0].focus(); } catch(e){}
+  return row;
+}
+
+Array.prototype.forEach.call(document.querySelectorAll(".rep"), function(rep){
+  /* capture the first row's markup as the template, then wire existing rows */
+  var first = rep.querySelector(".rep-row");
+  if (first && !rep.getAttribute("data-tpl")) rep.setAttribute("data-tpl", first.innerHTML);
+  repRows(rep).forEach(function(row){
+    var del = row.querySelector(".rep-del");
+    if (del) del.addEventListener("click", function(){
+      if (repRows(rep).length <= 1){
+        var t = row.querySelector("input"); if (t) t.value = "";
+        var s = row.querySelector("select"); if (s) s.selectedIndex = 0;
+        return;
+      }
+      row.remove(); repSyncDelete(rep);
+    });
+  });
+  repSyncDelete(rep);
+});
+
+Array.prototype.forEach.call(document.querySelectorAll("[data-rep-add]"), function(btn){
+  btn.addEventListener("click", function(){
+    var rep = document.querySelector('.rep[data-rep="'+btn.getAttribute("data-rep-add")+'"]');
+    if (rep) repAddRow(rep, "", "", true);
+  });
+});
+
+/* ---------- reading values ---------- */
+function readField(key){
+  var rep = document.querySelector('.rep[data-rep="'+key+'"]');
+  if (rep) return repSerialize(rep);
+
+  var boxes = document.querySelectorAll('input[type=checkbox][data-group="'+key+'"]');
+  if (boxes.length){
+    var vals = [];
+    Array.prototype.forEach.call(boxes, function(b){ if (b.checked) vals.push(b.value); });
+    return vals.join(", ");
+  }
+  var radio = document.querySelector('input[type=radio][name="'+key+'"]:checked');
+  if (radio) return radio.value;
+  if (document.querySelector('input[type=radio][name="'+key+'"]')) return "";
+
+  var el = document.getElementById(key);
+  return el ? String(el.value).trim() : "";
+}
+
+var FIELD_KEYS = [];
+Array.prototype.forEach.call(document.querySelectorAll("[data-key]"), function(f){
+  var k = f.getAttribute("data-key");
+  if (k && FIELD_KEYS.indexOf(k) === -1) FIELD_KEYS.push(k);
+});
+
+/* A field inside a branch the client never saw must not ship its pre-filled
+   defaults — otherwise a realtor's row carries the generic stage list too, and
+   a plumber's carries the real-estate one. Walk up and check every gate. */
+function keyAsked(key){
+  var el = document.querySelector('[data-key="'+key+'"]');
+  if (!el) return true;
+  for (var n = el; n && n !== document.body; n = n.parentElement){
+    if (n.hasAttribute && n.hasAttribute("data-show-when")){
+      if (!matches(n.getAttribute("data-show-when"))) return false;
+    }
+  }
+  return true;
+}
+
+function saveAll(){
+  FIELD_KEYS.forEach(function(k){ formData[k] = keyAsked(k) ? readField(k) : ""; });
+}
+
+function buildPayload(){
+  saveAll();
+  var p = { form_type: window.FORM_TYPE || "", page: location.pathname };
+  FIELD_KEYS.forEach(function(k){ p[k] = formData[k] || ""; });
+  return p;
+}
+window.__buildPayload = buildPayload;
+
+/* ---------- vertical-specific access levels (one `team` column, swapped options) ---------- */
+function applyVerticalRoles(){
+  var map = window.ROLE_OPTIONS_BY_VERTICAL;
+  if (!map) return;
+  var rep = document.querySelector('.rep[data-rep="team"]');
+  if (!rep) return;
+  var v = readField("vertical");
+  var opts = map[v] || map._default;
+  if (!opts) return;
+  var html = '<option value="">What can they see?</option>' +
+    opts.map(function(o){ return '<option>' + o + '</option>'; }).join("");
+  Array.prototype.forEach.call(rep.querySelectorAll("select"), function(sel){
+    var keep = sel.value;
+    sel.innerHTML = html;
+    if (keep && opts.indexOf(keep) !== -1) sel.value = keep;
+  });
+  var first = rep.querySelector(".rep-row");
+  if (first) rep.setAttribute("data-tpl", first.innerHTML);   /* new rows inherit */
+}
+document.addEventListener("change", function(e){
+  if (e.target && e.target.name === "vertical"){ applyVerticalRoles(); refreshProgress(); }
+});
+
+/* ---------- conditional reveals ---------- */
+function syncReveals(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-show-when]"), function(el){
+    var spec = el.getAttribute("data-show-when").split("=");
+    var val  = readField(spec[0]);
+    var want = spec.slice(1).join("=");
+    var on   = want.split("|").indexOf(val) !== -1;
+    el.style.display = on ? "" : "none";
+  });
+}
+document.addEventListener("change", syncReveals);
+document.addEventListener("input", syncReveals);
+
+/* ---------- validation ---------- */
+function validateField(f){
+  if (f.offsetParent === null) return true;   /* inside a collapsed branch — not asked, not required */
+  var key = f.getAttribute("data-key");
+  var val = readField(key);
+  var required = f.hasAttribute("data-required");
+  var type = f.getAttribute("data-type");
+  var msg = "";
+  if (required && !val) msg = f.getAttribute("data-msg") || "This one we really need.";
+  else if (val && type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) msg = f.getAttribute("data-msg") || "That email doesn't look quite right.";
+  else if (val && type === "phone" && val.replace(/\D/g,"").length < 10) msg = f.getAttribute("data-msg") || "That number looks a little short.";
+  var err = f.querySelector(".errmsg");
+  if (msg){ f.classList.add("invalid"); if (err) err.textContent = msg; return false; }
+  f.classList.remove("invalid");
+  return true;
+}
+
+function validateStep(el){
+  var ok = true, firstBad = null;
+  Array.prototype.forEach.call(el.querySelectorAll(".field"), function(f){
+    if (!validateField(f)){ ok = false; if (!firstBad) firstBad = f; }
+  });
+  if (firstBad){
+    try { firstBad.scrollIntoView({behavior:"smooth", block:"center"}); } catch(e){}
+    var inp = firstBad.querySelector("input,select,textarea");
+    if (inp) try { inp.focus({preventScroll:true}); } catch(e){ inp.focus(); }
+  }
+  return ok;
+}
+
+Array.prototype.forEach.call(document.querySelectorAll(".field[data-required], .field[data-type]"), function(f){
+  f.addEventListener("input",  function(){ if (f.classList.contains("invalid")) validateField(f); });
+  f.addEventListener("change", function(){ if (f.classList.contains("invalid")) validateField(f); });
+});
+
+/* ---------- navigation ---------- */
+var backBtn = document.getElementById("backBtn");
+var nextBtn = document.getElementById("nextBtn");
+var ptrackEl = document.getElementById("ptrack");
+
+/* A step can carry data-show-when just like a field — a vertical the client
+   isn't gets skipped entirely, and the progress bar counts only what they see. */
+function matches(spec){
+  if (!spec) return true;
+  var parts = spec.split("=");
+  var val   = readField(parts[0]);
+  return parts.slice(1).join("=").split("|").indexOf(val) !== -1;
+}
+function visibleSteps(){
+  return steps.filter(function(s){ return matches(s.getAttribute("data-show-when")); });
+}
+
+var currentEl = steps[0];
+
+/* Progress bar and buttons only — safe to call mid-step (no scroll, no step
+   change), which is what a vertical switch needs: it can add or remove a step
+   while the client is standing on step 1. */
+function refreshProgress(){
+  var vis = visibleSteps();
+  var i   = vis.indexOf(currentEl);
+  if (i === -1) return;
+  if (ptrackEl.children.length !== vis.length){
+    ptrackEl.innerHTML = new Array(vis.length + 1).join("<i></i>");
+  }
+  for (var j = 0; j < ptrackEl.children.length; j++){
+    ptrackEl.children[j].classList.toggle("done", j <= i);
+  }
+  document.getElementById("pstep").textContent = "Step " + (i+1) + " of " + vis.length;
+  document.getElementById("pname").textContent = currentEl.getAttribute("data-name");
+  backBtn.style.visibility = i === 0 ? "hidden" : "visible";
+  nextBtn.innerHTML = i === vis.length - 1
+    ? 'Send it in <span class="arw">&rarr;</span>'
+    : 'Continue <span class="arw">&rarr;</span>';
+}
+
+function show(el){
+  var vis = visibleSteps();
+  if (vis.indexOf(el) === -1) el = vis[0];
+  currentEl = el;
+  steps.forEach(function(s){ s.classList.toggle("active", s === el); });
+  refreshProgress();
+  try { window.scrollTo({top:0, behavior:"smooth"}); } catch(e){}
+}
+
+backBtn.addEventListener("click", function(){
+  saveAll();
+  var vis = visibleSteps(), i = vis.indexOf(currentEl);
+  if (i > 0) show(vis[i - 1]);
+});
+nextBtn.addEventListener("click", function(){
+  if (!validateStep(currentEl)) return;
+  saveAll();
+  var vis = visibleSteps(), i = vis.indexOf(currentEl);
+  if (i < vis.length - 1) show(vis[i + 1]); else submitForm();
+});
+
+/* Enter advances instead of submitting the form early */
+document.getElementById("mainForm").addEventListener("keydown", function(e){
+  if (e.key === "Enter" && e.target.tagName !== "TEXTAREA"){ e.preventDefault(); nextBtn.click(); }
+});
+
+/* ---------- prefill from URL (?business_name=...&websites=a.com,b.com) ---------- */
+(function prefill(){
+  var q;
+  try { q = new URLSearchParams(location.search); } catch(e){ return; }
+  q.forEach(function(value, key){
+    if (!value) return;
+    var rep = document.querySelector('.rep[data-rep="'+key+'"]');
+    if (rep){
+      var parts = value.split(",").map(function(s){ return s.trim(); }).filter(Boolean);
+      if (!parts.length) return;
+      repRows(rep).forEach(function(r, i){ if (i > 0) r.remove(); });
+      var firstRow = repRows(rep)[0];
+      var firstInput = firstRow && firstRow.querySelector("input");
+      if (firstInput) firstInput.value = parts[0];
+      parts.slice(1).forEach(function(p){ repAddRow(rep, p, "", false); });
+      repSyncDelete(rep);
+      return;
+    }
+    /* radio group (e.g. ?vertical=realtor) — match case-insensitively */
+    var radios = document.querySelectorAll('input[type=radio][name="'+key+'"]');
+    if (radios.length){
+      var want = value.toLowerCase().replace(/[^a-z]/g,"");
+      var hit = null;
+      Array.prototype.forEach.call(radios, function(r){
+        if (!hit && r.value.toLowerCase().replace(/[^a-z]/g,"") === want) hit = r;
+      });
+      if (hit){
+        hit.checked = true;
+        /* preselected from the link — don't ask the question again */
+        var fieldEl = hit.closest(".field");
+        if (fieldEl && fieldEl.hasAttribute("data-hide-when-prefilled")) fieldEl.style.display = "none";
+        applyVerticalRoles();
+      }
+      return;
+    }
+    var el = document.getElementById(key);
+    if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT")) el.value = value;
+  });
+  var who = q.get("client_label");
+  if (who){
+    var slot = document.getElementById("clientLabel");
+    if (slot){ slot.textContent = who; slot.parentElement.style.display = ""; }
+  }
+  syncReveals();
+})();
+
+/* ---------- submit ---------- */
+function prettyText(p){
+  return FIELD_KEYS.map(function(k){
+    var label = (window.PRETTY && window.PRETTY[k]) || k.replace(/_/g," ");
+    return label + ": " + (p[k] || "—");
+  }).join("\n");
+}
+
+function submitForm(){
+  var payload = buildPayload();
+  nextBtn.disabled = true;
+  nextBtn.textContent = "Sending…";
+
+  fetch(window.ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  }).then(function(r){
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json ? r.json().catch(function(){ return {}; }) : {};
+  }).then(function(){
+    document.getElementById("mainForm").style.display = "none";
+    document.getElementById("progress").style.display = "none";
+    document.getElementById("fallbackScreen").classList.remove("show");
+    document.getElementById("successScreen").classList.add("show");
+    try { localStorage.removeItem(window.DRAFT_KEY); } catch(e){}
+    try { window.scrollTo({top:0, behavior:"smooth"}); } catch(e){}
+  }).catch(function(){
+    nextBtn.disabled = false;
+    nextBtn.innerHTML = 'Send it in <span class="arw">&rarr;</span>';
+    document.getElementById("mainForm").style.display = "none";
+    document.getElementById("progress").style.display = "none";
+    document.getElementById("fallbackData").textContent = prettyText(payload);
+    document.getElementById("fallbackScreen").classList.add("show");
+    try { window.scrollTo({top:0, behavior:"smooth"}); } catch(e){}
+  });
+}
+
+document.getElementById("copyBtn").addEventListener("click", function(){
+  var text = document.getElementById("fallbackData").textContent;
+  var btn = this;
+  function done(){ btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = "Copy my answers"; }, 2000); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
+  } else fallbackCopy(text, done);
+});
+
+function fallbackCopy(text, done){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); done(); } catch(e){}
+  document.body.removeChild(ta);
+}
+
+document.getElementById("retryBtn").addEventListener("click", function(){
+  document.getElementById("fallbackScreen").classList.remove("show");
+  document.getElementById("mainForm").style.display = "";
+  document.getElementById("progress").style.display = "";
+  var v = visibleSteps(); show(v[v.length - 1]);
+  submitForm();
+});
+
+applyVerticalRoles();
+syncReveals();
+show(steps[0]);
+})();
+
+</script>
+</body>
+</html>
