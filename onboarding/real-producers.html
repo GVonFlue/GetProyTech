@@ -886,11 +886,106 @@ Week 2: ..."></textarea>
         <label class="chip"><input type="checkbox" data-group="tools" value="N2&#x27;s portal or tools"><span>N2&#x27;s portal or tools</span></label>
       </div>
     </div>
+    <div class="subhead"><h3>Your CRM</h3><span class="pill">Important</span></div>
+    <div class="note"><b>Why so many CRM questions?</b> We want your dashboard to read your contacts and run re-engagement campaigns for you. Whether that's possible, and how, depends on which CRM you use, your plan, and who owns the account.</div>
+    <div class="field" data-key="crm_name">
+      <label class="lbl">Which CRM do you use?
+        <small>Tick the one you use most, plus any others.</small>
+      </label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="crm_name" value="Follow Up Boss"><span>Follow Up Boss</span></label>
+        <label class="chip"><input type="checkbox" data-group="crm_name" value="HubSpot"><span>HubSpot</span></label>
+        <label class="chip"><input type="checkbox" data-group="crm_name" value="GoHighLevel / LeadConnector"><span>GoHighLevel / LeadConnector</span></label>
+        <label class="chip"><input type="checkbox" data-group="crm_name" value="Salesforce"><span>Salesforce</span></label>
+        <label class="chip"><input type="checkbox" data-group="crm_name" value="BoldTrail / kvCORE"><span>BoldTrail / kvCORE</span></label>
+        <label class="chip"><input type="checkbox" data-group="crm_name" value="Lofty"><span>Lofty</span></label>
+        <label class="chip"><input type="checkbox" data-group="crm_name" value="Mailchimp or Constant Contact"><span>Mailchimp or Constant Contact</span></label>
+        <label class="chip"><input type="checkbox" data-group="crm_name" value="A spreadsheet"><span>A spreadsheet</span></label>
+        <label class="chip"><input type="checkbox" data-group="crm_name" value="Google Contacts"><span>Google Contacts</span></label>
+        <label class="chip"><input type="checkbox" data-group="crm_name" value="Something else"><span>Something else</span></label>
+        <label class="chip"><input type="checkbox" data-group="crm_name" value="Nothing yet"><span>Nothing yet</span></label>
+      </div>
+    </div>
     <div class="field" data-key="crm">
-      <label class="lbl" for="crm">Which CRM do you use, and what&#x27;s in it?
-        <small>We keep it. We just connect to it.</small>
+      <label class="lbl" for="crm">Name it exactly, and the plan you&#x27;re on if you know it
+        <small>Example: HubSpot Starter, Follow Up Boss Pro.</small>
       </label>
       <input type="text" id="crm" placeholder="">
+    </div>
+    <div class="grid2">
+    <div class="field" data-key="crm_admin">
+      <label class="lbl">Are you the owner or admin on it?
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="crm_admin" value="Yes"><span>Yes</span></label>
+        <label><input type="radio" name="crm_admin" value="Someone else is"><span>Someone else is</span></label>
+        <label><input type="radio" name="crm_admin" value="Not sure"><span>Not sure</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="crm_export">
+      <label class="lbl">Can you export contacts to a spreadsheet?
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="crm_export" value="Yes"><span>Yes</span></label>
+        <label><input type="radio" name="crm_export" value="No"><span>No</span></label>
+        <label><input type="radio" name="crm_export" value="Not sure"><span>Not sure</span></label>
+      </div>
+    </div>
+    </div>
+    <div class="field" data-key="crm_count">
+      <label class="lbl">About how many contacts are in it?
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="crm_count" value="Under 500"><span>Under 500</span></label>
+        <label><input type="radio" name="crm_count" value="500 to 2,000"><span>500 to 2,000</span></label>
+        <label><input type="radio" name="crm_count" value="2,000 to 5,000"><span>2,000 to 5,000</span></label>
+        <label><input type="radio" name="crm_count" value="5,000+"><span>5,000+</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="crm_who">
+      <label class="lbl">Who&#x27;s in there?
+      </label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-group="crm_who" value="Agents on the list"><span>Agents on the list</span></label>
+        <label class="chip"><input type="checkbox" data-group="crm_who" value="Current partners"><span>Current partners</span></label>
+        <label class="chip"><input type="checkbox" data-group="crm_who" value="Past partners"><span>Past partners</span></label>
+        <label class="chip"><input type="checkbox" data-group="crm_who" value="Prospective partners"><span>Prospective partners</span></label>
+        <label class="chip"><input type="checkbox" data-group="crm_who" value="Event attendees"><span>Event attendees</span></label>
+        <label class="chip"><input type="checkbox" data-group="crm_who" value="Other vendors"><span>Other vendors</span></label>
+        <label class="chip"><input type="checkbox" data-group="crm_who" value="Personal contacts"><span>Personal contacts</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="crm_tags">
+      <label class="lbl" for="crm_tags">How are contacts organized?
+        <small>Tags, lists, stages, groups. Whatever you use to tell a partner from an agent.</small>
+      </label>
+      <textarea id="crm_tags" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="crm_campaigns">
+      <label class="lbl" for="crm_campaigns">Do you send emails or campaigns from it today?
+        <small>What you send, how often, and whether it works.</small>
+      </label>
+      <textarea id="crm_campaigns" placeholder=""></textarea>
+    </div>
+    <div class="field" data-key="crm_consent">
+      <label class="lbl">Do the people in it expect to hear from you?
+        <small>Helps us keep campaigns welcome and compliant.</small>
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="crm_consent" value="Yes, they opted in or work with me"><span>Yes, they opted in or work with me</span></label>
+        <label><input type="radio" name="crm_consent" value="Mostly"><span>Mostly</span></label>
+        <label><input type="radio" name="crm_consent" value="It&#x27;s a mix"><span>It&#x27;s a mix</span></label>
+        <label><input type="radio" name="crm_consent" value="Not sure"><span>Not sure</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="crm_keep">
+      <label class="lbl">How do you feel about your CRM?
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="crm_keep" value="Keep it, just connect to it"><span>Keep it, just connect to it</span></label>
+        <label><input type="radio" name="crm_keep" value="Open to something easier"><span>Open to something easier</span></label>
+        <label><input type="radio" name="crm_keep" value="Depends what it takes"><span>Depends what it takes</span></label>
+      </div>
     </div>
     <div class="field" data-key="admin_on">
       <label class="lbl">Which are you an admin or owner on?
