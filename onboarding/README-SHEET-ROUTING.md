@@ -34,6 +34,7 @@ New routes added here:
 |----------------------------------|------------------------|------------------|------------------|
 | `onboarding/website-build.html`  | `/api/website-build`   | `website_build`  | `Website Build`  |
 | `onboarding/business-suite.html` | `/api/business-suite`  | `business_suite` | `Business Suite` |
+| `onboarding/real-producers.html` | `/api/real-producers` | `real_producers` | `Real Producers` |
 
 Routing is on `type` alone, matching the existing `TABS` map in the Apps
 Script. (An earlier version also sent a redundant `tab` field; it was removed
@@ -59,7 +60,8 @@ var TABS = {
   crm_onboarding:  'CRM Onboarding',
   landing_page:    'Landing Page Brief',
   website_build:   'Website Build',      // <-- add
-  business_suite:  'Business Suite'      // <-- add
+  business_suite:  'Business Suite',     // <-- add
+  real_producers:  'Real Producers'      // <-- add
 };
 ```
 
