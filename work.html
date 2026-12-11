@@ -36,6 +36,39 @@
   .w-index a:hover{border-color:rgba(125,211,252,.7);background:rgba(19,56,222,.25)}
   .w-index b{font-family:var(--disp);font-weight:600;font-size:1rem;color:#fff}
   .w-index span{font-size:.82rem;color:var(--muted-d)}
+  /* hero v2: picture proof */
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"head pic" "body pic";column-gap:clamp(28px,4vw,64px);row-gap:0;align-items:center}
+  .hero-head{grid-area:head;align-self:end}.hero-body{grid-area:body;align-self:start}.collage{grid-area:pic}
+  .w-hero .hero-head h1{font-size:clamp(2.2rem,4.4vw,4rem);max-width:15ch}
+  .hero-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:26px}
+  .hero-ctas .btn{margin-top:0}
+  .hero-alt{color:#7DD3FC;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(125,211,252,.5);padding-bottom:2px}
+  .hero-alt:hover{color:#fff;border-color:#fff}
+  .trades{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+  .trades li{font-size:.82rem;color:#CFDDF2;padding:.35rem .75rem;border-radius:999px;border:1px solid rgba(125,211,252,.25);background:rgba(6,20,49,.5)}
+  .collage{position:relative;display:block;aspect-ratio:1.18;text-decoration:none;perspective:1400px}
+  .c-glow{position:absolute;inset:8% 4% 4% 8%;border-radius:50%;background:radial-gradient(closest-side,rgba(46,155,255,.45),rgba(251,105,38,.12) 60%,transparent);filter:blur(30px)}
+  .c-browser{position:absolute;left:0;top:6%;width:86%;transform:rotateY(-12deg) rotateX(4deg);transform-origin:left center;animation:cIn .9s cubic-bezier(.2,.7,.2,1) both}
+  .c-phone{position:absolute;width:23%;padding:5px;border-radius:24px;background:#05070F;border:1px solid rgba(125,211,252,.35);box-shadow:0 30px 60px -18px rgba(0,0,0,.9),0 0 40px rgba(46,155,255,.25);animation:cIn .9s cubic-bezier(.2,.7,.2,1) both}
+  .c-phone img{width:100%;height:auto;aspect-ratio:353/764;border-radius:19px;display:block}
+  .c-p1{right:22%;bottom:0;transform:rotate(-6deg);animation-delay:.15s}
+  .c-p2{right:0;bottom:8%;transform:rotate(5deg);animation-delay:.3s}
+  .c-p3{left:6%;bottom:-2%;width:19%;transform:rotate(-3deg);animation-delay:.45s}
+  .c-tag{position:absolute;left:4%;top:0;font-size:.78rem;font-weight:600;color:#fff;background:var(--o);padding:.3rem .7rem;border-radius:999px;box-shadow:0 8px 24px -8px rgba(251,105,38,.8)}
+  @keyframes cIn{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+  .reel{margin-top:56px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .reel-track{list-style:none;padding:0;margin:0;display:flex;gap:22px;width:max-content;animation:reel 46s linear infinite}
+  .reel:hover .reel-track,.reel:focus-within .reel-track{animation-play-state:paused}
+  @keyframes reel{to{transform:translateX(-50%)}}
+  .reel-card{display:flex;flex-direction:column;align-items:center;gap:4px;width:150px;text-decoration:none}
+  .reel-phone{display:block;width:100%;padding:4px;border-radius:20px;background:#05070F;border:1px solid rgba(125,211,252,.28);transition:transform .3s ease,border-color .3s ease}
+  .reel-phone img{width:100%;height:auto;aspect-ratio:353/764;border-radius:16px;display:block}
+  .reel-card:hover .reel-phone,.reel-card:focus-visible .reel-phone{transform:translateY(-6px);border-color:#7DD3FC}
+  .reel-card b{margin-top:8px;font-family:var(--disp);font-weight:600;font-size:.92rem;color:#fff;text-align:center}
+  .reel-card span:last-child{font-size:.78rem;color:var(--muted-d)}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;grid-template-areas:"head" "pic" "body";row-gap:26px}.collage{max-width:640px;margin:0 auto;width:100%}}
+  @media (max-width:560px){.reel-card{width:118px}.reel{margin-top:40px}.c-tag{font-size:.68rem}.c-phone{border-radius:16px;padding:3px}.c-phone img{border-radius:13px}}
+  @media (prefers-reduced-motion:reduce){.reel-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.reel-track li[aria-hidden]{display:none}.reel{mask-image:none;-webkit-mask-image:none}.c-browser,.c-phone{animation:none}}
   /* bands */
   .band{position:relative;padding:84px 0;border-top:1px solid rgba(125,211,252,.12)}
   .band:nth-of-type(even){background:linear-gradient(180deg,rgba(10,34,87,.35),rgba(6,20,49,.15))}
@@ -150,19 +183,27 @@
 </div></nav>
 <main>
 <section class="w-hero">
-  <div class="wrap">
-    <span class="eyebrow">Our work</span>
-    <h1>Real local businesses. Real sites you can open right now.</h1>
-    <p class="lede">A plumber, a tree crew, a striping company, a lawn crew, a lender and a realtor. Every one of these started with a full onboarding: the owner&rsquo;s story, their own photos, and how their customers actually decide. Then we built around that. Open any of them on your phone and look around.</p>
-    <ul class="w-index" aria-label="Jump to a site">
-        <li><a href="#m3"><b>M3 Plumbing &amp; Drain</b><span>Plumbing</span></a></li>
-        <li><a href="#mortgagepunk"><b>Mortgage Punk</b><span>Mortgage lending</span></a></li>
-        <li><a href="#icttree"><b>ICT Tree Service</b><span>Tree service</span></a></li>
-        <li><a href="#kleenstripe"><b>Kleen Stripe</b><span>Parking lot striping</span></a></li>
-        <li><a href="#alexcolon"><b>Alex Colón</b><span>Real estate</span></a></li>
-        <li><a href="#shockermowing"><b>Shocker Mowing</b><span>Lawn care</span></a></li>
-        <li><a href="#petra"><b>Petra Asphalt</b><span>Asphalt, launching soon</span></a></li>
-    </ul>
+  <div class="wrap hero-grid">
+    <div class="hero-head">
+      <span class="eyebrow">Our work</span>
+      <h1>Real Wichita businesses. Real sites you can open right now.</h1>
+    </div>
+    <div class="hero-body">
+      <p class="lede">A plumber, a tree crew, a striping company, a lawn crew, a lender and a realtor. Every one started with a full onboarding: the owner&rsquo;s story, their own photos, and how their customers actually decide. Then we built around that.</p>
+      <div class="hero-ctas"><a class="btn btn-o" href="#m3">See the sites</a><a class="hero-alt" href="/coffee">Grab coffee with Garrett</a></div>
+      <ul class="trades" aria-label="Industries we have built for"><li>Plumbing</li><li>Tree service</li><li>Lending</li><li>Lawn and snow</li><li>Striping</li><li>Real estate</li></ul>
+    </div>
+    <a class="collage" href="#m3" aria-label="Jump to the M3 Plumbing and Drain build">
+      <span class="c-glow" aria-hidden="true"></span>
+      <span class="c-browser browser"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">m3plumbing-drain.com</span></span><picture><source srcset="/images/work/m3plumbing-desktop.webp" type="image/webp"><img src="/images/work/m3plumbing-desktop.jpg" width="1222" height="764" loading="eager" fetchpriority="high" decoding="async" alt="M3 Plumbing and Drain website on a desktop screen"></picture></span>
+      <span class="c-phone c-p1"><picture><source srcset="/images/work/icttree-phone.webp" type="image/webp"><img src="/images/work/icttree-phone.jpg" width="353" height="764" decoding="async" alt="ICT Tree Service website on a phone"></picture></span>
+      <span class="c-phone c-p2"><picture><source srcset="/images/work/shockermowing-phone.webp" type="image/webp"><img src="/images/work/shockermowing-phone.jpg" width="353" height="764" decoding="async" alt="Shocker Mowing website on a phone"></picture></span>
+      <span class="c-phone c-p3"><picture><source srcset="/images/work/mortgagepunk-phone.webp" type="image/webp"><img src="/images/work/mortgagepunk-phone.jpg" width="353" height="764" decoding="async" alt="Mortgage Punk website on a phone"></picture></span>
+      <span class="c-tag">Live now: m3plumbing-drain.com</span>
+    </a>
+  </div>
+  <div class="reel" aria-label="Every site on this page, tap one to jump to it">
+    <ul class="reel-track"><li><a href="#m3" class="reel-card"><span class="reel-phone"><picture><source srcset="/images/work/m3plumbing-phone.webp" type="image/webp"><img src="/images/work/m3plumbing-phone.jpg" width="353" height="764" loading="lazy" decoding="async" alt="M3 Plumbing &amp; Drain website on a phone"></picture></span><b>M3 Plumbing &amp; Drain</b><span>Plumbing</span></a></li><li><a href="#icttree" class="reel-card"><span class="reel-phone"><picture><source srcset="/images/work/icttree-phone.webp" type="image/webp"><img src="/images/work/icttree-phone.jpg" width="353" height="764" loading="lazy" decoding="async" alt="ICT Tree Service website on a phone"></picture></span><b>ICT Tree Service</b><span>Tree service</span></a></li><li><a href="#mortgagepunk" class="reel-card"><span class="reel-phone"><picture><source srcset="/images/work/mortgagepunk-phone.webp" type="image/webp"><img src="/images/work/mortgagepunk-phone.jpg" width="353" height="764" loading="lazy" decoding="async" alt="Mortgage Punk website on a phone"></picture></span><b>Mortgage Punk</b><span>Lending</span></a></li><li><a href="#shockermowing" class="reel-card"><span class="reel-phone"><picture><source srcset="/images/work/shockermowing-phone.webp" type="image/webp"><img src="/images/work/shockermowing-phone.jpg" width="353" height="764" loading="lazy" decoding="async" alt="Shocker Mowing website on a phone"></picture></span><b>Shocker Mowing</b><span>Lawn care</span></a></li><li><a href="#kleenstripe" class="reel-card"><span class="reel-phone"><picture><source srcset="/images/work/kleenstripe-phone.webp" type="image/webp"><img src="/images/work/kleenstripe-phone.jpg" width="353" height="764" loading="lazy" decoding="async" alt="Kleen Stripe website on a phone"></picture></span><b>Kleen Stripe</b><span>Striping</span></a></li><li><a href="#alexcolon" class="reel-card"><span class="reel-phone"><picture><source srcset="/images/work/alexcolon-phone.webp" type="image/webp"><img src="/images/work/alexcolon-phone.jpg" width="353" height="764" loading="lazy" decoding="async" alt="Alex Col&oacute;n website on a phone"></picture></span><b>Alex Col&oacute;n</b><span>Real estate</span></a></li><li aria-hidden="true"><a href="#m3" class="reel-card" tabindex="-1"><span class="reel-phone"><picture><source srcset="/images/work/m3plumbing-phone.webp" type="image/webp"><img src="/images/work/m3plumbing-phone.jpg" width="353" height="764" loading="lazy" decoding="async" alt="M3 Plumbing &amp; Drain website on a phone"></picture></span><b>M3 Plumbing &amp; Drain</b><span>Plumbing</span></a></li><li aria-hidden="true"><a href="#icttree" class="reel-card" tabindex="-1"><span class="reel-phone"><picture><source srcset="/images/work/icttree-phone.webp" type="image/webp"><img src="/images/work/icttree-phone.jpg" width="353" height="764" loading="lazy" decoding="async" alt="ICT Tree Service website on a phone"></picture></span><b>ICT Tree Service</b><span>Tree service</span></a></li><li aria-hidden="true"><a href="#mortgagepunk" class="reel-card" tabindex="-1"><span class="reel-phone"><picture><source srcset="/images/work/mortgagepunk-phone.webp" type="image/webp"><img src="/images/work/mortgagepunk-phone.jpg" width="353" height="764" loading="lazy" decoding="async" alt="Mortgage Punk website on a phone"></picture></span><b>Mortgage Punk</b><span>Lending</span></a></li><li aria-hidden="true"><a href="#shockermowing" class="reel-card" tabindex="-1"><span class="reel-phone"><picture><source srcset="/images/work/shockermowing-phone.webp" type="image/webp"><img src="/images/work/shockermowing-phone.jpg" width="353" height="764" loading="lazy" decoding="async" alt="Shocker Mowing website on a phone"></picture></span><b>Shocker Mowing</b><span>Lawn care</span></a></li><li aria-hidden="true"><a href="#kleenstripe" class="reel-card" tabindex="-1"><span class="reel-phone"><picture><source srcset="/images/work/kleenstripe-phone.webp" type="image/webp"><img src="/images/work/kleenstripe-phone.jpg" width="353" height="764" loading="lazy" decoding="async" alt="Kleen Stripe website on a phone"></picture></span><b>Kleen Stripe</b><span>Striping</span></a></li><li aria-hidden="true"><a href="#alexcolon" class="reel-card" tabindex="-1"><span class="reel-phone"><picture><source srcset="/images/work/alexcolon-phone.webp" type="image/webp"><img src="/images/work/alexcolon-phone.jpg" width="353" height="764" loading="lazy" decoding="async" alt="Alex Col&oacute;n website on a phone"></picture></span><b>Alex Col&oacute;n</b><span>Real estate</span></a></li></ul>
   </div>
 </section>
 <section class="band" id="m3" aria-labelledby="m3-h">
