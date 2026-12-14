@@ -34,6 +34,9 @@ New routes added here:
 |----------------------------------|------------------------|------------------|------------------|
 | `onboarding/website-build.html`  | `/api/website-build`   | `website_build`  | `Website Build`  |
 | `onboarding/business-suite.html` | `/api/business-suite`  | `business_suite` | `Business Suite` |
+| `discovery.html` (pre-meeting)   | `/api/discovery`       | `discovery`      | `Discovery` (sends `tab` too) |
+
+`/api/discovery` also posts a short copy to the CRM website-lead door (owner email alert), so answers are not lost if the script does not route `discovery` yet.
 
 Routing is on `type` alone, matching the existing `TABS` map in the Apps
 Script. (An earlier version also sent a redundant `tab` field; it was removed

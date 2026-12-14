@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Before we meet · ProyTech</title>
+<meta name="description" content="A few questions so our first meeting is about your business, not paperwork. About 6 minutes." />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#181530" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:title" content="Before we meet | ProyTech" />
+<meta property="og:description" content="A few questions so our first meeting is about your business. About 6 minutes." />
+<meta property="og:image" content="https://www.getproytech.com/images/proytech-dog.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#FBFAF8;--ink:#12142B;--muted:#63667A;--line:#ECE9E3;--accent:#FF4D14;--indigo:#3A4AE0;--indigo-soft:rgba(58,74,224,.12);--sb:#181530;--err:#C0392B;--good:#137A46;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.12}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.topbar{background:var(--sb);padding:16px 0}
+.logo-img{height:36px;width:auto;display:block}
+.hero{background:var(--sb);color:#fff;padding:30px 0 100px}
+.hero h1{color:#fff;font-size:clamp(2rem,5.6vw,2.9rem);margin-bottom:12px}
+.hero p{color:rgba(255,255,255,.8);font-size:1.05rem;max-width:580px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 34px 80px -36px rgba(20,22,55,.34);margin:-64px 0 60px;padding:32px 32px 38px;position:relative}
+@media(max-width:600px){.card{padding:24px 18px 30px;border-radius:16px}}
+.sec{margin:36px 0 18px;padding-bottom:10px;border-bottom:2px solid var(--line);display:flex;align-items:baseline;gap:12px}
+.sec:first-of-type{margin-top:0}
+.sec h2{font-size:1.3rem}
+.sec span{color:var(--muted);font-size:.86rem}
+.field{margin-bottom:20px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}
+@media(max-width:560px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.lbl{display:block;font-weight:600;font-size:.94rem;margin-bottom:7px}
+.lbl small{display:block;font-weight:400;color:var(--muted);font-size:.84rem;margin-top:2px}
+.req{color:var(--accent)}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;font:inherit;font-size:16px;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
+textarea{min-height:100px;resize:vertical}
+select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2363667A' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 15px center;padding-right:40px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px var(--indigo-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-block;padding:10px 16px;min-height:44px;border:1.5px solid var(--line);border-radius:999px;font-weight:500;font-size:.92rem;background:#fff;cursor:pointer;user-select:none}
+.chip input:checked + span{background:var(--sb);border-color:var(--sb);color:#fff}
+.chip input:focus-visible + span{box-shadow:0 0 0 3px var(--indigo-soft)}
+.stack{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.opt input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:0 0 auto}
+.opt:has(input:checked){border-color:var(--accent);background:#FFF7F3}
+.hp{position:absolute;left:-9999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 1.02rem 'Inter',sans-serif;padding:16px 30px;border-radius:12px;border:0;cursor:pointer;background:var(--accent);color:#fff;box-shadow:0 10px 26px -8px rgba(255,77,20,.55);width:100%;margin-top:14px}
+.btn:disabled{opacity:.6;cursor:wait}
+.err{color:var(--err);font-weight:500;font-size:.9rem;margin-top:10px;display:none}
+.fine{color:var(--muted);font-size:.85rem;margin-top:12px;text-align:center}
+.done{display:none;text-align:center;padding:30px 0}
+.done h2{font-size:1.8rem;margin-bottom:10px}
+.done p{color:var(--muted);max-width:460px;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><a href="/" aria-label="ProyTech"><img src="/proytechlogo.png" alt="ProyTech" class="logo-img"></a></div></div>
+<div class="hero"><div class="wrap">
+  <h1>Before we meet</h1>
+  <p>A few questions so I can do my homework on your business before we sit down. Answer what you can, skip what you don't know. About 6 minutes. Thanks, Garrett</p>
+</div></div>
+
+<div class="wrap"><div class="card">
+<form id="f" novalidate>
+  <input type="hidden" name="ref" id="ref">
+  <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website_url" tabindex="-1" autocomplete="off"></label></div>
+
+  <div class="sec"><h2>About you</h2></div>
+  <div class="grid2">
+    <div class="field"><label class="lbl" for="name">Your name <span class="req">*</span></label><input type="text" id="name" name="name" autocomplete="name" required></div>
+    <div class="field"><label class="lbl" for="business">Business name</label><input type="text" id="business" name="business" autocomplete="organization"></div>
+    <div class="field"><label class="lbl" for="phone">Best phone <span class="req">*</span><small>So I can text you instead of hunting through Facebook.</small></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
+    <div class="field"><label class="lbl" for="email">Email</label><input type="email" id="email" name="email" autocomplete="email"></div>
+  </div>
+  <div class="field"><label class="lbl" for="role">Your role</label>
+    <select id="role" name="role"><option value="">Choose one</option><option>Owner</option><option>Co-owner or partner</option><option>Manager</option><option>Other</option></select></div>
+  <div class="field"><label class="lbl" for="links">Website and social links<small>Paste whatever you have: Facebook, Instagram, TikTok, Google listing, website.</small></label><textarea id="links" name="links" style="min-height:76px"></textarea></div>
+
+  <div class="sec"><h2>Your business</h2></div>
+  <div class="field"><label class="lbl" for="what">Describe your business in a sentence or two<small>The way you'd explain it to someone who has never been in.</small></label><textarea id="what" name="what"></textarea></div>
+  <div class="grid2">
+    <div class="field"><label class="lbl" for="years">How long have you been open?</label><input type="text" id="years" name="years"></div>
+    <div class="field"><label class="lbl" for="hours">Hours</label><input type="text" id="hours" name="hours"></div>
+  </div>
+  <div class="field"><label class="lbl" for="different">What makes you different from the place down the street?</label><textarea id="different" name="different"></textarea></div>
+  <div class="field"><label class="lbl" for="best_customers">Who are your best customers?<small>Age, where they live or work, what brings them in, what keeps them coming back.</small></label><textarea id="best_customers" name="best_customers"></textarea></div>
+  <div class="field"><label class="lbl" for="busy_slow">When are you busiest, and when is it slowest?</label><input type="text" id="busy_slow" name="busy_slow"></div>
+
+  <div class="sec"><h2>How people find you</h2></div>
+  <div class="field"><span class="lbl">How do new customers find you today?<small>Pick all that apply.</small></span>
+    <div class="chips" data-group="found_by">
+      <label class="chip"><input type="checkbox" value="Word of mouth"><span>Word of mouth</span></label>
+      <label class="chip"><input type="checkbox" value="Driving by"><span>Driving by</span></label>
+      <label class="chip"><input type="checkbox" value="Google"><span>Google</span></label>
+      <label class="chip"><input type="checkbox" value="Facebook"><span>Facebook</span></label>
+      <label class="chip"><input type="checkbox" value="Instagram"><span>Instagram</span></label>
+      <label class="chip"><input type="checkbox" value="TikTok"><span>TikTok</span></label>
+      <label class="chip"><input type="checkbox" value="Events and specials"><span>Events and specials</span></label>
+      <label class="chip"><input type="checkbox" value="Paid ads"><span>Paid ads</span></label>
+      <label class="chip"><input type="checkbox" value="Not sure"><span>Not sure</span></label>
+    </div></div>
+  <div class="field"><label class="lbl" for="tried">What marketing or advertising have you tried, and how did it go?</label><textarea id="tried" name="tried"></textarea></div>
+  <div class="field"><label class="lbl" for="spend_now">Roughly what do you spend on marketing each month right now?</label>
+    <select id="spend_now" name="spend_now"><option value="">Choose one</option><option>Nothing yet</option><option>Under $250</option><option>$250 to $500</option><option>$500 to $1,000</option><option>$1,000 to $2,500</option><option>More than $2,500</option></select></div>
+
+  <div class="sec"><h2>What you want to fix</h2></div>
+  <div class="field"><label class="lbl" for="problem">What's the biggest problem you want solved? <span class="req">*</span><small>No wrong answers. "Not enough people know we exist" is a great one.</small></label><textarea id="problem" name="problem" required></textarea></div>
+  <div class="field"><label class="lbl" for="success">Six months from now, what would make you say this was worth it?</label><textarea id="success" name="success"></textarea></div>
+  <div class="field"><label class="lbl" for="want_busier">Which days or times do you most want to fill up?</label><input type="text" id="want_busier" name="want_busier"></div>
+  <div class="field"><label class="lbl" for="events">Any events, specials or nights you run, or want to start?<small>Karaoke, leagues, live music, happy hour, themed nights, food specials.</small></label><textarea id="events" name="events"></textarea></div>
+
+  <div class="sec"><h2>Investment and timing</h2></div>
+  <div class="field"><span class="lbl">Are you ready to invest in growing the business? <span class="req">*</span></span>
+    <div class="stack" data-radio="ready">
+      <label class="opt"><input type="radio" name="ready" value="Yes, ready to invest now"><span>Yes, I'm ready to invest now</span></label>
+      <label class="opt"><input type="radio" name="ready" value="Yes, if the plan makes sense"><span>Yes, if the plan makes sense for us</span></label>
+      <label class="opt"><input type="radio" name="ready" value="Exploring options first"><span>I'm exploring options first</span></label>
+      <label class="opt"><input type="radio" name="ready" value="Not right now"><span>Not right now, just want ideas</span></label>
+    </div></div>
+  <div class="grid2">
+    <div class="field"><label class="lbl" for="budget_monthly">Comfortable monthly budget<small>For ongoing marketing and upkeep.</small></label>
+      <select id="budget_monthly" name="budget_monthly"><option value="">Choose one</option><option>Under $200</option><option>$200 to $500</option><option>$500 to $1,000</option><option>$1,000 to $2,000</option><option>More than $2,000</option><option>Not sure yet</option></select></div>
+    <div class="field"><label class="lbl" for="budget_setup">Comfortable one-time setup budget<small>For a website, branding or a launch.</small></label>
+      <select id="budget_setup" name="budget_setup"><option value="">Choose one</option><option>Under $1,000</option><option>$1,000 to $2,500</option><option>$2,500 to $5,000</option><option>More than $5,000</option><option>Not sure yet</option></select></div>
+  </div>
+  <div class="field"><label class="lbl" for="start">When would you like to get started? <span class="req">*</span></label>
+    <select id="start" name="start" required><option value="">Choose one</option><option>As soon as possible</option><option>Within the next 30 days</option><option>In 1 to 3 months</option><option>Later this year</option><option>Just exploring</option></select></div>
+  <div class="field"><label class="lbl" for="decider">Who else is part of the decision?<small>A partner or co-owner? I'm happy to have them at the meeting.</small></label><input type="text" id="decider" name="decider"></div>
+  <div class="field"><label class="lbl" for="anything_else">Anything else I should know before we meet?</label><textarea id="anything_else" name="anything_else"></textarea></div>
+
+  <button class="btn" type="submit" id="go">Send my answers to Garrett</button>
+  <p class="err" id="err" role="alert"></p>
+  <p class="fine">Your answers go only to Garrett at ProyTech. No mailing lists, no spam.</p>
+</form>
+<div class="done" id="done" role="status">
+  <h2>Got it, thank you!</h2>
+  <p>Garrett will read through these before your meeting so you can spend the time on ideas instead of questions. If anything changes, just text him.</p>
+</div>
+</div></div>
+
+<script>
+{
+  const f = document.getElementById('f'), err = document.getElementById('err'), go = document.getElementById('go');
+  try { const r = new URLSearchParams(location.search).get('ref'); if (r && /^[a-z0-9]{6,40}$/i.test(r)) document.getElementById('ref').value = r; } catch (e) {}
+  const fail = m => { err.textContent = m; err.style.display = 'block'; };
+  f.addEventListener('submit', async ev => {
+    ev.preventDefault(); err.style.display = 'none';
+    const d = Object.fromEntries(new FormData(f).entries());
+    d.found_by = [...f.querySelectorAll('[data-group=found_by] input:checked')].map(i => i.value).join(', ');
+    if (!d.name || !d.name.trim()) { document.getElementById('name').focus(); return fail('Add your name so Garrett knows who this is from.'); }
+    if (!(d.phone || '').trim() && !(d.email || '').trim()) { document.getElementById('phone').focus(); return fail('Add a phone number or email so Garrett can reach you.'); }
+    if (!(d.problem || '').trim()) { document.getElementById('problem').focus(); return fail('Tell Garrett the biggest problem you want solved, even one line helps.'); }
+    if (!d.ready) return fail('Pick one answer for "Are you ready to invest".');
+    if (!d.start) { document.getElementById('start').focus(); return fail('Pick when you would like to get started.'); }
+    go.disabled = true; go.textContent = 'Sending...';
+    try {
+      const r = await fetch('/api/discovery', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || 'Could not send');
+      f.style.display = 'none'; document.getElementById('done').style.display = 'block'; scrollTo(0, 0);
+    } catch (e) {
+      go.disabled = false; go.textContent = 'Send my answers to Garrett';
+      fail('That did not go through. Check your connection and tap send again, or text Garrett.');
+    }
+  });
+}
+</script>
+</body>
+</html>
