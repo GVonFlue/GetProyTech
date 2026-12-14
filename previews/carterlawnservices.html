@@ -119,7 +119,8 @@ h2{font-size:clamp(36px,4.4vw,56px);font-weight:800;line-height:1.02}
 
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
-.gal img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.gal figure{display:flex;flex-direction:column;min-width:0}
+.gal img{width:100%;flex:1;min-height:0;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
 .gal figure:nth-child(1) img{aspect-ratio:auto}
 .gal figcaption{margin-top:6px;font-size:14px;color:var(--mute)}
 
@@ -295,7 +296,7 @@ footer.site b{color:#fff}
   <div>
     <h2>Meet Shawn</h2>
     <p>Carter Lawn Services is locally owned by Shawn Carter, with more than ten years in lawn care and junk removal. When you call or text, you are talking to the owner, and the person who quotes your yard is the one who takes care of it.</p>
-    <p>Fully licensed and insured, serving homes and businesses across the north side of Wichita and the towns around it.</p>
+    <p>Fully licensed and insured, serving homes and businesses across Wichita and the towns around it.</p>
     <ul class="area" aria-label="Service area"><li>Wichita</li><li>Park City</li><li>Valley Center</li><li>Goddard</li><li>Derby</li></ul>
   </div>
 </div></section>
