@@ -27,6 +27,8 @@ export const EVENTS = Object.freeze({
   teardownStarted: 'Teardown started',    // audit.html: a website scan began
   scoreStarted: 'Score started',          // score.html: the visitor picked their first answer
   scoreCompleted: 'Score completed',      // score.html: the CRM returned their score
+  ajSeatClick: 'AI Jumpstart seat click', // ai-jumpstart.html: tapped a "Grab your seat / $88" button (out to the host's Stripe)
+  ajTextJason: 'AI Jumpstart text Jason', // ai-jumpstart.html: tapped a "Text Jason" / phone sms: link
   christmasStarred: 'Christmas event starred',      // christmas.html: an event went on a visitor's plan
   christmasToCalendar: 'Christmas plan to calendar', // christmas.html: a Google link or calendar file was used
   christmasShared: 'Christmas plan shared',          // christmas.html: share sheet, text or copy link
