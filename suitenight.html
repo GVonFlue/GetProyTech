@@ -828,6 +828,9 @@ var SEATS_TOTAL = 25;
    record). Settings, seats-left and sponsor-slots-left all come from the event. */
 var SN_API="https://proytech-crm.vercel.app/api/suitenight-order";
 var SN_EVENT="snthunderjan16";
+/* Testing: ?event=sntestjan16 checks out against the TEST event ($1 prices,
+   its own guest list) so a live end-to-end test never touches the real event. */
+try{var _qe=new URLSearchParams(location.search).get('event');if(_qe)SN_EVENT=_qe;}catch(e){}
 
 function scrollToForm(){document.getElementById('reserve').scrollIntoView({behavior:'smooth'});}
 function openSponsor(){document.getElementById('sponsorModal').style.display='flex';}
