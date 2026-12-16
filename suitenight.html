@@ -677,8 +677,8 @@ body{background:#010710}
               <label class="sn2-fld">Anything I should know?<input name="note" placeholder="Optional"></label>
               <input type="text" name="fax" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0">
               <div id="formErr" class="tn-err" style="display:none"></div>
-              <div class="sms-consent-wrap"><label><input type="checkbox" class="js-sms-consent" required> <span>I agree to receive text messages from ProyTech at the number provided, including replies to my inquiry, appointment reminders, follow ups, and occasional offers. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener">Terms</a>.</span></label><p class="sms-consent-msg" hidden>Please check the box to agree to texts before continuing.</p></div>
-              <button class="tn-btn tn-btn-orange tn-btn-block" type="submit" id="submitBtn" data-consent-gate>Reserve my seats</button>
+              <div class="sms-consent-wrap"><label><input type="checkbox" class="js-sms-consent" id="seatConsent"> <span>Text me Suite Night updates (confirmation, reminders, and what to know before the night). I agree to receive text messages from ProyTech at the number provided. Consent is not required to reserve. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener">Terms</a>.</span></label></div>
+              <button class="tn-btn tn-btn-orange tn-btn-block" type="submit" id="submitBtn">Reserve my seats</button>
               <p class="tn-fine">Reserving doesn't charge you. I text to confirm and send your payment link.</p>
             </form>
           </div>
@@ -769,7 +769,45 @@ body{background:#010710}
           <li>A small, high-level room, not a crowd</li><li>Weeks of promotion with your name on it</li><li>A landing page and directory listing that keep working long after the night</li><li>You're in the room, not just on a banner</li>
         </ul></div>
       </div>
-      <div style="margin-top:28px"><a class="tn-btn tn-btn-orange tn-btn-block" href="/sponsor">Apply to sponsor &rarr;</a></div>
+      <form id="sponsorForm" novalidate style="margin-top:26px">
+        <div class="sn2-two">
+          <label class="sn2-fld">Business name <b>*</b><input name="business" placeholder="Your company"></label>
+          <label class="sn2-fld">Contact name <b>*</b><input name="contact" placeholder="Your name" autocomplete="name"></label>
+        </div>
+        <div class="sn2-two">
+          <label class="sn2-fld">Email <b>*</b><input name="email" type="email" placeholder="you@email.com" autocomplete="email"></label>
+          <label class="sn2-fld">Mobile <b>*</b><input name="phone" type="tel" placeholder="316.555.0134" autocomplete="tel"></label>
+        </div>
+        <div class="sn2-qrow">
+          <div class="sn2-qlabel">Extra seats<small>$40 each &middot; 1 seat already included</small></div>
+          <div class="sn2-stepper">
+            <button type="button" class="sn2-step" id="spMinus" aria-label="Fewer seats">&minus;</button>
+            <span id="spQty">0</span>
+            <button type="button" class="sn2-step" id="spPlus" aria-label="More seats">+</button>
+          </div>
+        </div>
+        <div class="sn2-total">
+          <div class="sn2-line"><span>Sponsorship (includes 1 seat)</span><span id="spBase">$350</span></div>
+          <div class="sn2-line sn2-line-sm" id="spExtraLine" style="display:none"><span id="spExtraCalc">$40 &times; 0 extra</span><span id="spExtraSub">$0</span></div>
+          <div class="sn2-line sn2-line-sm" id="spFeeLine" style="display:none"><span>Service charge (3.3%, extra seats)</span><span id="spFee">$0</span></div>
+          <div class="sn2-line sn2-line-total"><span>Total</span><span class="amt" id="spAmt">$350</span></div>
+        </div>
+        <input type="text" name="fax" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <div id="sponsorErr" class="tn-err" style="display:none"></div>
+        <div class="sms-consent-wrap"><label><input type="checkbox" id="sponsorConsent"> <span>Text me Suite Night updates and my sponsor page link. I agree to receive text messages from ProyTech at the number provided. Consent is not required to sponsor. Message frequency varies. Message and data rates may apply. Reply STOP to opt out. See our <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener">Terms</a>.</span></label></div>
+        <button class="tn-btn tn-btn-orange tn-btn-block" type="submit" id="sponsorSubmit">Become a sponsor &middot; <span id="spBtnAmt">$350</span></button>
+        <p class="tn-fine">Pay by card or Apple Pay, then add your logo and brand so we can build your sponsor page. Sponsor spots are limited.</p>
+      </form>
+      <div id="sponsorSuccess" class="tn-success" style="display:none">
+        <div class="tn-success-mark">&#10003;</div>
+        <h3 id="sponsorSuccessName">You're in.</h3>
+        <div id="sponsorPayNow" style="display:none;margin:16px 0 4px">
+          <a id="sponsorPayLink" class="tn-btn tn-btn-orange tn-btn-block" href="#" target="_blank" rel="noopener">Pay now &rarr;</a>
+          <p class="tn-small" style="margin-top:8px">Secure Square checkout &middot; we also emailed your invoice.</p>
+        </div>
+        <a id="sponsorOnboard" class="tn-btn tn-btn-block" href="/sponsor" style="margin-top:10px;background:rgba(56,189,248,.12);border:1px solid rgba(125,211,252,.4)">Set up your sponsor page &rarr;</a>
+        <p class="tn-small" style="margin-top:10px">Next: add your logo and brand and we'll build your page.</p>
+      </div>
       <div class="tn-modal-contact">
         <p class="tn-modal-contact-label">Prefer to talk first? Reach me directly.</p>
         <div class="tn-modal-contact-row">
@@ -786,6 +824,10 @@ body{background:#010710}
 var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwmN-Ay_a19_I5qKMWGEDw4p9OLKPttyzVDrkQe2EF0oa3xZtU6d8TcctCsKLdRK-1L/exec";
 var WEB3FORMS_KEY = "e87c5fc0-d3e8-47e8-a1ab-5be73241a042";
 var SEATS_TOTAL = 25;
+/* Suite Night checkout runs through the CRM (holds the Square token + the event
+   record). Settings, seats-left and sponsor-slots-left all come from the event. */
+var SN_API="https://proytech-crm.vercel.app/api/suitenight-order";
+var SN_EVENT="snthunderjan16";
 
 function scrollToForm(){document.getElementById('reserve').scrollIntoView({behavior:'smooth'});}
 function openSponsor(){document.getElementById('sponsorModal').style.display='flex';}
@@ -838,7 +880,8 @@ document.getElementById('reserveForm').addEventListener('submit',function(e){
     var s=document.getElementById('successWrap');s.style.display='block';
     document.getElementById('successName').textContent="You're on the list, "+name.split(' ')[0]+". Here's what's next.";
     var seatCount=parseInt(String(f.seats.value||'1').replace(/[^0-9]/g,''),10)||1;
-    fetch('/api/suitenight-invoice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,email:email,phone:phone,business:f.business.value.trim(),role:role,seatCount:seatCount,note:f.note.value.trim(),fax:(f.fax?f.fax.value:'')})})
+    var seatConsent=!!(document.getElementById('seatConsent')&&document.getElementById('seatConsent').checked);
+    fetch(SN_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'seat',event:SN_EVENT,name:name,email:email,phone:phone,business:f.business.value.trim(),seats:seatCount,consent:seatConsent,fax:(f.fax?f.fax.value:'')})})
       .then(function(r){return r.json();}).then(function(d){
         if(d&&d.ok&&d.payUrl){var pl=document.getElementById('payNowLink');pl.href=d.payUrl;document.getElementById('payNow').style.display='block';}
       }).catch(function(){});
@@ -959,6 +1002,76 @@ document.getElementById('reserveForm').addEventListener('submit',function(e){
   if(nm&&tName)nm.addEventListener('input',function(){var v=nm.value.trim();tName.textContent=v?v.toUpperCase():'YOUR NAME';});
   var bc=document.querySelector('.sn2-barcode');if(bc){var s='';for(var i=0;i<26;i++)s+='<i></i>';bc.innerHTML=s;}
   render();
+})();
+</script>
+<script>
+/* Suite Night: live seats/slots from the CRM event + sponsor checkout. */
+(function(){
+  var SPONSOR_C=35000, EXTRA_C=4000, PCT=0.033, MAXX=20, ex=0;
+  var elSeat=document.getElementById('seatCount');
+  function money(c){var d=c/100;return '$'+d.toLocaleString('en-US',{minimumFractionDigits:(c%100?2:0),maximumFractionDigits:2});}
+
+  function sponsorsClosed(){
+    document.querySelectorAll('.tn-sponsor-openbtn, .tn-side-slot-open').forEach(function(b){ try{ b.onclick=null; b.setAttribute('disabled',''); b.style.opacity='.5'; b.style.cursor='default'; }catch(e){} });
+    var f=document.getElementById('sponsorForm'); if(f){ f.innerHTML='<p class="tn-small" style="text-align:center;padding:12px">Sponsor spots for this event are full. Text Garrett at 901-335-3905 about the next one.</p>'; }
+  }
+
+  // live config: seats left + sponsor slots left + current prices, from the event
+  fetch(SN_API+'?event='+encodeURIComponent(SN_EVENT),{headers:{'Accept':'application/json'}})
+    .then(function(r){return r.json();}).then(function(c){
+      if(!c||!c.ok)return;
+      if(c.prices){ SPONSOR_C=Math.round(c.prices.sponsor*100); EXTRA_C=Math.round(c.prices.extraSeat*100); PCT=(c.prices.servicePct||3.3)/100; renderSp(); }
+      if(elSeat){ elSeat.textContent = c.soldOut ? 'Sold out' : (c.seatsLeft<=8 ? (c.seatsLeft+' seat'+(c.seatsLeft===1?'':'s')+' left') : 'Seats open now'); }
+      if(c.soldOut){ var sb=document.getElementById('submitBtn'); if(sb){sb.disabled=true;sb.textContent='Sold out';} }
+      if(c.sponsorsClosed){ sponsorsClosed(); }
+    }).catch(function(){});
+
+  // sponsor stepper + live total
+  var spQ=document.getElementById('spQty'),spAmt=document.getElementById('spAmt'),spBtnAmt=document.getElementById('spBtnAmt'),
+      spExLine=document.getElementById('spExtraLine'),spExCalc=document.getElementById('spExtraCalc'),spExSub=document.getElementById('spExtraSub'),
+      spFeeLine=document.getElementById('spFeeLine'),spFee=document.getElementById('spFee'),spBase=document.getElementById('spBase'),
+      spMinus=document.getElementById('spMinus'),spPlus=document.getElementById('spPlus');
+  function renderSp(){
+    if(!spAmt)return;
+    var feeC=Math.round(EXTRA_C*PCT), extraTot=ex*(EXTRA_C+feeC), tot=SPONSOR_C+extraTot;
+    if(spBase)spBase.textContent=money(SPONSOR_C);
+    if(spQ)spQ.textContent=ex;
+    if(spExLine)spExLine.style.display=ex>0?'flex':'none';
+    if(spFeeLine)spFeeLine.style.display=ex>0?'flex':'none';
+    if(spExCalc)spExCalc.textContent=money(EXTRA_C)+' \u00d7 '+ex+' extra';
+    if(spExSub)spExSub.textContent=money(ex*EXTRA_C);
+    if(spFee)spFee.textContent=money(ex*feeC);
+    if(spAmt)spAmt.textContent=money(tot);
+    if(spBtnAmt)spBtnAmt.textContent=money(tot);
+    if(spMinus)spMinus.disabled=ex<=0; if(spPlus)spPlus.disabled=ex>=MAXX;
+  }
+  if(spMinus)spMinus.addEventListener('click',function(){if(ex>0){ex--;renderSp();}});
+  if(spPlus)spPlus.addEventListener('click',function(){if(ex<MAXX){ex++;renderSp();}});
+  renderSp();
+
+  // sponsor submit -> CRM endpoint -> Pay now + hand to /sponsor prefilled
+  var sf=document.getElementById('sponsorForm');
+  if(sf)sf.addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=e.target, err=document.getElementById('sponsorErr'); err.style.display='none';
+    var business=f.business.value.trim(),contact=f.contact.value.trim(),email=f.email.value.trim(),phone=f.phone.value.trim();
+    if(!business||!contact||!email||!phone){err.textContent='Business, name, email and mobile are required.';err.style.display='block';return;}
+    var consent=!!(document.getElementById('sponsorConsent')&&document.getElementById('sponsorConsent').checked);
+    var btn=document.getElementById('sponsorSubmit');btn.disabled=true;btn.textContent='Setting up...';
+    fetch(SN_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'sponsor',event:SN_EVENT,business:business,name:contact,email:email,phone:phone,extraSeats:ex,consent:consent,fax:(f.fax?f.fax.value:'')})})
+      .then(function(r){return r.json();}).then(function(d){
+        if(!d||!d.ok){ if(d&&d.reason==='sponsors_closed'){sponsorsClosed();return;} throw new Error('fail'); }
+        document.getElementById('sponsorForm').style.display='none';
+        var s=document.getElementById('sponsorSuccess');s.style.display='block';
+        document.getElementById('sponsorSuccessName').textContent="You're in, "+contact.split(' ')[0]+"!";
+        if(d.payUrl){var pl=document.getElementById('sponsorPayLink');pl.href=d.payUrl;document.getElementById('sponsorPayNow').style.display='block';}
+        var ob=document.getElementById('sponsorOnboard');
+        if(ob)ob.href='/sponsor?business='+encodeURIComponent(business)+'&contact='+encodeURIComponent(contact)+'&email='+encodeURIComponent(email)+'&phone='+encodeURIComponent(phone)+'&src=suitenight';
+      }).catch(function(){
+        err.textContent="That didn't go through. Text me at 901-335-3905 and I'll set you up.";err.style.display='block';
+        btn.disabled=false;btn.textContent='Become a sponsor';
+      });
+  });
 })();
 </script>
 </body>
