@@ -99,14 +99,21 @@ export default async function handler(req, res) {
   const family = parts.join(' ');
 
   try {
-    // 1) customer
-    const cust = await sq('/v2/customers', token, {
-      idempotency_key: `sn-cust-${rnd}`,
+    // 1) customer. Square 400s on a phone it considers invalid; the invoice
+    // only needs the email, and we keep the phone in the sheet/CRM anyway, so
+    // on a 400 retry once WITHOUT the phone rather than lose the whole invoice.
+    const custBody = (withPhone) => ({
+      idempotency_key: `sn-cust-${rnd}${withPhone ? '' : '-np'}`,
       given_name: given, family_name: family || undefined,
-      email_address: email, phone_number: phone || undefined,
+      email_address: email,
+      phone_number: withPhone ? (phone || undefined) : undefined,
       company_name: company || undefined,
       note: `Suite Night reservation (${EVENT.source}) — ${seats} seat(s)`,
     });
+    let cust = await sq('/v2/customers', token, custBody(!!phone));
+    if (!cust.ok && cust.status === 400 && phone) {
+      cust = await sq('/v2/customers', token, custBody(false));
+    }
     if (!cust.ok || !cust.j?.customer?.id) throw new Error('customer ' + cust.status);
     const customerId = cust.j.customer.id;
 
