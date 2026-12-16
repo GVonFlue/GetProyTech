@@ -347,6 +347,64 @@
     </div>
   </div>
 </section>
+<style>
+  .reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:26px}
+  .review-card{background:rgba(255,255,255,.04);border:1px solid rgba(125,211,252,.18);border-radius:16px;padding:22px 20px;text-align:left}
+  .review-stars{color:#FFC43D;font-size:1.05rem;letter-spacing:3px;margin-bottom:10px}
+  .review-quote{color:#dbe7f5;font-size:1.02rem;line-height:1.55;margin:0 0 14px}
+  .review-who{font-weight:700;color:#fff;font-size:.95rem}
+  .review-co{color:#7DD3FC;font-size:.85rem;margin-top:2px}
+  .reviews-note{color:#FB6926;font-size:.8rem;letter-spacing:.04em;margin-top:14px;text-transform:uppercase}
+</style>
+<section class="sec sec-dark reviews-sec" id="reviews" hidden>
+  <div class="wrap">
+    <span class="eyebrow rv">In their words</span>
+    <h2 class="rv" style="margin-top:10px">What our clients say</h2>
+    <div class="reviews-grid" id="reviewsGrid"></div>
+    <p class="reviews-note rv" id="reviewsNote" hidden>Preview only &middot; sample data</p>
+    <div class="rv" style="margin-top:26px"><a class="btn btn-ghost" href="/story">Leave a review &rarr;</a></div>
+  </div>
+</section>
+<script>
+/* Reviews come from the CRM's PUBLIC, approved-only testimonials route. Set
+   TESTIMONIALS_API to that URL to wire it (pending from the CRM build chat).
+   Until then, or on any failure/empty response, the whole section stays hidden:
+   no empty box, no placeholder reviews. ?reviewsdemo=1 shows sample cards so the
+   design can be reviewed before the route is live. */
+(function(){
+  var TESTIMONIALS_API=""; /* TODO: e.g. https://proytech-crm.vercel.app/api/testimonials-public */
+  var sec=document.getElementById('reviews'), grid=document.getElementById('reviewsGrid'), note=document.getElementById('reviewsNote');
+  if(!sec||!grid)return;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function stars(n){n=Math.max(0,Math.min(5,Math.round(Number(n)||5)));return '\u2605\u2605\u2605\u2605\u2605'.slice(0,n)+'\u2606\u2606\u2606\u2606\u2606'.slice(0,5-n);}
+  function card(t){
+    var quote=esc(t.quote||t.text||t.review||''); if(!quote)return '';
+    var name=esc(t.name||t.author||'');
+    var showCo=(t.showCompany!==false)&&(t.company||t.business);
+    var co=showCo?esc(t.company||t.business):'';
+    var who=name?('<div class="review-who">'+name+'</div>'+(co?'<div class="review-co">'+co+'</div>':'')):(co?'<div class="review-co">'+co+'</div>':'');
+    var n=Math.round(Number(t.stars||t.rating||5));
+    return '<div class="review-card"><div class="review-stars" aria-label="'+n+' out of 5 stars">'+stars(n)+'</div><p class="review-quote">'+quote+'</p>'+who+'</div>';
+  }
+  function render(list,demo){
+    var html=(list||[]).slice(0,6).map(card).filter(Boolean).join('');
+    if(!html)return;
+    grid.innerHTML=html; if(demo&&note)note.hidden=false; sec.hidden=false;
+  }
+  if(!TESTIMONIALS_API){
+    if(/[?&]reviewsdemo=1/.test(location.search))render([
+      {stars:5,quote:'Before ProyTech, we were dealing with Hibu. Since then, the phone started ringing again.',name:'Freeman',company:'ICT Tree Service'},
+      {stars:5,quote:'They built a real system around how I actually work. One login, everything in one place.',name:'Alex',company:'At Home Wichita'},
+      {stars:5,quote:'Leads used to die in my inbox. Now the follow up just happens and I show up to booked calls.',name:'Vincent',company:'M3 Plumbing'}
+    ],true);
+    return;
+  }
+  fetch(TESTIMONIALS_API,{headers:{'Accept':'application/json'}})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(d){ var list=d&&(d.testimonials||d.reviews||d.items||(Array.isArray(d)?d:null)); if(Array.isArray(list))render(list,false); })
+    .catch(function(){});
+})();
+</script>
 <section class="final">
   <div class="wrap">
     <div class="card card-o rv">

@@ -337,7 +337,25 @@
       .catch(function(e){go4.classList.remove('sending');go4.innerHTML='Send it &rarr;';err4.textContent=(String(e.message||e)||'Something went wrong')+'. Give it another tap.';});
   });
   document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){show(step-1);});});
-  function buildReview(){var before=document.getElementById('q_before').value.trim();var after=document.getElementById('q_after').value.trim();var refer=document.getElementById('q_refer').value.trim();var name=(sign.value.trim()||'A ProyTech client');var parts=[];if(before)parts.push(before.replace(/\s+/g,' '));if(after)parts.push(after.replace(/\s+/g,' '));if(!parts.length)parts.push('Working with ProyTech changed how my business runs. The team built a real system around how I actually work.');if(refer)parts.push('If you run a business and you\'re still doing this the hard way, talk to them.');document.getElementById('greview').value=parts.join(' ')+'\n\n— '+name;}
+  function buildReview(){
+    var before=document.getElementById('q_before').value.trim();
+    var after=document.getElementById('q_after').value.trim();
+    var refer=document.getElementById('q_refer').value.trim();
+    var name=(sign.value.trim()||'A ProyTech client');
+    // tidy a raw answer: collapse whitespace, drop a trailing sentence mark so we
+    // don't double up on the period the template adds.
+    function clean(s){return s.replace(/\s+/g,' ').replace(/[.,;:!]+$/,'').trim();}
+    // lowercase the first letter when it's a normal Capitalized word (so "Phone"
+    // reads mid-sentence as "phone"), but leave acronyms (SEO, ROI) and proper
+    // nouns-as-first-word alone by only lowering when the 2nd letter is lowercase.
+    function lcFirst(s){return (s&&s.length>1&&s.charAt(1)===s.charAt(1).toLowerCase())?s.charAt(0).toLowerCase()+s.slice(1):s;}
+    var parts=[];
+    if(before)parts.push('Before ProyTech, we were dealing with '+clean(before)+'.');
+    if(after)parts.push('Since then, '+lcFirst(clean(after))+'.');
+    if(!parts.length)parts.push('Working with ProyTech changed how my business runs. The team built a real system around how I actually work.');
+    if(refer)parts.push('If you run a business and you\'re still doing this the hard way, talk to them.');
+    document.getElementById('greview').value=parts.join(' ')+'\n\n— '+name;
+  }
   var copyBtn=document.getElementById('copyBtn');
   copyBtn.addEventListener('click',function(){var t=document.getElementById('greview').value;function ok(){copyBtn.textContent='Copied ✓';copyBtn.classList.add('done');setTimeout(function(){copyBtn.textContent='Copy my review';copyBtn.classList.remove('done');},1800);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok).catch(function(){document.getElementById('greview').select();ok();});}else{document.getElementById('greview').select();ok();}});
   document.getElementById('useOwn').addEventListener('click',function(){copyBtn.click();});
