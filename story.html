@@ -117,68 +117,34 @@
   <div class="top"><div class="wrap">
     <span class="brand">Proy<span class="b2">Tech</span></span>
     <div class="prog"><i id="bar"></i></div>
-    <span class="stepno" id="stepno">01 / 05</span>
+    <span class="stepno" id="stepno">01 / 02</span>
   </div></div>
 
   <div class="panel"><div class="wrap"><div class="shell">
 
     <section class="step on" data-step="1">
       <span class="eyebrow" id="eyebrow1">Your story</span>
-      <h1 class="big" id="h1big">You get to tell us about your <em>journey with us.</em></h1>
-      <p class="sub">No boxes to tick, no corporate script. Just the real story of what it's been like building with ProyTech. Takes about two minutes, and your words might be the reason the next business bets on themselves.</p>
-      <p class="kick">First things first, how'd the ride feel?</p>
+      <h1 class="big" id="h1big">Leave us a quick <em>review.</em></h1>
+      <p class="sub">One box, one tap. Tell us what's different since you started with ProyTech, and we'll turn it into a review you can drop on Google in seconds.</p>
+      <p class="kick">How'd the ride feel?</p>
       <div class="stars" id="stars"></div>
       <div class="ratelabel" id="ratelabel"></div>
-      <div class="nav"><button class="btn btn-o" id="go1" disabled>Let's go &rarr;</button></div>
-    </section>
-
-    <section class="step" data-step="2">
-      <span class="eyebrow">The before and after</span>
-      <h2 class="q">Walk us through it.</h2>
-      <p class="sub">Talk like you'd talk to a friend. The messier and more honest, the better it reads.</p>
-      <div class="field"><label>Where were you before ProyTech?<span class="hint">The chaos, the duct tape, the thing that kept you up.</span></label><textarea id="q_before" placeholder="Before this, I was..."></textarea></div>
-      <div class="field"><label>What changed once the system was live?<span class="hint">What does a normal day look like now?</span></label><textarea id="q_after" placeholder="Now..."></textarea></div>
-      <div class="field"><label>Who do you know that deserves this too?<span class="hint">Not names, just the kind of business you'd send our way.</span></label><textarea id="q_refer" placeholder="Honestly, any..."></textarea></div>
-      <div class="nav"><button class="btn btn-ghost" data-back>&larr; Back</button><button class="btn btn-o" id="go2">Keep going &rarr;</button></div>
-    </section>
-
-    <section class="step" data-step="3">
-      <span class="eyebrow">Make it yours</span>
-      <h2 class="q">Put a face and a voice to it.</h2>
-      <p class="sub">Totally optional, but a real face and real voice hit ten times harder than words alone. Record it right here, or skip it.</p>
-      <div class="media">
-        <label class="drop" id="dropPhoto"><div class="ic">📸</div><b>Add a photo</b><span>A headshot or a shot of you at work</span><input type="file" accept="image/*" hidden id="filePhoto"></label>
-        <label class="drop" id="dropVideo"><div class="ic">🎥</div><b>Add a video</b><span>Up to 90 seconds, in your own words</span><input type="file" accept="video/*" hidden id="fileVideo"></label>
-      </div>
-      <div class="nav"><button class="btn btn-ghost" data-back>&larr; Back</button><button class="btn btn-o" id="go3">Almost there &rarr;</button></div>
-    </section>
-
-    <section class="step" data-step="4">
-      <span class="eyebrow">Your call</span>
-      <h2 class="q">Where can we show off your words?</h2>
-      <p class="sub">You own your story. Flip on only what you're good with. Everything's off until you say so.</p>
-      <div class="perms" id="perms">
-        <div class="perm" data-perm="name"><div class="sw"><i></i></div><div><div class="pt">Use my name</div><div class="ps">So it reads as a real person, not "anonymous client"</div></div></div>
-        <div class="perm" data-perm="company"><div class="sw"><i></i></div><div><div class="pt">Use my company</div><div class="ps">Tag my business alongside the quote</div></div></div>
-        <div class="perm" data-perm="photo"><div class="sw"><i></i></div><div><div class="pt">Show my photo / video</div><div class="ps">Only if you added one above</div></div></div>
-        <div class="perm" data-perm="website"><div class="sw"><i></i></div><div><div class="pt">Feature it on the ProyTech website</div><div class="ps">On our work and proof pages</div></div></div>
-        <div class="perm" data-perm="social"><div class="sw"><i></i></div><div><div class="pt">Share it on social</div><div class="ps">Posts and stories</div></div></div>
-      </div>
-      <div class="field"><label>Sign it<span class="hint">Type your name to lock it in.</span></label><input type="text" id="sign" placeholder="Your name"></div>
-      <div class="nav"><button class="btn btn-ghost" data-back>&larr; Back</button><button class="btn btn-o" id="go4" disabled>Send it &rarr;</button></div>
+      <div class="field"><label>What's different since ProyTech?<span class="hint">What was rough before, what's better now. A sentence is plenty.</span></label><textarea id="q_change" placeholder="Before, our phones never rang. Now..."></textarea></div>
+      <div class="field"><label>Your name<span class="hint">So it reads as a real person.</span></label><input type="text" id="sign" placeholder="Your name"></div>
+      <label class="consentline" style="display:flex;gap:10px;align-items:flex-start;margin:16px 0 2px;font-size:.9rem;line-height:1.45;color:#9fb4cf;cursor:pointer"><input type="checkbox" id="consentShow" style="margin-top:3px;flex:none"> <span>You can use my name and company on the ProyTech website.</span></label>
+      <div class="nav"><button class="btn btn-o" id="goBuild" disabled>Build my review &rarr;</button></div>
       <div class="errline" id="err4"></div>
     </section>
 
-    <section class="step" data-step="5">
-      <span class="eyebrow">One power move left</span>
-      <h2 class="q">Want to make it count <em style="font-style:normal;color:var(--o)">twice?</em></h2>
-      <p class="sub">We took what you just wrote and sharpened it into a Google review. These are your words, just a little louder. Make it yours, then drop it on Google in two taps. This is the stuff that puts us in front of the next business looking for help.</p>
+    <section class="step" data-step="2">
+      <span class="eyebrow">One tap left</span>
+      <h2 class="q">Here's your review. <em style="font-style:normal;color:var(--o)">Drop it on Google.</em></h2>
+      <p class="sub">We sharpened your words into a review. Tweak it if you want, then post it in two taps. This is what puts us in front of the next business looking for help.</p>
       <div class="reviewcard">
         <div class="rc-top"><span class="gstars" id="gstars">★★★★★</span><span>Your review, polished</span></div>
         <textarea id="greview"></textarea>
       </div>
-      <button class="btn btn-o copybtn" id="copyBtn">Copy my review</button>
-      <div class="nav" style="margin-top:14px"><button class="btn btn-o" id="gotoGoogle" style="background:linear-gradient(90deg,#2E9BFF,#7DD3FC);color:#041021">Open Google &rarr;</button><button class="skip" id="useOwn">These are my words, I'll post as is</button></div>
+      <div class="nav" style="margin-top:14px"><button class="btn btn-o" id="gotoGoogle" style="background:linear-gradient(90deg,#2E9BFF,#7DD3FC);color:#041021">Post on Google &rarr;</button><button class="btn btn-ghost copybtn" id="copyBtn">Copy it</button></div>
       <p class="confetti-note" id="demoNote">However you rated us, this link is yours. No strings, no gates. Thank you for building with us.</p>
     </section>
 
@@ -270,22 +236,18 @@
 
 /* ===== the form flow ===== */
 (function(){
-  var step=1,total=5,rating=0;
+  var step=1,total=2,rating=0;
   var bar=document.getElementById('bar'),stepno=document.getElementById('stepno');
   function show(n){document.querySelectorAll('.step').forEach(function(s){s.classList.toggle('on',+s.dataset.step===n);});step=n;bar.style.width=(n/total*100)+'%';stepno.textContent=('0'+n).slice(-2)+' / 0'+total;try{document.querySelector('.panel').scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}}
   var starWrap=document.getElementById('stars'),rl=document.getElementById('ratelabel');
   var labels=['','Tell us straight, we can take it.','Noted, we want the full story.','Solid. What would have made it a 5?','Love that. What stood out?','Let\'s gooo. Say it loud.'];
   var SVG='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77 5.82 21l1.18-6.88-5-4.87 7.1-1.01z"/></svg>';
-  for(var i=1;i<=5;i++){(function(v){var s=document.createElement('div');s.className='star';s.innerHTML=SVG;s.addEventListener('mouseenter',function(){paint(v);});s.addEventListener('click',function(){rating=v;paint(v);rl.textContent=labels[v];document.getElementById('go1').disabled=false;document.getElementById('gstars').textContent='★★★★★'.slice(0,v)+'☆☆☆☆☆'.slice(0,5-v);});starWrap.appendChild(s);})(i);}
+  var sign=document.getElementById('sign');
+  function refreshGate(){document.getElementById('goBuild').disabled=!(rating>0&&sign.value.trim().length>=2);}
+  for(var i=1;i<=5;i++){(function(v){var s=document.createElement('div');s.className='star';s.innerHTML=SVG;s.addEventListener('mouseenter',function(){paint(v);});s.addEventListener('click',function(){rating=v;paint(v);rl.textContent=labels[v];document.getElementById('gstars').textContent='★★★★★'.slice(0,v)+'☆☆☆☆☆'.slice(0,5-v);refreshGate();});starWrap.appendChild(s);})(i);}
   starWrap.addEventListener('mouseleave',function(){paint(rating);});
   function paint(v){starWrap.querySelectorAll('.star').forEach(function(s,ix){s.classList.toggle('lit',ix<v);});}
-  function wire(dropId,inputId){var d=document.getElementById(dropId),f=document.getElementById(inputId);d.addEventListener('change',function(){if(f.files&&f.files[0]){d.classList.add('set');d.querySelector('b').textContent='Added ✓';d.querySelector('span').textContent=f.files[0].name.slice(0,26);}});}
-  wire('dropPhoto','filePhoto');wire('dropVideo','fileVideo');
-  document.querySelectorAll('.perm').forEach(function(p){p.addEventListener('click',function(){p.classList.toggle('on');});});
-  var sign=document.getElementById('sign');sign.addEventListener('input',function(){document.getElementById('go4').disabled=sign.value.trim().length<2;});
-  document.getElementById('go1').addEventListener('click',function(){show(2);});
-  document.getElementById('go2').addEventListener('click',function(){show(3);});
-  document.getElementById('go3').addEventListener('click',function(){show(4);});
+  sign.addEventListener('input',refreshGate);
   // --- config: the CRM backend, and the Google review link (paste it to light up the Google step) ---
   var CFG = { api: 'https://proytech-crm.vercel.app/api/testimonial', google: 'https://g.page/r/CXCNfNsvuUYCEAI/review' };
   var QS = new URLSearchParams(location.search);
@@ -293,55 +255,58 @@
   // name can never inject markup; the orange "journey with us." stays styled.
   (function(){
     var first = (QS.get('name')||'').trim().replace(/\s+/g,' ').split(' ')[0].slice(0,40);
-    if(!first) return;
-    var eb = document.getElementById('eyebrow1'); if(eb) eb.textContent = 'For ' + first;
-    var h = document.getElementById('h1big');
-    if(h){ h.textContent = first + ', you get to tell us about your ';
-      var em = document.createElement('em'); em.textContent = 'journey with us.'; h.appendChild(em); }
-    var sg = document.getElementById('sign');
-    if(sg){ sg.value = (QS.get('name')||'').trim().slice(0,80);
-      var g4 = document.getElementById('go4'); if(g4 && sg.value.trim().length >= 2) g4.disabled = false; }
+    if(first){ var eb=document.getElementById('eyebrow1'); if(eb) eb.textContent='For '+first;
+      var h=document.getElementById('h1big'); if(h){ h.textContent=first+', leave us a quick '; var em=document.createElement('em'); em.textContent='review.'; h.appendChild(em); } }
+    if(QS.get('name')){ sign.value=(QS.get('name')||'').trim().slice(0,80); }
+    refreshGate();
   })();
+  function consent(){return !!(document.getElementById('consentShow')&&document.getElementById('consentShow').checked);}
   function collect(){
-    var perms={};document.querySelectorAll('.perm').forEach(function(p){perms[p.dataset.perm]=p.classList.contains('on');});
-    var media={},pf=document.getElementById('filePhoto'),vf=document.getElementById('fileVideo');
-    if(pf.files&&pf.files[0])media.photo=pf.files[0].type;
-    if(vf.files&&vf.files[0])media.video=vf.files[0].type;
+    var c=consent();
     return {
       lead: QS.get('lead')||QS.get('c')||'',
       name: sign.value.trim()||QS.get('name')||'',
       company: QS.get('company')||'',
       rating: rating||null,
-      answers:{before:document.getElementById('q_before').value.trim(),after:document.getElementById('q_after').value.trim(),refer:document.getElementById('q_refer').value.trim()},
+      // the single box is the "what changed" answer; kept in the existing
+      // answers.after field so the CRM testimonial route is unchanged.
+      answers:{before:'',after:document.getElementById('q_change').value.trim(),refer:''},
       google_text:document.getElementById('greview').value.trim(),
-      permissions:perms,
+      // one consent checkbox drives name/company/website; social + photo off.
+      permissions:{name:c,company:c,photo:false,website:c,social:false},
       typed_name:sign.value.trim(),
-      media:media
+      media:{}
     };
   }
-  function putFile(url,file){return fetch(url,{method:'PUT',headers:{'content-type':file.type},body:file});}
-  var go4=document.getElementById('go4'), err4=document.getElementById('err4');
-  go4.addEventListener('click',function(){
+  var goBuild=document.getElementById('goBuild'), err4=document.getElementById('err4');
+  goBuild.addEventListener('click',function(){
     buildReview();
-    err4.textContent='';go4.classList.add('sending');go4.textContent='Sending…';
+    err4.textContent='';goBuild.classList.add('sending');goBuild.textContent='Building…';
     fetch(CFG.api,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(collect())})
       .then(function(r){return r.json().catch(function(){return {ok:false,error:'Bad response'};});})
-      .then(function(j){
-        if(!j||!j.ok){throw new Error((j&&j.error)||'Could not save');}
-        var ups=j.uploads||{},jobs=[],pf=document.getElementById('filePhoto'),vf=document.getElementById('fileVideo');
-        if(ups.photo&&pf.files&&pf.files[0])jobs.push(putFile(ups.photo.url,pf.files[0]).catch(function(){}));
-        if(ups.video&&vf.files&&vf.files[0])jobs.push(putFile(ups.video.url,vf.files[0]).catch(function(){}));
-        return Promise.all(jobs);
-      })
-      .then(function(){go4.classList.remove('sending');go4.innerHTML='Send it &rarr;';show(5);})
-      .catch(function(e){go4.classList.remove('sending');go4.innerHTML='Send it &rarr;';err4.textContent=(String(e.message||e)||'Something went wrong')+'. Give it another tap.';});
+      .then(function(j){ if(!j||!j.ok){throw new Error((j&&j.error)||'Could not save');} })
+      .then(function(){goBuild.classList.remove('sending');goBuild.innerHTML='Build my review &rarr;';show(2);})
+      .catch(function(e){goBuild.classList.remove('sending');goBuild.innerHTML='Build my review &rarr;';err4.textContent=(String(e.message||e)||'Something went wrong')+'. Give it another tap.';});
   });
-  document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){show(step-1);});});
-  function buildReview(){var before=document.getElementById('q_before').value.trim();var after=document.getElementById('q_after').value.trim();var refer=document.getElementById('q_refer').value.trim();var name=(sign.value.trim()||'A ProyTech client');var parts=[];if(before)parts.push(before.replace(/\s+/g,' '));if(after)parts.push(after.replace(/\s+/g,' '));if(!parts.length)parts.push('Working with ProyTech changed how my business runs. The team built a real system around how I actually work.');if(refer)parts.push('If you run a business and you\'re still doing this the hard way, talk to them.');document.getElementById('greview').value=parts.join(' ')+'\n\n— '+name;}
+  function buildReview(){
+    var change=document.getElementById('q_change').value.trim();
+    var name=(sign.value.trim()||'A ProyTech client');
+    function clean(s){return s.replace(/\s+/g,' ').replace(/[.,;:!]+$/,'').trim();}
+    function ucFirst(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s;}
+    // lowercase the first letter of a normal Capitalized word so it reads after
+    // "Working with ProyTech,"; leave acronyms (SEO, ROI) alone.
+    function lcFirst(s){return (s&&s.length>1&&s.charAt(1)===s.charAt(1).toLowerCase())?s.charAt(0).toLowerCase()+s.slice(1):s;}
+    var body;
+    if(change){ var c=clean(change);
+      // make sure the review names ProyTech, without doubling it up if they did.
+      body=/proy/i.test(c)?ucFirst(c)+'.':'Working with ProyTech, '+lcFirst(c)+'.'; }
+    else { body='Working with ProyTech changed how my business runs. They built a real system around how I actually work.'; }
+    document.getElementById('greview').value=body+'\n\n— '+name;
+  }
   var copyBtn=document.getElementById('copyBtn');
-  copyBtn.addEventListener('click',function(){var t=document.getElementById('greview').value;function ok(){copyBtn.textContent='Copied ✓';copyBtn.classList.add('done');setTimeout(function(){copyBtn.textContent='Copy my review';copyBtn.classList.remove('done');},1800);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok).catch(function(){document.getElementById('greview').select();ok();});}else{document.getElementById('greview').select();ok();}});
-  document.getElementById('useOwn').addEventListener('click',function(){copyBtn.click();});
-  document.getElementById('gotoGoogle').addEventListener('click',function(){var n=document.getElementById('demoNote');if(CFG.google){window.open(CFG.google,'_blank','noopener');n.textContent='Opened Google in a new tab — paste your review there and hit post. That\'s the whole thing. Thank you.';}else{copyBtn.click();n.textContent='Your review is copied. Search “ProyTech” on Google, open our profile, and paste it into a review. Thank you for this.';}n.style.color='var(--ice)';});
+  function copyReview(){var t=document.getElementById('greview').value;try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);}else{document.getElementById('greview').select();document.execCommand&&document.execCommand('copy');}}catch(e){document.getElementById('greview').select();}}
+  copyBtn.addEventListener('click',function(){copyReview();copyBtn.textContent='Copied ✓';copyBtn.classList.add('done');setTimeout(function(){copyBtn.textContent='Copy it';copyBtn.classList.remove('done');},1800);});
+  document.getElementById('gotoGoogle').addEventListener('click',function(){var n=document.getElementById('demoNote');copyReview();if(CFG.google){window.open(CFG.google,'_blank','noopener');n.textContent='Opened Google in a new tab, and your review is copied \u2014 paste it there and hit post. That\'s the whole thing. Thank you.';}else{n.textContent='Your review is copied. Search ProyTech on Google, open our profile, and paste it into a review. Thank you for this.';}n.style.color='var(--ice)';});
   show(1);
 })();
 </script>
