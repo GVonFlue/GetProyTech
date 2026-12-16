@@ -24,8 +24,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/pt-site.css?v=3">
 <style>
-  .aj{--ink:#111111;--ink-2:#1b1b1b;--orange:#FF5A1F;--yellow:#FFD400;--paper:#f7f4ee;--line:rgba(255,255,255,.14);
-    background:var(--ink);color:#fff;font-family:'Inter',system-ui,sans-serif;position:relative;overflow:hidden}
+  .aj{--ink:#111111;--ink-2:#1b1b1b;--orange:#FF5A1F;--yellow:#FFD400;--pt:#2E9BFF;--paper:#f7f4ee;--line:rgba(255,255,255,.14);
+    background:var(--ink);color:#fff;font-family:'Inter',system-ui,sans-serif;position:relative;overflow:hidden;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
   .aj .wrap{max-width:1120px}
   .aj .disp{font-family:'Anton',Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:.92;text-transform:uppercase}
   .aj a{text-decoration:none}
@@ -35,7 +36,7 @@
     radial-gradient(900px 500px at 0% 110%,rgba(255,212,0,.12),transparent 60%),var(--ink)}
   .aj-hero .wrap{position:relative;z-index:2}
   .aj-eyebrow{font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;color:var(--yellow)}
-  .aj-title{font-size:clamp(4.2rem,15vw,11rem);margin:10px 0 0}
+  .aj-title{font-size:clamp(2.6rem,7.4vw,5.6rem);margin:10px 0 0}
   .aj-title .l1{color:#fff;display:block}
   .aj-title .l2{color:var(--orange);display:block}
   .aj-title .l3{color:var(--yellow);display:block}
@@ -172,7 +173,46 @@
     .aj-hero .wrap > *,.aj-hero .bubble{animation:none;opacity:1;transform:none}
     .aj-marquee .track{animation:none}
     .aj.js-anim .reveal{opacity:1;transform:none;transition:none}
+    .aj-rotate .rot{transition:none}
+    .aj-count .u .n{animation:none}
+    .aj-scroll .chev{animation:none}
   }
+
+  /* ===== legibility: crisp heavy Inter for the dense labels that read soft in Anton ===== */
+  .spk .nm{font-family:'Inter',sans-serif;font-weight:900;letter-spacing:.005em;font-size:1.12rem}
+  .aj-sched .t{font-family:'Inter',sans-serif;font-weight:800}
+  .aj-loc .addr .big{font-family:'Inter',sans-serif;font-weight:900;font-size:1.3rem}
+
+  /* ===== incredible hero ===== */
+  .aj-hero{min-height:94vh;display:flex;align-items:center;padding-top:120px;padding-bottom:40px}
+  .aj-hero .wrap{position:relative;z-index:3;width:100%}
+  .aj-circuit{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;opacity:.55}
+  .aj-circuit path{stroke-dasharray:7 10;animation:ajDash 4s linear infinite}
+  @keyframes ajDash{to{stroke-dashoffset:-34}}
+  .aj-title{margin-top:8px}
+  .aj-rotate{margin-top:22px;font-size:clamp(1.05rem,2.3vw,1.45rem);color:#cfcfcf;font-weight:600;min-height:1.6em}
+  .aj-rotate .rot{display:inline-block;color:#fff;font-weight:800;transition:opacity .34s ease,transform .34s ease}
+  .aj-rotate .rot.sw{opacity:0;transform:translateY(8px)}
+  .aj-promise{margin-top:4px;font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(1.5rem,3.6vw,2.5rem);line-height:1}
+  .aj-promise b{color:var(--yellow)}
+  .aj-countlead{margin-top:28px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;color:var(--yellow)}
+  .aj-count{display:inline-flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+  .aj-count .u{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px 18px;min-width:82px;text-align:center;position:relative;overflow:hidden}
+  .aj-count .u::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--orange),var(--yellow))}
+  .aj-count .n{font-family:'Anton',sans-serif;font-size:2.3rem;line-height:1;color:#fff;font-variant-numeric:tabular-nums;display:block}
+  .aj-count .l{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.6rem;color:var(--pt);margin-top:7px;display:block}
+  .aj-count .u.flash .n{animation:ajTick .5s ease}
+  @keyframes ajTick{0%{transform:translateY(-5px);opacity:.25}100%{transform:none;opacity:1}}
+  .aj-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .aj-chips span{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:700;font-size:.9rem;color:#e8e8e8;background:rgba(255,255,255,.03)}
+  .aj-chips span.hot{background:var(--orange);color:#111;border-color:var(--orange);font-weight:900}
+  .aj-hostline{margin-top:26px;color:#c9c9c9;font-weight:600}
+  .aj-hostline b{color:var(--yellow)}
+  .aj-hostline .pt{color:var(--pt);font-weight:800}
+  .aj-scroll{margin-top:30px;display:inline-flex;flex-direction:column;align-items:center;gap:8px;color:#8f8f8f;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.64rem}
+  .aj-scroll .chev{width:14px;height:14px;border-right:2px solid var(--orange);border-bottom:2px solid var(--orange);transform:rotate(45deg);animation:ajBob 1.6s ease-in-out infinite}
+  @keyframes ajBob{0%,100%{transform:rotate(45deg) translateY(0);opacity:.45}50%{transform:rotate(45deg) translateY(4px);opacity:1}}
+  @media(max-width:620px){.aj-count .u{min-width:68px;padding:10px 12px}.aj-count .n{font-size:1.8rem}.aj-hero{min-height:auto}}
 </style>
 <script type="module" src="/js/analytics.js"></script>
 </head>
@@ -201,21 +241,35 @@
 <main class="aj">
   <!-- HERO -->
   <section class="aj-hero">
+    <svg class="aj-circuit" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke-width="1.6">
+        <path d="M0 150 H300 L344 110 H600" stroke="#2E9BFF" stroke-opacity=".55"/>
+        <path d="M1440 240 H1150 L1106 290 H900" stroke="#FF5A1F" stroke-opacity=".5"/>
+        <path d="M0 650 H260 L304 694 H640" stroke="#FFD400" stroke-opacity=".35"/>
+        <path d="M1440 610 H1200 L1156 554 H980" stroke="#2E9BFF" stroke-opacity=".4"/>
+      </g>
+      <g><circle cx="344" cy="110" r="4.5" fill="#2E9BFF"/><circle cx="1106" cy="290" r="4.5" fill="#FF5A1F"/><circle cx="304" cy="694" r="4.5" fill="#FFD400"/><circle cx="1156" cy="554" r="4.5" fill="#2E9BFF"/></g>
+    </svg>
     <div class="wrap">
-      <span class="aj-eyebrow">Hosted by Jason Lavender · Wichita</span>
+      <span class="aj-eyebrow">Wichita · One day · Hands-on · Hosted by Jason Lavender</span>
       <h1 class="aj-title disp"><span class="l1">AI</span><span class="l2">Jump</span><span class="l3">Start</span></h1>
       <p class="aj-tag">From experimentation to execution</p>
-      <p class="aj-host">A one-day AI event for business owners. Hosted by <b>Jason Lavender</b>. Garrett Von Flue speaking.</p>
-      <span class="aj-datebadge">Saturday · January 2, 2027 · 9 AM to 4 PM</span>
-      <div class="aj-bubbles">
-        <span class="bubble b1">Where do I even start?</span>
-        <span class="bubble b2">I use ChatGPT... barely.</span>
-        <span class="bubble b3">My bots work. Now I need a system.</span>
+      <p class="aj-rotate">You walked in thinking <span id="ajRotate" class="rot">&ldquo;Where do I even start?&rdquo;</span></p>
+      <p class="aj-promise">You leave with a <b>system</b>, not more open tabs.</p>
+      <p class="aj-countlead">Doors open in</p>
+      <div class="aj-count" id="ajCount" aria-label="Countdown to doors open">
+        <div class="u"><span class="n" id="cD">--</span><span class="l">days</span></div>
+        <div class="u"><span class="n" id="cH">--</span><span class="l">hrs</span></div>
+        <div class="u"><span class="n" id="cM">--</span><span class="l">min</span></div>
+        <div class="u"><span class="n" id="cS">--</span><span class="l">sec</span></div>
       </div>
+      <div class="aj-chips"><span>Sat Jan 2 &middot; 2027</span><span>9 AM to 4 PM</span><span>HuB on Lewis</span><span class="hot">$88 &middot; lunch included</span></div>
       <div class="aj-cta">
-        <a class="btn-grab" href="https://buy.stripe.com/28E9AV1NR5vc4uAdXd1Fe0b" target="_blank" rel="noopener">Grab your seat · $88</a>
+        <a class="btn-grab" href="https://buy.stripe.com/28E9AV1NR5vc4uAdXd1Fe0b" target="_blank" rel="noopener">Grab your seat &middot; $88</a>
         <a class="btn-text" href="sms:+13166415897">Text Jason</a>
       </div>
+      <p class="aj-hostline">Hosted by <b>Jason Lavender</b> &middot; <span class="pt">Garrett Von Flue of ProyTech</span> speaking</p>
+      <div class="aj-scroll"><span>See the day</span><span class="chev"></span></div>
     </div>
   </section>
 
@@ -346,6 +400,33 @@
 </footer>
 <div class="mcta"><a class="btn btn-o" href="https://buy.stripe.com/28E9AV1NR5vc4uAdXd1Fe0b" target="_blank" rel="noopener">Grab your AI Jumpstart seat · $88</a></div>
 <script>
+(function(){
+  // rotating pain line in the hero
+  var rot=document.getElementById('ajRotate');
+  if(rot){
+    var lines=['“Where do I even start?”','“I use ChatGPT... barely.”','“My bots work. Now I need a system.”'];
+    var i=0;
+    setInterval(function(){
+      rot.classList.add('sw');
+      setTimeout(function(){ i=(i+1)%lines.length; rot.textContent=lines[i]; rot.classList.remove('sw'); },360);
+    },2800);
+  }
+  // live countdown to doors open: Jan 2, 2027 8:15 AM Central
+  var cD=document.getElementById('cD'),cH=document.getElementById('cH'),cM=document.getElementById('cM'),cS=document.getElementById('cS'),box=document.getElementById('ajCount');
+  if(cD){
+    var target=new Date('2027-01-02T08:15:00-06:00').getTime();
+    var p=function(n){return (n<10?'0':'')+n;}, lastS=-1;
+    (function tick(){
+      var diff=target-Date.now();
+      if(diff<=0){ box.innerHTML='<div class="u" style="min-width:auto;padding:14px 24px"><span class="n" style="font-size:1.5rem">Happening now</span></div>'; return; }
+      var s=Math.floor(diff/1000),d=Math.floor(s/86400); s-=d*86400;
+      var h=Math.floor(s/3600); s-=h*3600; var m=Math.floor(s/60); s-=m*60;
+      cD.textContent=p(d);cH.textContent=p(h);cM.textContent=p(m);cS.textContent=p(s);
+      if(s!==lastS){ lastS=s; var u=cS.parentNode; u.classList.remove('flash'); void u.offsetWidth; u.classList.add('flash'); }
+      setTimeout(tick,1000);
+    })();
+  }
+})();
 (function(){
   var main=document.querySelector('main.aj'); if(!main) return;
   main.classList.add('js-anim');
