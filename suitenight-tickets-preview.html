@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Suite Night Tickets — Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --near:#010710;--navy:#041225;--blue:#005DA6;--blue-lite:#2E86C8;
+  --ice:#38BDF8;--ice-2:#7DD3FC;--frost:#EAF6FF;--o:#FF6B35;
+  --txt:#cfe0ee;--muted:#8aa2b6;
+  --disp:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--body);background:var(--near);color:var(--txt);overflow-x:clip;-webkit-font-smoothing:antialiased}
+/* faded arena backdrop + icy glows */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#010710}
+.bg-img{position:absolute;inset:-3%;background:url(/images/suitenight-bg.jpg) center 40%/cover no-repeat;filter:saturate(1.1) brightness(.4);transform:scale(1.04)}
+.bg-glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+.bg-glow.a{width:620px;height:620px;left:-120px;top:-160px;background:radial-gradient(circle,rgba(56,189,248,.55),transparent 65%)}
+.bg-glow.b{width:560px;height:560px;right:-140px;top:120px;background:radial-gradient(circle,rgba(0,93,166,.6),transparent 65%)}
+.bg-glow.c{width:480px;height:480px;left:30%;bottom:-200px;background:radial-gradient(circle,rgba(255,107,53,.18),transparent 65%)}
+.bg-scrim{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 20%,transparent 50%,rgba(1,7,16,.86) 100%)}
+
+.wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:56px 22px 90px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ice-2);background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.26);padding:.5rem .9rem;border-radius:999px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ice);box-shadow:0 0 12px var(--ice)}
+h1{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;line-height:.98;font-size:clamp(2.2rem,5vw,3.6rem);color:var(--frost);margin:18px 0 6px;text-shadow:0 0 44px rgba(56,189,248,.35)}
+h1 em{font-style:normal;color:var(--ice)}
+.sub{font-family:var(--disp);font-weight:500;font-size:clamp(1.05rem,1.7vw,1.3rem);color:var(--frost);opacity:.82;max-width:560px;line-height:1.4;margin:0 0 40px}
+
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+
+/* ===== TICKET ===== */
+.ticket-col{position:sticky;top:30px}
+.ticket{position:relative;display:flex;border-radius:22px;overflow:hidden;
+  background:linear-gradient(145deg,#06243f 0%,#031526 55%,#02101d 100%);
+  border:1px solid rgba(125,211,252,.28);
+  box-shadow:0 30px 80px -24px rgba(0,0,0,.8),0 0 0 1px rgba(56,189,248,.12),0 0 64px -18px rgba(56,189,248,.5);
+  transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.ticket::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(70% 60% at 18% 0%,rgba(56,189,248,.22),transparent 60%),
+  radial-gradient(60% 50% at 100% 100%,rgba(255,107,53,.12),transparent 60%);pointer-events:none}
+.ticket-bolt{position:absolute;right:-8px;top:-10px;width:170px;opacity:.16;pointer-events:none}
+.t-main{position:relative;flex:1;padding:30px 28px 26px}
+.t-eye{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ice-2)}
+.t-eye .pt{color:#fff}
+.t-eye .bar{width:16px;height:1.5px;background:rgba(125,211,252,.6);display:inline-block}
+.t-word{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;line-height:.9;font-size:clamp(2.3rem,5.2vw,3.1rem);margin:14px 0 2px;transform:skewX(-7deg);
+  background:linear-gradient(100deg,var(--ice-2),#fff 42%,var(--ice) 60%,var(--ice-2));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(56,189,248,.5))}
+.t-sub{font-family:var(--disp);font-weight:600;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--o)}
+.t-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin:26px 0 22px}
+.t-meta .k{font-family:var(--disp);font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.t-meta .v{font-family:var(--disp);font-weight:600;font-size:.98rem;color:var(--frost);margin-top:3px;line-height:1.1}
+.t-holder{border-top:1px dashed rgba(125,211,252,.28);padding-top:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.t-holder .k{font-family:var(--disp);font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+#tName{font-family:var(--disp);font-weight:600;font-size:1.15rem;color:#fff;margin-top:4px;letter-spacing:.01em;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t-admits{text-align:right;flex-shrink:0}
+.t-admits .big{font-family:var(--disp);font-weight:700;font-size:2.4rem;line-height:.9;color:var(--ice);letter-spacing:-.02em}
+.t-admits .lbl{font-family:var(--disp);font-size:.58rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+/* stub */
+.t-stub{position:relative;width:118px;flex-shrink:0;background:linear-gradient(180deg,#02101d,#010b14);
+  border-left:2px dashed rgba(125,211,252,.4);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 10px}
+.t-stub::before,.t-stub::after{content:"";position:absolute;left:-10px;width:20px;height:20px;border-radius:50%;background:var(--near);box-shadow:inset 0 0 0 1px rgba(125,211,252,.2)}
+.t-stub::before{top:-10px}.t-stub::after{bottom:-10px}
+.stub-word{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--disp);font-weight:700;font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ice-2)}
+.barcode{display:flex;gap:2px;height:52px;align-items:stretch}
+.barcode i{display:block;width:2px;background:rgba(234,246,255,.8)}
+.barcode i:nth-child(odd){width:3px;opacity:.55}
+.barcode i:nth-child(3n){width:1px}
+.stub-price{font-family:var(--disp);font-weight:700;font-size:1rem;color:var(--frost)}
+.stub-price small{display:block;font-size:.52rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;font-weight:700;margin-top:2px}
+.ticket-note{text-align:center;font-size:.76rem;color:var(--muted);margin-top:16px}
+
+/* ===== PICKER ===== */
+.panel{background:rgba(4,14,26,.72);backdrop-filter:blur(14px);border:1px solid rgba(125,211,252,.18);border-radius:20px;padding:30px 28px}
+.panel h2{font-family:var(--disp);font-weight:600;font-size:1.5rem;color:#fff;margin:0 0 4px;letter-spacing:-.01em}
+.panel .note{font-size:.86rem;color:var(--ice);font-weight:700;margin:0 0 22px}
+.qrow{display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(2,10,18,.6);border:1.5px solid rgba(125,211,252,.2);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+.qlabel{font-family:var(--disp);font-weight:600;color:var(--frost);font-size:1rem}
+.qlabel small{display:block;font-size:.76rem;color:var(--muted);font-weight:500;margin-top:2px}
+.stepper{display:flex;align-items:center;gap:4px}
+.step{width:42px;height:42px;border-radius:12px;border:1.5px solid rgba(125,211,252,.3);background:rgba(56,189,248,.08);color:var(--ice-2);font-size:1.5rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.18s;font-family:var(--disp);line-height:1}
+.step:hover{background:rgba(56,189,248,.2);border-color:var(--ice)}
+.step:disabled{opacity:.3;cursor:not-allowed}
+#qty{width:48px;text-align:center;font-family:var(--disp);font-weight:700;font-size:1.5rem;color:#fff}
+.total{display:flex;align-items:baseline;justify-content:space-between;padding:16px 4px 20px;border-bottom:1px solid rgba(125,211,252,.14);margin-bottom:20px}
+.total .calc{font-family:var(--disp);color:var(--muted);font-size:.92rem}
+.total .amt{font-family:var(--disp);font-weight:700;font-size:2rem;color:var(--ice);letter-spacing:-.02em}
+label.fld{display:block;margin:0 0 14px;font-family:var(--disp);font-weight:600;font-size:.82rem;letter-spacing:.02em;color:var(--ice-2)}
+label.fld b{color:var(--o)}
+.fld input,.fld select{width:100%;margin-top:7px;padding:.85rem 1rem;font-family:var(--body);font-size:1rem;font-weight:500;color:var(--frost);background:rgba(2,10,18,.6);border:1.5px solid rgba(125,211,252,.2);border-radius:12px;outline:none;transition:.2s}
+.fld input:focus,.fld select:focus{border-color:var(--ice);background:rgba(2,10,18,.85);box-shadow:0 0 0 4px rgba(56,189,248,.14)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.74rem;color:var(--muted);line-height:1.45;margin:6px 0 18px}
+.consent input{margin-top:3px;flex-shrink:0}
+.consent a{color:var(--ice-2)}
+.cta{width:100%;border:none;border-radius:999px;cursor:pointer;font-family:var(--disp);font-weight:700;font-size:1.08rem;padding:1.05rem;color:#fff;
+  background:linear-gradient(100deg,var(--o),#ff8a5c);box-shadow:0 14px 34px -10px rgba(255,107,53,.6);transition:.22s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 20px 44px -10px rgba(255,107,53,.7)}
+.fine{text-align:center;font-size:.76rem;color:var(--muted);margin:12px 0 0}
+
+/* success / pay state (mock) */
+.pay{display:none;text-align:center;padding:8px 4px}
+.pay .mark{width:58px;height:58px;border-radius:50%;background:var(--ice);color:#03151f;display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:900;margin:0 auto 18px}
+.pay h2{margin:0 0 6px}
+.pay .big{font-family:var(--disp);font-weight:700;font-size:2.2rem;color:var(--ice);margin:10px 0 2px}
+.pay .big small{font-size:.9rem;color:var(--muted);font-weight:600}
+.pay .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 10px}
+.pay .pbtn{border-radius:14px;padding:1rem;font-family:var(--disp);font-weight:700;font-size:.98rem;cursor:pointer;border:1.5px solid rgba(125,211,252,.3)}
+.pay .pbtn.primary{background:linear-gradient(100deg,var(--o),#ff8a5c);color:#fff;border:none}
+.pay .pbtn.ghost{background:rgba(56,189,248,.08);color:var(--ice-2)}
+.pay .seq{text-align:left;background:rgba(2,10,18,.5);border:1px solid rgba(125,211,252,.16);border-radius:14px;padding:16px 18px;margin-top:20px}
+.pay .seq h4{font-family:var(--disp);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.pay .seq li{font-size:.86rem;color:var(--txt);margin:0 0 7px;line-height:1.35}
+.pay .seq b{color:var(--frost)}
+.mocktag{display:inline-block;font-family:var(--disp);font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ffd7a6;background:rgba(255,107,53,.12);border:1px solid rgba(255,107,53,.4);border-radius:999px;padding:.3rem .7rem;margin-top:16px}
+
+@media(max-width:860px){
+  .grid{grid-template-columns:1fr;gap:30px}
+  .ticket-col{position:static}
+  .t-word{font-size:2.5rem}
+}
+@media(max-width:420px){
+  .t-stub{width:92px}
+  .t-meta{grid-template-columns:1fr 1fr}
+  .pay .row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="bg"><div class="bg-img"></div><div class="bg-glow a"></div><div class="bg-glow b"></div><div class="bg-glow c"></div><div class="bg-scrim"></div></div>
+
+<div class="wrap">
+  <span class="eyebrow"><span class="dot"></span>ProyTech × Wichita Thunder · Suite Night</span>
+  <h1>Grab your <em>seats.</em></h1>
+  <p class="sub">Pick how many you need and watch your ticket build. Reserve, pay in one tap, and you're in the suite January 16.</p>
+
+  <div class="grid">
+    <!-- TICKET -->
+    <div class="ticket-col">
+      <div class="ticket" id="ticket">
+        <svg class="ticket-bolt" viewBox="0 0 44 64" aria-hidden="true"><path d="M27 0 L4 36 H20 L14 64 L40 24 H24 Z" fill="#7DD3FC"/></svg>
+        <div class="t-main">
+          <div class="t-eye"><span class="pt">PROYTECH</span><span class="bar"></span><span>WICHITA THUNDER</span></div>
+          <div class="t-word">SUITE NIGHT</div>
+          <div class="t-sub">The Suite · Center Ice</div>
+          <div class="t-meta">
+            <div><div class="k">Venue</div><div class="v">INTRUST Bank Arena</div></div>
+            <div><div class="k">Date</div><div class="v">Sat · Jan 16, 2027</div></div>
+            <div><div class="k">Puck Drop</div><div class="v">6:05 PM</div></div>
+            <div><div class="k">Matchup</div><div class="v">vs NM Goatheads</div></div>
+          </div>
+          <div class="t-holder">
+            <div><div class="k">Ticket Holder</div><div id="tName">YOUR NAME</div></div>
+            <div class="t-admits"><div class="big" id="tAdmits">1</div><div class="lbl">Admits</div></div>
+          </div>
+        </div>
+        <div class="t-stub">
+          <div class="stub-word">Suite Night</div>
+          <div class="barcode" aria-hidden="true"></div>
+          <div class="stub-price">$50<small>per seat</small></div>
+        </div>
+      </div>
+      <p class="ticket-note">Your live ticket. It updates as you pick.</p>
+    </div>
+
+    <!-- PICKER -->
+    <div class="panel">
+      <div id="formWrap">
+        <h2>Reserve your seats</h2>
+        <p class="note">$50 a seat · pay right after you reserve</p>
+
+        <div class="qrow">
+          <div class="qlabel">How many seats?<small>Bring your team</small></div>
+          <div class="stepper">
+            <button class="step" id="minus" aria-label="Fewer seats">&minus;</button>
+            <span id="qty">1</span>
+            <button class="step" id="plus" aria-label="More seats">+</button>
+          </div>
+        </div>
+        <div class="total"><span class="calc" id="calc">$50 × 1 seat</span><span class="amt" id="amt">$50</span></div>
+
+        <label class="fld">Full name <b>*</b><input id="fName" placeholder="Jordan Reyes" autocomplete="name"></label>
+        <div class="two">
+          <label class="fld">Email <b>*</b><input type="email" placeholder="you@email.com" autocomplete="email"></label>
+          <label class="fld">Phone <b>*</b><input type="tel" placeholder="316.555.0134" autocomplete="tel"></label>
+        </div>
+        <div class="two">
+          <label class="fld">Business<input placeholder="Your company"></label>
+          <label class="fld">What do you do? <b>*</b>
+            <select><option value="">Pick one</option><option>Business owner</option><option>Executive / Leadership</option><option>Realtor</option><option>Lender / Finance</option><option>Other</option></select>
+          </label>
+        </div>
+        <label class="consent"><input type="checkbox" id="consent"> <span>I agree to receive text messages from ProyTech at the number provided, including my ticket, reminders, and event details. Consent is not a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.</span></label>
+        <button class="cta" id="cta">Reserve &amp; pay →</button>
+        <p class="fine">You'll see your total before anything is charged.</p>
+      </div>
+
+      <!-- MOCK pay/success state -->
+      <div class="pay" id="payWrap">
+        <div class="mark">✓</div>
+        <h2>You're in, <span id="payName">friend</span>.</h2>
+        <p style="color:var(--muted);margin:.2rem 0 0">Here's your invoice for <span id="paySeats">1 seat</span>:</p>
+        <div class="big" id="payAmt">$50<small> · Suite Night Jan 16</small></div>
+        <div class="row">
+          <button class="pbtn primary">Pay now (card / Apple Pay)</button>
+          <button class="pbtn ghost">Text me the link</button>
+        </div>
+        <div class="seq">
+          <h4>Then we take it from here</h4>
+          <ul style="margin:0;padding-left:1.1rem">
+            <li><b>Right now:</b> a thank-you text and your ticket.</li>
+            <li><b>1 week out:</b> a reminder it's coming up.</li>
+            <li><b>3 days out:</b> arrival + parking instructions.</li>
+            <li><b>Day of:</b> see-you-tonight with the suite details.</li>
+          </ul>
+        </div>
+        <span class="mocktag">Preview · payment + texts wired in phase 2</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var PRICE=50, MAX=10, MIN=1, qty=1;
+  var qEl=document.getElementById('qty'), calc=document.getElementById('calc'), amt=document.getElementById('amt');
+  var tAdmits=document.getElementById('tAdmits'), tName=document.getElementById('tName'), fName=document.getElementById('fName');
+  var minus=document.getElementById('minus'), plus=document.getElementById('plus'), ticket=document.getElementById('ticket');
+  function money(n){return '$'+n.toLocaleString('en-US');}
+  function render(){
+    qEl.textContent=qty; tAdmits.textContent=qty;
+    calc.textContent='$'+PRICE+' × '+qty+' seat'+(qty>1?'s':'');
+    amt.textContent=money(PRICE*qty);
+    minus.disabled=qty<=MIN; plus.disabled=qty>=MAX;
+    ticket.style.transform='translateY(-3px)'; setTimeout(function(){ticket.style.transform='';},160);
+  }
+  minus.addEventListener('click',function(){if(qty>MIN){qty--;render();}});
+  plus.addEventListener('click',function(){if(qty<MAX){qty++;render();}});
+  fName.addEventListener('input',function(){
+    var v=fName.value.trim(); tName.textContent=v?v.toUpperCase():'YOUR NAME';
+  });
+  // barcode
+  var bc=document.querySelector('.barcode'); if(bc){var s='';for(var i=0;i<26;i++)s+='<i></i>';bc.innerHTML=s;}
+  // mock submit
+  document.getElementById('cta').addEventListener('click',function(){
+    var nm=fName.value.trim();
+    document.getElementById('payName').textContent=nm?nm.split(' ')[0]:'friend';
+    document.getElementById('paySeats').textContent=qty+' seat'+(qty>1?'s':'');
+    document.getElementById('payAmt').innerHTML=money(PRICE*qty)+'<small> · Suite Night Jan 16</small>';
+    document.getElementById('formWrap').style.display='none';
+    document.getElementById('payWrap').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  render();
+})();
+</script>
+</body>
+</html>
