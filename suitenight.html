@@ -789,7 +789,7 @@ document.getElementById('reserveForm').addEventListener('submit',function(e){
   var name=f.name.value.trim(),email=f.email.value.trim(),phone=f.phone.value.trim(),role=f.role.value;
   if(!name||!email||!phone||!role){err.textContent='Name, email, phone and role are required.';err.style.display='block';return;}
   var btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Holding your seat...';
-  var payload={name:name,email:email,phone:phone,business:f.business.value.trim(),role:role,seats:f.seats.value,note:f.note.value.trim(),source:'thunderjan16',submittedAt:new Date().toISOString()};
+  var payload={name:name,email:email,phone:phone,business:f.business.value.trim(),role:role,seats:f.seats.value,note:f.note.value.trim(),source:'thunderjan16',tab:'ThunderJan16',submittedAt:new Date().toISOString()};
   if(APPS_SCRIPT_URL&&APPS_SCRIPT_URL.indexOf('PASTE_')!==0){
     fetch(APPS_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).catch(function(){});
   }
