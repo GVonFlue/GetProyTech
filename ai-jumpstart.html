@@ -116,6 +116,63 @@
   .aj-final .aj-cta{justify-content:center}
   .aj-note{color:#8f8f8f;font-size:.82rem;margin-top:18px}
   .aj-note a{color:#bdbdbd;text-decoration:underline}
+
+  /* ===== immersion: animated background, entrance, scroll-reveal, marquee ===== */
+  /* drifting glow behind the hero */
+  .aj-hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:140%;z-index:0;pointer-events:none;
+    background:radial-gradient(600px 380px at 20% 30%,rgba(255,90,31,.22),transparent 60%),radial-gradient(520px 340px at 85% 60%,rgba(255,212,0,.14),transparent 60%);
+    animation:ajDrift 16s ease-in-out infinite alternate}
+  @keyframes ajDrift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(0,-26px,0) scale(1.06)}}
+  /* faint moving scanline grid for depth */
+  .aj-hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 60px);
+    -webkit-mask:linear-gradient(180deg,#000,transparent 85%);mask:linear-gradient(180deg,#000,transparent 85%);
+    animation:ajSlideGrid 18s linear infinite}
+  @keyframes ajSlideGrid{from{background-position:0 0}to{background-position:60px 0}}
+
+  /* hero entrance: stagger the children up */
+  .aj-hero .wrap > *{animation:ajUp .7s both cubic-bezier(.2,.7,.2,1)}
+  .aj-hero .wrap > :nth-child(1){animation-delay:.05s}
+  .aj-hero .wrap > :nth-child(2){animation-delay:.14s}
+  .aj-hero .wrap > :nth-child(3){animation-delay:.22s}
+  .aj-hero .wrap > :nth-child(4){animation-delay:.30s}
+  .aj-hero .wrap > :nth-child(5){animation-delay:.40s}
+  .aj-hero .wrap > :nth-child(6){animation-delay:.52s}
+  .aj-hero .bubble{animation:ajPop .5s both cubic-bezier(.2,1.4,.4,1)}
+  .aj-hero .bubble.b1{animation-delay:.5s}.aj-hero .bubble.b2{animation-delay:.64s}.aj-hero .bubble.b3{animation-delay:.78s}
+  @keyframes ajUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes ajPop{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+
+  /* scroll-reveal (only when JS is on, so no-JS still shows everything) */
+  .aj.js-anim .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .aj.js-anim .reveal.in{opacity:1;transform:none}
+
+  /* scrolling marquee banner */
+  .aj-marquee{overflow:hidden;background:var(--yellow);color:#111;transform:rotate(-2.4deg);margin:46px 0 0;padding:16px 0;box-shadow:0 10px 40px rgba(0,0,0,.45);position:relative;z-index:2}
+  .aj-marquee .track{display:inline-flex;flex-wrap:nowrap;white-space:nowrap;will-change:transform;animation:ajMarquee 24s linear infinite}
+  .aj-marquee:hover .track{animation-play-state:paused}
+  .aj-marquee .track span{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(1.5rem,4vw,2.6rem);letter-spacing:.01em;padding:0 .35em;display:inline-flex;align-items:center}
+  .aj-marquee .track .dot{color:var(--orange)}
+  @keyframes ajMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .aj-marquee.rev{transform:rotate(2.4deg);margin:0 0 0}
+  .aj-marquee.rev .track{animation-direction:reverse;animation-duration:28s}
+
+  /* living accents */
+  .aj-datebadge{animation:ajPulse 2.6s ease-in-out infinite}
+  @keyframes ajPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,90,31,.45)}50%{box-shadow:0 0 0 14px rgba(255,90,31,0)}}
+  .spk{transition:transform .2s ease,border-color .2s ease,box-shadow .25s ease}
+  .spk:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .spk.me:hover{box-shadow:0 14px 34px rgba(255,90,31,.25)}
+  .aj-sched .r{transition:background .2s ease}
+  .aj-sched .r:hover{background:rgba(255,212,0,.07)}
+  .btn-grab,.btn-text{will-change:transform}
+
+  @media (prefers-reduced-motion: reduce){
+    .aj-hero::before,.aj-hero::after,.aj-datebadge{animation:none}
+    .aj-hero .wrap > *,.aj-hero .bubble{animation:none;opacity:1;transform:none}
+    .aj-marquee .track{animation:none}
+    .aj.js-anim .reveal{opacity:1;transform:none;transition:none}
+  }
 </style>
 <script type="module" src="/js/analytics.js"></script>
 </head>
@@ -162,8 +219,10 @@
     </div>
   </section>
 
-  <!-- SLANTED BANNER -->
-  <div class="aj-banner"><div class="inner disp">Don't start 2027 behind.</div></div>
+  <!-- SCROLLING MARQUEE BANNER -->
+  <div class="aj-marquee" aria-label="Don't start 2027 behind"><div class="track">
+    <span>Don't start 2027 behind</span><span class="dot">&#9670;</span><span>AI Jumpstart</span><span class="dot">&#9670;</span><span>Sat Jan 2 &middot; 2027</span><span class="dot">&#9670;</span><span>HuB on Lewis</span><span class="dot">&#9670;</span><span>$88 &middot; lunch included</span><span class="dot">&#9670;</span><span>Don't start 2027 behind</span><span class="dot">&#9670;</span><span>AI Jumpstart</span><span class="dot">&#9670;</span><span>Sat Jan 2 &middot; 2027</span><span class="dot">&#9670;</span><span>HuB on Lewis</span><span class="dot">&#9670;</span><span>$88 &middot; lunch included</span><span class="dot">&#9670;</span>
+  </div></div>
 
   <!-- FACTS STRIP -->
   <div class="aj-facts">
@@ -252,6 +311,11 @@
     </div>
   </section>
 
+  <!-- SECOND MARQUEE -->
+  <div class="aj-marquee rev" aria-hidden="true"><div class="track">
+    <span>Grab your seat</span><span class="dot">&#9670;</span><span>$88</span><span class="dot">&#9670;</span><span>From experimentation to execution</span><span class="dot">&#9670;</span><span>Wichita &middot; One day &middot; Hands-on</span><span class="dot">&#9670;</span><span>Grab your seat</span><span class="dot">&#9670;</span><span>$88</span><span class="dot">&#9670;</span><span>From experimentation to execution</span><span class="dot">&#9670;</span><span>Wichita &middot; One day &middot; Hands-on</span><span class="dot">&#9670;</span>
+  </div></div>
+
   <!-- FINAL CTA -->
   <section class="aj-final">
     <div class="wrap">
@@ -281,6 +345,21 @@
   </div>
 </footer>
 <div class="mcta"><a class="btn btn-o" href="https://buy.stripe.com/28E9AV1NR5vc4uAdXd1Fe0b" target="_blank" rel="noopener">Grab your AI Jumpstart seat · $88</a></div>
+<script>
+(function(){
+  var main=document.querySelector('main.aj'); if(!main) return;
+  main.classList.add('js-anim');
+  var sel='.aj-sec .aj-kick, .aj-sec > .wrap > h2, .card2, .spk, .aj-sched, .aj-loc, .aj-final h2, .aj-final .price, .aj-final .aj-cta';
+  var els=[].slice.call(main.querySelectorAll(sel));
+  els.forEach(function(el){el.classList.add('reveal');});
+  ['.aj-speakers .spk','.aj-for .card2'].forEach(function(s){
+    [].slice.call(main.querySelectorAll(s)).forEach(function(el,i){el.setAttribute('data-d', i%4);});
+  });
+  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(ents){ents.forEach(function(e){if(e.isIntersecting){var el=e.target;el.style.transitionDelay=((+el.getAttribute('data-d')||0)*70)+'ms';el.classList.add('in');io.unobserve(el);}});},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
 <script src="/js/pt-site.js?v=3"></script>
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6ae7f2cb03d93fc5217b9946" data-source="WEB_USER"></script>
 </body>
