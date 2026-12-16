@@ -1058,6 +1058,10 @@ document.getElementById('reserveForm').addEventListener('submit',function(e){
     if(!business||!contact||!email||!phone){err.textContent='Business, name, email and mobile are required.';err.style.display='block';return;}
     var consent=!!(document.getElementById('sponsorConsent')&&document.getElementById('sponsorConsent').checked);
     var btn=document.getElementById('sponsorSubmit');btn.disabled=true;btn.textContent='Setting up...';
+    /* sheet copy (same Apps Script as seats, sponsor tab). The CRM event is the
+       record; this keeps the Google Sheet mirror complete. Fire-and-forget. */
+    var spPayload={business:business,contact:contact,email:email,phone:phone,extraSeats:ex,consent:consent,source:'thunderjan16',tab:'ThunderJan16Sponsors',submittedAt:new Date().toISOString()};
+    if(APPS_SCRIPT_URL&&APPS_SCRIPT_URL.indexOf('PASTE_')!==0){fetch(APPS_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(spPayload)}).catch(function(){});}
     fetch(SN_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'sponsor',event:SN_EVENT,business:business,name:contact,email:email,phone:phone,extraSeats:ex,consent:consent,fax:(f.fax?f.fax.value:'')})})
       .then(function(r){return r.json();}).then(function(d){
         if(!d||!d.ok){ if(d&&d.reason==='sponsors_closed'){sponsorsClosed();return;} throw new Error('fail'); }
