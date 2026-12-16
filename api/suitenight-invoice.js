@@ -81,6 +81,10 @@ export default async function handler(req, res) {
   }
   const locationId = process.env.SQUARE_LOCATION_ID || 'LN9B97JQRBGT6';
   const priceCents = parseInt(process.env.SEAT_PRICE_CENTS || '5000', 10) || 5000;
+  // 3.3% card-processing service charge, added as its own line so the invoice
+  // total equals what the page shows (seat price + fee), no surprise at checkout.
+  const servicePct = parseFloat(process.env.SEAT_SERVICE_PCT || '0.033') || 0.033;
+  const feePerSeat = Math.round(priceCents * servicePct);
 
   const name = S(b.name, 120);
   const email = S(b.email, 160).toLowerCase();
@@ -117,13 +121,17 @@ export default async function handler(req, res) {
     if (!cust.ok || !cust.j?.customer?.id) throw new Error('customer ' + cust.status);
     const customerId = cust.j.customer.id;
 
-    // 2) order ($50 x seats, flat — matches the page)
+    // 2) order: seats at $50 + a 3.3% service-charge line, so the invoice total
+    // matches the total the page shows.
     const order = await sq('/v2/orders', token, {
       idempotency_key: `sn-order-${rnd}`,
       order: {
         location_id: locationId,
         customer_id: customerId,
-        line_items: [{ name: EVENT.lineItem, quantity: String(seats), base_price_money: { amount: priceCents, currency: 'USD' } }],
+        line_items: [
+          { name: EVENT.lineItem, quantity: String(seats), base_price_money: { amount: priceCents, currency: 'USD' } },
+          { name: `Service charge (${(servicePct * 100).toFixed(1)}%)`, quantity: String(seats), base_price_money: { amount: feePerSeat, currency: 'USD' } },
+        ],
       },
     });
     if (!order.ok || !order.j?.order?.id) throw new Error('order ' + order.status);

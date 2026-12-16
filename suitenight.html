@@ -648,7 +648,7 @@ body{background:#010710}
           <div id="formWrap">
             <form id="reserveForm" novalidate>
               <h3 class="sn2-fh">Reserve your seats</h3>
-              <p class="tn-form-note">$50 a seat &middot; I text you to confirm and send your payment link</p>
+              <p class="tn-form-note">$50 a seat + 3.3% service charge &middot; your total is shown before you pay</p>
               <div class="sn2-qrow">
                 <div class="sn2-qlabel">How many seats?<small>Bring your team</small></div>
                 <div class="sn2-stepper">
@@ -657,7 +657,11 @@ body{background:#010710}
                   <button type="button" class="sn2-step" id="sn2Plus" aria-label="More seats">+</button>
                 </div>
               </div>
-              <div class="sn2-total"><span class="calc" id="sn2Calc">$50 &times; 1 seat</span><span class="amt" id="sn2Amt">$50</span></div>
+              <div class="sn2-total">
+                <div class="sn2-line"><span id="sn2Calc">$50 &times; 1 seat</span><span id="sn2Sub">$50</span></div>
+                <div class="sn2-line sn2-line-sm"><span>Service charge (3.3%)</span><span id="sn2Fee">$1.65</span></div>
+                <div class="sn2-line sn2-line-total"><span>Total</span><span class="amt" id="sn2Amt">$51.65</span></div>
+              </div>
               <input type="hidden" name="seats" id="sn2Seats" value="1 seat">
               <label class="sn2-fld">Full name <b>*</b><input name="name" placeholder="Jordan Reyes" autocomplete="name"></label>
               <div class="sn2-two">
@@ -727,8 +731,8 @@ body{background:#010710}
       <h2 class="tn-h2 tn-reveal">The honest answers.</h2>
       <div class="tn-faq-list tn-reveal" id="faqList">
         <div class="tn-faq-row tn-faq-open"><button class="tn-faq-q" onclick="toggleFaq(this)"><span>What is this, exactly?</span><i class="tn-faq-plus"></i></button><div class="tn-faq-a"><p>Suite Night is a private-suite networking night at a Wichita game. This one is Thunder hockey on January 16, 2027, against the New Mexico Goatheads. A small, curated room of business owners and leaders, catered, with the game from the suite.</p></div></div>
-        <div class="tn-faq-row"><button class="tn-faq-q" onclick="toggleFaq(this)"><span>What does a seat cost?</span><i class="tn-faq-plus"></i></button><div class="tn-faq-a"><p>A seat in the suite is $50. That covers your spot for the whole night, the suite, the catered food, and the game. You will see the exact amount before you submit anything.</p></div></div>
-        <div class="tn-faq-row"><button class="tn-faq-q" onclick="toggleFaq(this)"><span>Do I pay on this page?</span><i class="tn-faq-plus"></i></button><div class="tn-faq-a"><p>No. You reserve here, I text you to confirm your seat and send a simple payment link. The seat locks once payment is in. That is the only reason payment exists, so everyone who says yes actually shows up.</p></div></div>
+        <div class="tn-faq-row"><button class="tn-faq-q" onclick="toggleFaq(this)"><span>What does a seat cost?</span><i class="tn-faq-plus"></i></button><div class="tn-faq-a"><p>A seat in the suite is $50, plus a 3.3% card-processing service charge (so $51.65 a seat). Your exact total is shown before you pay, and the invoice matches it to the penny.</p></div></div>
+        <div class="tn-faq-row"><button class="tn-faq-q" onclick="toggleFaq(this)"><span>Do I pay on this page?</span><i class="tn-faq-plus"></i></button><div class="tn-faq-a"><p>You can. The moment you reserve, your Square invoice is ready, so you can pay right there by card or Apple Pay. We also email the invoice and can text you the link to pay later. Your seat locks once payment is in, so everyone who says yes actually shows up.</p></div></div>
         <div class="tn-faq-row"><button class="tn-faq-q" onclick="toggleFaq(this)"><span>Who is in the room?</span><i class="tn-faq-plus"></i></button><div class="tn-faq-a"><p>Wichita business owners, executives, and a few of the people who quietly move this city. It is curated on purpose and kept small.</p></div></div>
         <div class="tn-faq-row"><button class="tn-faq-q" onclick="toggleFaq(this)"><span>When is it?</span><i class="tn-faq-plus"></i></button><div class="tn-faq-a"><p>January 16, 2027 at INTRUST Bank Arena. Puck drops at 6:05 PM. Plan to arrive a little before for the room and the food.</p></div></div>
         <div class="tn-faq-row"><button class="tn-faq-q" onclick="toggleFaq(this)"><span>Can I bring my team?</span><i class="tn-faq-plus"></i></button><div class="tn-faq-a"><p>Absolutely. Grab multiple seats when you reserve. Bringing a few key people to a room like this is one of the better moves you can make.</p></div></div>
@@ -903,9 +907,14 @@ document.getElementById('reserveForm').addEventListener('submit',function(e){
 .sn2-step:hover{background:rgba(56,189,248,.2);border-color:var(--ice)}
 .sn2-step:disabled{opacity:.3;cursor:not-allowed}
 #sn2Qty{width:48px;text-align:center;font-family:var(--disp);font-weight:700;font-size:1.5rem;color:#fff}
-.sn2-total{display:flex;align-items:baseline;justify-content:space-between;padding:16px 4px 20px;border-bottom:1px solid rgba(125,211,252,.14);margin-bottom:20px}
-.sn2-total .calc{font-family:var(--disp);color:var(--muted,#8aa2b6);font-size:.92rem}
-.sn2-total .amt{font-family:var(--disp);font-weight:700;font-size:2rem;color:var(--ice);letter-spacing:-.02em}
+.sn2-total{padding:14px 4px 18px;border-bottom:1px solid rgba(125,211,252,.14);margin-bottom:20px}
+.sn2-line{display:flex;align-items:baseline;justify-content:space-between;font-family:var(--disp);margin-top:8px}
+.sn2-line>span:first-child{color:var(--muted,#8aa2b6);font-size:.92rem}
+.sn2-line>span:last-child{color:var(--frost);font-weight:600}
+.sn2-line-sm>span{font-size:.84rem}
+.sn2-line-total{margin-top:12px;padding-top:12px;border-top:1px solid rgba(125,211,252,.1)}
+.sn2-line-total>span:first-child{color:var(--frost);font-size:1rem;font-weight:600}
+.sn2-total .amt{font-family:var(--disp);font-weight:700;font-size:1.9rem;color:var(--ice);letter-spacing:-.02em}
 .sn2-fld{display:block;margin:0 0 14px;font-family:var(--disp);font-weight:600;font-size:.82rem;letter-spacing:.02em;color:var(--ice-2)}
 .sn2-fld b{color:var(--o)}
 .sn2-fld input,.sn2-fld select{width:100%;margin-top:7px;padding:.85rem 1rem;font-family:var(--body);font-size:1rem;font-weight:500;color:var(--frost);background:rgba(2,10,18,.6);border:1.5px solid rgba(125,211,252,.2);border-radius:12px;outline:none;transition:.2s}
@@ -926,17 +935,21 @@ document.getElementById('reserveForm').addEventListener('submit',function(e){
 <script>
 /* sn2 ticket picker: stepper -> hidden seats input + live ticket */
 (function(){
-  var PRICE=50,MAX=10,MIN=1,qty=1;
+  var PRICE_C=5000,FEE_C=165,MAX=10,MIN=1,qty=1;
   var q=document.getElementById('sn2Qty'),calc=document.getElementById('sn2Calc'),amt=document.getElementById('sn2Amt'),
+      sub=document.getElementById('sn2Sub'),fee=document.getElementById('sn2Fee'),
       admits=document.getElementById('sn2Admits'),seats=document.getElementById('sn2Seats'),
       minus=document.getElementById('sn2Minus'),plus=document.getElementById('sn2Plus'),tk=document.getElementById('sn2Ticket');
   if(!q)return;
-  function money(n){return '$'+n.toLocaleString('en-US');}
+  function fmt(c){var d=c/100;return '$'+d.toLocaleString('en-US',{minimumFractionDigits:(c%100?2:0),maximumFractionDigits:2});}
   function render(){
     q.textContent=qty; if(admits)admits.textContent=qty;
     if(seats)seats.value=qty+' seat'+(qty>1?'s':'');
-    if(calc)calc.textContent='$'+PRICE+' × '+qty+' seat'+(qty>1?'s':'');
-    if(amt)amt.textContent=money(PRICE*qty);
+    var s=PRICE_C*qty, fe=FEE_C*qty, tot=s+fe;
+    if(calc)calc.textContent='$'+(PRICE_C/100)+' × '+qty+' seat'+(qty>1?'s':'');
+    if(sub)sub.textContent=fmt(s);
+    if(fee)fee.textContent=fmt(fe);
+    if(amt)amt.textContent=fmt(tot);
     if(minus)minus.disabled=qty<=MIN; if(plus)plus.disabled=qty>=MAX;
     if(tk){tk.style.transform='translateY(-3px)';setTimeout(function(){tk.style.transform='';},160);}
   }
