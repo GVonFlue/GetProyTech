@@ -612,40 +612,69 @@ body{background:#010710}
   <!-- RESERVE -->
   <section class="tn-reserve" id="reserve">
     <div class="tn-wrap"><div class="tn-slab">
-      <div class="tn-reserve-grid">
-        <div class="tn-reserve-copy tn-reveal">
-          <span class="tn-kicker tn-kicker-ice">Reserve your seat</span>
-          <h2 class="tn-h2 tn-h2-light">Claim your spot in the suite.</h2>
-          <p>Suite Night is <strong>Saturday, January 16</strong> at INTRUST Bank Arena. 25 seats, one night, a curated room of Wichita business owners. Reserve below and I'll text you to confirm.</p>
-          <p class="tn-small">Questions first? Text me at 901.335.3905.</p>
-          <div class="tn-badge-row"><span>25 seats</span><i>&rarr;</i><span>One night</span><i>&rarr;</i><span>Sat · Jan 16</span></div>
+      <div class="sn2-head tn-reveal">
+        <span class="tn-kicker tn-kicker-ice">Reserve your seats</span>
+        <h2 class="tn-h2 tn-h2-light">Grab your spot in the suite.</h2>
+        <p class="tn-small">Pick how many you need and watch your ticket build. Questions first? Text me at 901.335.3905.</p>
+      </div>
+      <div class="sn2-grid">
+        <div class="sn2-ticket-col tn-reveal">
+          <div class="sn2-ticket" id="sn2Ticket">
+            <svg class="sn2-tbolt" viewBox="0 0 44 64" aria-hidden="true"><path d="M27 0 L4 36 H20 L14 64 L40 24 H24 Z" fill="#7DD3FC"/></svg>
+            <div class="sn2-tmain">
+              <div class="sn2-teye"><span class="pt">PROYTECH</span><span class="bar"></span><span>WICHITA THUNDER</span></div>
+              <div class="sn2-tword">SUITE NIGHT</div>
+              <div class="sn2-tsub">The Suite &middot; Center Ice</div>
+              <div class="sn2-tmeta">
+                <div><div class="k">Venue</div><div class="v">INTRUST Bank Arena</div></div>
+                <div><div class="k">Date</div><div class="v">Sat &middot; Jan 16, 2027</div></div>
+                <div><div class="k">Puck Drop</div><div class="v">6:05 PM</div></div>
+                <div><div class="k">Matchup</div><div class="v">vs NM Goatheads</div></div>
+              </div>
+              <div class="sn2-tholder">
+                <div><div class="k">Ticket Holder</div><div id="sn2Name">YOUR NAME</div></div>
+                <div class="sn2-tadmits"><div class="big" id="sn2Admits">1</div><div class="lbl">Admits</div></div>
+              </div>
+            </div>
+            <div class="sn2-tstub">
+              <div class="sn2-stubword">Suite Night</div>
+              <div class="sn2-barcode" aria-hidden="true"></div>
+              <div class="sn2-stubprice">$50<small>per seat</small></div>
+            </div>
+          </div>
+          <p class="sn2-ticketnote">Your live ticket. It updates as you pick.</p>
         </div>
-        <div class="tn-form-card tn-reveal">
+        <div class="sn2-panel tn-reveal">
           <div id="formWrap">
             <form id="reserveForm" novalidate>
-              <h3>Reserve your seat</h3>
-              <p class="tn-form-note">$50 a seat &middot; payment comes by text</p>
-              <label>Full name <b>*</b><input name="name" placeholder="Jordan Reyes"></label>
-              <label>Email <b>*</b><input name="email" type="email" placeholder="you@email.com"></label>
-              <label>Phone <b>*</b><input name="phone" type="tel" placeholder="316.555.0134"><small>This is how I confirm your seat.</small></label>
-              <label>Business<input name="business" placeholder="Your company"></label>
-              <label>What do you do? <b>*</b>
-                <select name="role">
-                  <option value="">Pick one</option>
-                  <option>Business owner</option><option>Executive / Leadership</option><option>Realtor</option><option>Lender / Finance</option><option>Other</option>
-                </select>
-              </label>
-              <label>How many seats?
-                <select name="seats">
-                  <option value="">Pick one</option>
-                  <option>1 seat</option><option>2 seats</option><option>3 seats</option><option>4+ (I'll bring a group)</option>
-                </select>
-              </label>
-              <label>Anything I should know?<input name="note" placeholder="Optional"></label>
+              <h3 class="sn2-fh">Reserve your seats</h3>
+              <p class="tn-form-note">$50 a seat &middot; I text you to confirm and send your payment link</p>
+              <div class="sn2-qrow">
+                <div class="sn2-qlabel">How many seats?<small>Bring your team</small></div>
+                <div class="sn2-stepper">
+                  <button type="button" class="sn2-step" id="sn2Minus" aria-label="Fewer seats">&minus;</button>
+                  <span id="sn2Qty">1</span>
+                  <button type="button" class="sn2-step" id="sn2Plus" aria-label="More seats">+</button>
+                </div>
+              </div>
+              <div class="sn2-total"><span class="calc" id="sn2Calc">$50 &times; 1 seat</span><span class="amt" id="sn2Amt">$50</span></div>
+              <input type="hidden" name="seats" id="sn2Seats" value="1 seat">
+              <label class="sn2-fld">Full name <b>*</b><input name="name" placeholder="Jordan Reyes" autocomplete="name"></label>
+              <div class="sn2-two">
+                <label class="sn2-fld">Email <b>*</b><input name="email" type="email" placeholder="you@email.com" autocomplete="email"></label>
+                <label class="sn2-fld">Phone <b>*</b><input name="phone" type="tel" placeholder="316.555.0134" autocomplete="tel"></label>
+              </div>
+              <div class="sn2-two">
+                <label class="sn2-fld">Business<input name="business" placeholder="Your company"></label>
+                <label class="sn2-fld">What do you do? <b>*</b>
+                  <select name="role"><option value="">Pick one</option><option>Business owner</option><option>Executive / Leadership</option><option>Realtor</option><option>Lender / Finance</option><option>Other</option></select>
+                </label>
+              </div>
+              <label class="sn2-fld">Anything I should know?<input name="note" placeholder="Optional"></label>
               <div id="formErr" class="tn-err" style="display:none"></div>
               <div class="sms-consent-wrap"><label><input type="checkbox" class="js-sms-consent" required> <span>I agree to receive text messages from ProyTech at the number provided, including replies to my inquiry, appointment reminders, follow ups, and occasional offers. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener">Terms</a>.</span></label><p class="sms-consent-msg" hidden>Please check the box to agree to texts before continuing.</p></div>
-              <button class="tn-btn tn-btn-orange tn-btn-block" type="submit" id="submitBtn" data-consent-gate>Reserve my seat</button>
-              <p class="tn-fine">Reserving doesn't charge you. I text to confirm first.</p>
+              <button class="tn-btn tn-btn-orange tn-btn-block" type="submit" id="submitBtn" data-consent-gate>Reserve my seats</button>
+              <p class="tn-fine">Reserving doesn't charge you. I text to confirm and send your payment link.</p>
             </form>
           </div>
           <div id="successWrap" class="tn-success" style="display:none">
@@ -653,8 +682,8 @@ body{background:#010710}
             <h3 id="successName">You're on the list.</h3>
             <p>Here's what's next:</p>
             <ol>
-              <li><strong>I'll text you</strong> to confirm your seat and send a simple payment link.</li>
-              <li><strong>Your seat locks</strong> once payment is in.</li>
+              <li><strong>I'll text you</strong> to confirm your seats and send a simple payment link.</li>
+              <li><strong>Your seats lock</strong> once payment is in.</li>
               <li><strong>Show up Jan 16</strong> and enjoy the suite.</li>
             </ol>
             <p class="tn-small">Didn't get a text? Reach me at 901.335.3905.</p>
@@ -802,7 +831,7 @@ document.getElementById('reserveForm').addEventListener('submit',function(e){
     s.scrollIntoView({behavior:'smooth',block:'center'});
   }).catch(function(){
     err.textContent="That didn't go through. Text me at 901.335.3905 and I'll hold the seat.";err.style.display='block';
-    btn.disabled=false;btn.textContent='Reserve my seat';
+    btn.disabled=false;btn.textContent='Reserve my seats';
   });
 });
 </script>
@@ -821,6 +850,59 @@ document.getElementById('reserveForm').addEventListener('submit',function(e){
 .sms-consent-wrap.sms-consent-err label{color:#e0533b;opacity:1}
 .sms-consent-wrap.sms-consent-err input{outline:2px solid #e0533b;outline-offset:2px}
 .sms-consent-msg{color:#e0533b;font-size:12px;margin:6px 0 0 25px}
+/* ===== sn2 ticket experience ===== */
+.sn2-head{max-width:620px;margin:0 0 36px}
+.sn2-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+.sn2-ticket-col{position:sticky;top:30px}
+.sn2-ticket{position:relative;display:flex;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#06243f 0%,#031526 55%,#02101d 100%);border:1px solid rgba(125,211,252,.28);box-shadow:0 30px 80px -24px rgba(0,0,0,.8),0 0 0 1px rgba(56,189,248,.12),0 0 64px -18px rgba(56,189,248,.5);transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.sn2-ticket::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 18% 0%,rgba(56,189,248,.22),transparent 60%),radial-gradient(60% 50% at 100% 100%,rgba(255,107,53,.12),transparent 60%);pointer-events:none}
+.sn2-tbolt{position:absolute;right:-8px;top:-10px;width:170px;opacity:.16;pointer-events:none}
+.sn2-tmain{position:relative;flex:1;padding:30px 28px 26px}
+.sn2-teye{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ice-2)}
+.sn2-teye .pt{color:#fff}
+.sn2-teye .bar{width:16px;height:1.5px;background:rgba(125,211,252,.6);display:inline-block}
+.sn2-tword{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;line-height:.9;font-size:clamp(2.3rem,5.2vw,3.1rem);margin:14px 0 2px;transform:skewX(-7deg);background:linear-gradient(100deg,var(--ice-2),#fff 42%,var(--ice) 60%,var(--ice-2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(56,189,248,.5))}
+.sn2-tsub{font-family:var(--disp);font-weight:600;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--o)}
+.sn2-tmeta{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin:26px 0 22px}
+.sn2-tmeta .k{font-family:var(--disp);font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted,#8aa2b6)}
+.sn2-tmeta .v{font-family:var(--disp);font-weight:600;font-size:.98rem;color:var(--frost);margin-top:3px;line-height:1.1}
+.sn2-tholder{border-top:1px dashed rgba(125,211,252,.28);padding-top:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.sn2-tholder .k{font-family:var(--disp);font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted,#8aa2b6)}
+#sn2Name{font-family:var(--disp);font-weight:600;font-size:1.15rem;color:#fff;margin-top:4px;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sn2-tadmits{text-align:right;flex-shrink:0}
+.sn2-tadmits .big{font-family:var(--disp);font-weight:700;font-size:2.4rem;line-height:.9;color:var(--ice);letter-spacing:-.02em}
+.sn2-tadmits .lbl{font-family:var(--disp);font-size:.58rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted,#8aa2b6)}
+.sn2-tstub{position:relative;width:118px;flex-shrink:0;background:linear-gradient(180deg,#02101d,#010b14);border-left:2px dashed rgba(125,211,252,.4);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 10px}
+.sn2-tstub::before,.sn2-tstub::after{content:"";position:absolute;left:-10px;width:20px;height:20px;border-radius:50%;background:var(--near);box-shadow:inset 0 0 0 1px rgba(125,211,252,.2)}
+.sn2-tstub::before{top:-10px}.sn2-tstub::after{bottom:-10px}
+.sn2-stubword{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--disp);font-weight:700;font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ice-2)}
+.sn2-barcode{display:flex;gap:2px;height:52px;align-items:stretch}
+.sn2-barcode i{display:block;width:2px;background:rgba(234,246,255,.8)}
+.sn2-barcode i:nth-child(odd){width:3px;opacity:.55}
+.sn2-barcode i:nth-child(3n){width:1px}
+.sn2-stubprice{font-family:var(--disp);font-weight:700;font-size:1rem;color:var(--frost)}
+.sn2-stubprice small{display:block;font-size:.52rem;letter-spacing:.14em;color:var(--muted,#8aa2b6);text-transform:uppercase;font-weight:700;margin-top:2px}
+.sn2-ticketnote{text-align:center;font-size:.76rem;color:var(--muted,#8aa2b6);margin-top:16px}
+.sn2-panel{background:rgba(4,14,26,.72);backdrop-filter:blur(14px);border:1px solid rgba(125,211,252,.18);border-radius:20px;padding:30px 28px}
+.sn2-fh{font-family:var(--disp);font-weight:600;font-size:1.5rem;color:#fff;margin:0 0 4px;letter-spacing:-.01em}
+.sn2-qrow{display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(2,10,18,.6);border:1.5px solid rgba(125,211,252,.2);border-radius:14px;padding:14px 16px;margin:18px 0 8px}
+.sn2-qlabel{font-family:var(--disp);font-weight:600;color:var(--frost);font-size:1rem}
+.sn2-qlabel small{display:block;font-size:.76rem;color:var(--muted,#8aa2b6);font-weight:500;margin-top:2px}
+.sn2-stepper{display:flex;align-items:center;gap:4px}
+.sn2-step{width:42px;height:42px;border-radius:12px;border:1.5px solid rgba(125,211,252,.3);background:rgba(56,189,248,.08);color:var(--ice-2);font-size:1.5rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.18s;font-family:var(--disp);line-height:1}
+.sn2-step:hover{background:rgba(56,189,248,.2);border-color:var(--ice)}
+.sn2-step:disabled{opacity:.3;cursor:not-allowed}
+#sn2Qty{width:48px;text-align:center;font-family:var(--disp);font-weight:700;font-size:1.5rem;color:#fff}
+.sn2-total{display:flex;align-items:baseline;justify-content:space-between;padding:16px 4px 20px;border-bottom:1px solid rgba(125,211,252,.14);margin-bottom:20px}
+.sn2-total .calc{font-family:var(--disp);color:var(--muted,#8aa2b6);font-size:.92rem}
+.sn2-total .amt{font-family:var(--disp);font-weight:700;font-size:2rem;color:var(--ice);letter-spacing:-.02em}
+.sn2-fld{display:block;margin:0 0 14px;font-family:var(--disp);font-weight:600;font-size:.82rem;letter-spacing:.02em;color:var(--ice-2)}
+.sn2-fld b{color:var(--o)}
+.sn2-fld input,.sn2-fld select{width:100%;margin-top:7px;padding:.85rem 1rem;font-family:var(--body);font-size:1rem;font-weight:500;color:var(--frost);background:rgba(2,10,18,.6);border:1.5px solid rgba(125,211,252,.2);border-radius:12px;outline:none;transition:.2s}
+.sn2-fld input:focus,.sn2-fld select:focus{border-color:var(--ice);background:rgba(2,10,18,.85);box-shadow:0 0 0 4px rgba(56,189,248,.14)}
+.sn2-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:860px){.sn2-grid{grid-template-columns:1fr;gap:28px}.sn2-ticket-col{position:static}}
+@media(max-width:430px){.sn2-tstub{width:92px}.sn2-two{grid-template-columns:1fr}}
 </style>
 <script>
 (function(){
@@ -829,6 +911,31 @@ document.getElementById('reserveForm').addEventListener('submit',function(e){
   box.addEventListener('change',function(){var w=box.closest('.sms-consent-wrap');if(!w)return;w.classList.toggle('sms-consent-err',!box.checked);var m=w.querySelector('.sms-consent-msg');if(m)m.hidden=box.checked;});
   document.addEventListener('click',function(e){var b=e.target.closest('[data-consent-gate]');if(!b)return;if(box.checked)return;e.preventDefault();e.stopImmediatePropagation();warn();},true);
   document.addEventListener('submit',function(e){if(box.checked)return;e.preventDefault();e.stopImmediatePropagation();warn();},true);
+})();
+</script>
+<script>
+/* sn2 ticket picker: stepper -> hidden seats input + live ticket */
+(function(){
+  var PRICE=50,MAX=10,MIN=1,qty=1;
+  var q=document.getElementById('sn2Qty'),calc=document.getElementById('sn2Calc'),amt=document.getElementById('sn2Amt'),
+      admits=document.getElementById('sn2Admits'),seats=document.getElementById('sn2Seats'),
+      minus=document.getElementById('sn2Minus'),plus=document.getElementById('sn2Plus'),tk=document.getElementById('sn2Ticket');
+  if(!q)return;
+  function money(n){return '$'+n.toLocaleString('en-US');}
+  function render(){
+    q.textContent=qty; if(admits)admits.textContent=qty;
+    if(seats)seats.value=qty+' seat'+(qty>1?'s':'');
+    if(calc)calc.textContent='$'+PRICE+' × '+qty+' seat'+(qty>1?'s':'');
+    if(amt)amt.textContent=money(PRICE*qty);
+    if(minus)minus.disabled=qty<=MIN; if(plus)plus.disabled=qty>=MAX;
+    if(tk){tk.style.transform='translateY(-3px)';setTimeout(function(){tk.style.transform='';},160);}
+  }
+  if(minus)minus.addEventListener('click',function(){if(qty>MIN){qty--;render();}});
+  if(plus)plus.addEventListener('click',function(){if(qty<MAX){qty++;render();}});
+  var nm=document.querySelector('#reserveForm [name=name]'),tName=document.getElementById('sn2Name');
+  if(nm&&tName)nm.addEventListener('input',function(){var v=nm.value.trim();tName.textContent=v?v.toUpperCase():'YOUR NAME';});
+  var bc=document.querySelector('.sn2-barcode');if(bc){var s='';for(var i=0;i<26;i++)s+='<i></i>';bc.innerHTML=s;}
+  render();
 })();
 </script>
 </body>
