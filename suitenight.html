@@ -671,6 +671,7 @@ body{background:#010710}
                 </label>
               </div>
               <label class="sn2-fld">Anything I should know?<input name="note" placeholder="Optional"></label>
+              <input type="text" name="fax" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0">
               <div id="formErr" class="tn-err" style="display:none"></div>
               <div class="sms-consent-wrap"><label><input type="checkbox" class="js-sms-consent" required> <span>I agree to receive text messages from ProyTech at the number provided, including replies to my inquiry, appointment reminders, follow ups, and occasional offers. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener">Terms</a>.</span></label><p class="sms-consent-msg" hidden>Please check the box to agree to texts before continuing.</p></div>
               <button class="tn-btn tn-btn-orange tn-btn-block" type="submit" id="submitBtn" data-consent-gate>Reserve my seats</button>
@@ -680,6 +681,10 @@ body{background:#010710}
           <div id="successWrap" class="tn-success" style="display:none">
             <div class="tn-success-mark">&#10003;</div>
             <h3 id="successName">You're on the list.</h3>
+            <div id="payNow" style="display:none;margin:16px 0 4px">
+              <a id="payNowLink" class="tn-btn tn-btn-orange tn-btn-block" href="#" target="_blank" rel="noopener">Pay now &rarr;</a>
+              <p class="tn-small" style="margin-top:8px">Secure Square checkout &middot; we also emailed your invoice.</p>
+            </div>
             <p>Here's what's next:</p>
             <ol>
               <li><strong>I'll text you</strong> to confirm your seats and send a simple payment link.</li>
@@ -828,6 +833,11 @@ document.getElementById('reserveForm').addEventListener('submit',function(e){
     document.getElementById('formWrap').style.display='none';
     var s=document.getElementById('successWrap');s.style.display='block';
     document.getElementById('successName').textContent="You're on the list, "+name.split(' ')[0]+". Here's what's next.";
+    var seatCount=parseInt(String(f.seats.value||'1').replace(/[^0-9]/g,''),10)||1;
+    fetch('/api/suitenight-invoice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,email:email,phone:phone,business:f.business.value.trim(),role:role,seatCount:seatCount,note:f.note.value.trim(),fax:(f.fax?f.fax.value:'')})})
+      .then(function(r){return r.json();}).then(function(d){
+        if(d&&d.ok&&d.payUrl){var pl=document.getElementById('payNowLink');pl.href=d.payUrl;document.getElementById('payNow').style.display='block';}
+      }).catch(function(){});
     s.scrollIntoView({behavior:'smooth',block:'center'});
   }).catch(function(){
     err.textContent="That didn't go through. Text me at 901.335.3905 and I'll hold the seat.";err.style.display='block';
