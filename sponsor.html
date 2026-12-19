@@ -257,6 +257,33 @@ body{background:#020a12}
   </div>
 </section>
 
+<style>
+  .perks{max-width:1000px;margin:42px auto 0;padding:0 20px}
+  .perks h2{font-family:var(--disp);font-size:clamp(1.5rem,3.4vw,2.1rem);text-align:center;margin:0 0 6px}
+  .perks h2 .o{color:var(--o)}
+  .perks .lead{text-align:center;color:var(--muted);max-width:560px;margin:0 auto 26px;font-size:.98rem}
+  .perks ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .perks li{display:flex;gap:13px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px 18px}
+  .perks .ck{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(255,107,53,.14);border:1px solid rgba(255,107,53,.45);color:var(--o);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;margin-top:1px}
+  .perks .pt{font-weight:600;color:var(--frost);font-size:.98rem}
+  .perks .pd{color:var(--muted);font-size:.85rem;margin-top:3px;line-height:1.45}
+  @media(max-width:640px){.perks ul{grid-template-columns:1fr}}
+</style>
+<section class="perks" aria-label="What sponsors get">
+  <h2>Everything you <span class="o">get</span></h2>
+  <p class="lead">One sponsorship, handled end to end. Here's exactly what's included.</p>
+  <ul>
+    <li><span class="ck">&#10003;</span><div><div class="pt">A seat in the suite</div><div class="pd">Join the night in the private suite with the room of owners, not just your logo on the wall.</div></div></li>
+    <li><span class="ck">&#10003;</span><div><div class="pt">Logo on the arena jumbotron</div><div class="pd">Your brand up on the INTRUST Bank Arena screen during the game.</div></div></li>
+    <li><span class="ck">&#10003;</span><div><div class="pt">Your own sponsor post</div><div class="pd">A dedicated graphic and caption, posted on our pages and ready for yours.</div></div></li>
+    <li><span class="ck">&#10003;</span><div><div class="pt">Your own branded landing page</div><div class="pd">A custom page on getproytech.com built around your business, yours to share.</div></div></li>
+    <li><span class="ck">&#10003;</span><div><div class="pt">Logo on the Suite Night event page</div><div class="pd">Featured on the public event page we promote leading up to the night.</div></div></li>
+    <li><span class="ck">&#10003;</span><div><div class="pt">A spot on our Resources page</div><div class="pd">Listed and linked so people keep finding you well after the game.</div></div></li>
+    <li><span class="ck">&#10003;</span><div><div class="pt">A personal intro in the room</div><div class="pd">We introduce your business to the owners in the suite on game night.</div></div></li>
+    <li><span class="ck">&#10003;</span><div><div class="pt">Done for you, kept on file</div><div class="pd">Upload once. We build all of it and reuse your assets for the next night.</div></div></li>
+  </ul>
+</section>
+
 <main class="wrap">
   <div class="card">
     <form id="sponsorForm" novalidate>
