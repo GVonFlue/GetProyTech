@@ -209,6 +209,7 @@ body{background:#020a12}
 </style>
 <script type="module" src="/js/analytics.js"></script>
   <script src="/js/email.js" defer></script>
+  <script src="/js/snow.js" defer></script>
 </head>
 <body>
 
@@ -411,15 +412,8 @@ body{background:#020a12}
 var SPONSOR_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxS6c0Gxupj8snz2fI_-_oNCOgQJEAwnzVQlm3wHvqLaAD2M9mtDHjn2eMstAkHdH8reA/exec";
 
 /* ===== snow ===== */
-(function(){
-  var box=document.getElementById('flakes');if(!box)return;
-  for(var i=0;i<14;i++){var f=document.createElement('div');f.className='flake';
-    f.style.left=(Math.random()*100)+'%';
-    var d=6+Math.random()*7;f.style.animationDuration=d+'s';
-    f.style.animationDelay=(-Math.random()*d)+'s';
-    var s=4+Math.random()*6;f.style.width=s+'px';f.style.height=s+'px';
-    box.appendChild(f);}
-})();
+/* Real six-sided snowflakes now render from /js/snow.js (Christmas-page style).
+   The old dot generator was removed so the two don't stack. */
 
 /* ===== file handling ===== */
 var store={logo:[],head:[],assets:[]};
